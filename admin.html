@@ -84,7 +84,13 @@ const uid=p=>p+Math.random().toString(36).slice(2,8);
 const today=()=>new Date().toLocaleDateString('sv-SE');
 function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,ms)}
 let PW=LS.get('adminPw')||'',ME=LS.get('tripName')||'',DOC=null,BASE='',SHA=null,TAB=LS.get('adminTab')||'site',BUSY=false;
-const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW},cache:'no-store'});
+// 授權連結：網址裡的 #key=… 存到這台裝置後，立刻從網址列清掉；這個連結只能用在網站後台
+const KEYK='linkKey:site',linkInfo=k=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return{}}};
+let KEY=LS.get(KEYK)||'';
+{const m=location.hash.match(/(?:^#|&)key=([^&]+)/);if(m){KEY=decodeURIComponent(m[1]);LS.set(KEYK,KEY);history.replaceState(null,'',location.pathname+location.search)}}
+if(KEY&&!ME&&linkInfo(KEY).nm){ME=linkInfo(KEY).nm;LS.set('tripName',ME)}
+const dropAuth=()=>{PW='';KEY='';LS.del('adminPw');LS.del(KEYK)};
+const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW,...(KEY?{'X-Trip-Key':KEY}:{})},cache:'no-store'});
 const dirty=()=>DOC&&JSON.stringify(DOC)!==BASE;
 const clone=o=>JSON.parse(JSON.stringify(o));
 
@@ -105,12 +111,21 @@ async function login(pw,nm){
  if(!r.ok)throw '編輯服務錯誤：'+(j.error||r.status);
  if(j.admin!==true)throw 'Cloudflare 上的 Worker 還是舊版，請先貼上新版 worker.js 並部署';
  PW=pw;ME=nm;LS.set('adminPw',pw);LS.set('tripName',nm)}
-function logout(){if(dirty()&&!confirm('還有未儲存的修改，確定登出？'))return;PW='';LS.del('adminPw');DOC=null;loginView()}
+function logout(){if(dirty()&&!confirm('還有未儲存的修改，確定登出？'))return;dropAuth();DOC=null;loginView()}
+// 用授權連結進來：先確認連結有效，沒有名字的話請對方填一次
+async function start(){
+ if(!PW&&!KEY)return loginView();
+ if(KEY&&!PW){let r;try{r=await fetch(WORKER_URL+'/check?file=site&role=admin',{method:'POST',headers:{'X-Trip-Key':KEY}})}catch(e){return loginView('連不到編輯服務（Worker），請確認網路')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.admin!==true){dropAuth();return loginView(r.status===401?'這個授權連結無效、已過期或已作廢，請向管理員索取新的連結':'Cloudflare 上的 Worker 還沒更新成支援授權連結的版本')}
+  if(!ME){$('#app').innerHTML=`<div class="card login"><h2>你的名字</h2><p class="hint">已透過授權連結登入。存檔紀錄會顯示是誰改的，只要填一次。</p><form id="nf2"><label>名字<input id="nm2" autocomplete="nickname" required></label><div class="row" style="margin-top:14px"><button class="pri" type="submit">繼續</button></div></form></div>`;
+   $('#nf2').onsubmit=e=>{e.preventDefault();ME=$('#nm2').value.trim();if(!ME)return;LS.set('tripName',ME);load()};return}}
+ load()}
 
 /* ===== 讀取與儲存 ===== */
 async function getRemote(){
  const r=await wFetch('/data?file=site');
- if(r.status===401){PW='';LS.del('adminPw');throw '密碼已變更，請重新登入'}
+ if(r.status===401){dropAuth();throw '密碼已變更或授權連結已失效，請重新登入'}
  const j=await r.json().catch(()=>({}));
  if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
  const data=j.content?JSON.parse(b64d(j.content)):null;
@@ -124,6 +139,7 @@ async function load(){
 function changed(){const B=BASE?JSON.parse(BASE):{},n=[];
  if(JSON.stringify(DOC.posts)!==JSON.stringify(B.posts))n.push('公佈欄');
  if(JSON.stringify(DOC.menu)!==JSON.stringify(B.menu)||JSON.stringify(DOC.groups)!==JSON.stringify(B.groups))n.push('分類與功能');
+ if(JSON.stringify(DOC.linkPages)!==JSON.stringify(B.linkPages))n.push('授權連結頁面');
  if(JSON.stringify(DOC.site)!==JSON.stringify(B.site)||JSON.stringify(DOC.facts)!==JSON.stringify(B.facts)||JSON.stringify(DOC.links)!==JSON.stringify(B.links))n.push('自我介紹');return n}
 async function save(){
  if(!dirty()||BUSY)return;BUSY=true;bar();
@@ -134,7 +150,7 @@ async function save(){
    body:JSON.stringify({message:`首頁更新（${ME}）：${changed().join('、')||'內容'}`,content:b64e(JSON.stringify(out,null,1)+'\n'),sha:g.sha})});
   const j=await r.json().catch(()=>({}));
   if(r.status===409)throw '剛好有人同時存檔，請再按一次儲存';
-  if(r.status===401)throw '管理員密碼錯誤或已變更，請重新登入';
+  if(r.status===401){dropAuth();throw '管理員密碼或授權連結已失效，請重新登入'}
   if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
   DOC=out;SHA=j.sha;BASE=JSON.stringify(DOC);toast('✅ 已儲存，首頁約 1 分鐘內更新');view()}
  catch(e){toast('⚠️ 儲存失敗：'+e,7000)}
@@ -155,10 +171,10 @@ const val=(f,s)=>f.querySelector(s).value.trim();
 /* ===== 畫面 ===== */
 function view(){
  $('#who').innerHTML=`<span class="hint">${esc(ME)}</span> <button id="lo">登出</button>`;$('#lo').onclick=logout;
- const tabs=[['site','👤 自我介紹'],['menu','🗂️ 分類與功能'],['posts','📌 公佈欄']];
+ const tabs=[['site','👤 自我介紹'],['menu','🗂️ 分類與功能'],['posts','📌 公佈欄'],['links','🔗 授權連結']];
  $('#app').innerHTML=`<nav class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-t="${k}" class="${TAB===k?'on':''}" aria-selected="${TAB===k}">${t}</button>`).join('')}</nav><div class="panel" id="panel"></div>`;
  $('#app').querySelector('.tabs').onclick=e=>{const k=e.target.closest('[data-t]')?.dataset.t;if(k){TAB=k;LS.set('adminTab',k);view()}};
- ({posts:postsView,menu:menuView,site:siteView})[TAB]();bar()}
+ (({posts:postsView,menu:menuView,site:siteView,links:linksView})[TAB]||siteView)();bar()}
 function move(arr,i,d){const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
 
 /* 公佈欄 */
@@ -283,7 +299,52 @@ function siteView(){const S=DOC.site,L={facts:DOC.facts,links:DOC.links};
   if(b.dataset.a==='add'){arr.push(b.dataset.l==='facts'?{id:uid('f'),label:'',value:''}:{id:uid('l'),label:'',url:''});view();const ins=$('#'+b.dataset.l).querySelectorAll('input');ins[ins.length-2]?.focus();return}
   if(b.dataset.a==='up')move(arr,i,-1);if(b.dataset.a==='down')move(arr,i,1);if(b.dataset.a==='del')arr.splice(i,1);view()}}
 
-PW?load():loginView();
+/* 授權連結 */
+const LINK_DEFAULTS=[{name:'行程地圖（冰島）',url:'IcelandTourEditor.html',file:'itinerary'},{name:'羽球排打',url:'BadmintonSchedule.html',file:'badminton'},{name:'網站後台',url:'admin.html',file:'site'}];
+const linkPages=()=>{const a=LINK_DEFAULTS.map(p=>({...p,fixed:true}));(DOC.linkPages||[]).forEach(p=>{if(!a.some(x=>x.url===p.url))a.push(p)});return a};
+const DAYS=[[7,'7 天'],[30,'30 天'],[90,'90 天'],[365,'1 年'],[0,'不限期']];
+const fmtD=s=>new Date(s*1000).toLocaleDateString('zh-TW');
+async function copyText(t,el){try{await navigator.clipboard.writeText(t);toast('✅ 已複製連結')}catch(e){el?.select();toast('請長按或按 Ctrl+C 複製')}}
+function linksView(){
+ if(!PW){$('#panel').innerHTML=`<div class="card"><h2>需要管理員密碼</h2><p class="hint">你現在是用授權連結登入後台。為了安全，產生新的授權連結只能用管理員密碼。</p>
+  <div class="row" style="margin-top:10px"><button id="relog">改用管理員密碼登入</button></div></div>`;$('#relog').onclick=()=>{if(dirty()&&!confirm('還有未儲存的修改，確定登出？'))return;dropAuth();DOC=null;loginView()};return}
+ const P=linkPages(),H=LS.get('linkHist')||[];
+ $('#panel').innerHTML=`<div class="card"><h2>產生授權連結</h2><p class="hint">每個頁面的連結只能用在那一頁。對方點開連結就會自動登入，之後在那台裝置不用再輸入密碼。</p>
+  <div class="grid2"><label>頁面<select id="lp">${P.map((p,i)=>`<option value="${i}">${esc(p.name)}（${esc(p.url)}）</option>`).join('')}</select></label>
+  <label>有效期限<select id="ld">${DAYS.map(([d,t])=>`<option value="${d}" ${d===30?'selected':''}>${t}</option>`).join('')}</select></label></div>
+  <label>給誰（選填；會自動帶入對方的名字）<input id="lw" placeholder="例如：小明" maxlength="40"></label>
+  <div class="row" style="margin-top:12px"><button class="pri" id="lgo">產生連結</button></div><div id="lres"></div></div>
+  ${H.length?`<div class="card"><h2>最近產生的連結</h2><p class="hint">只記在這台裝置，方便再次複製。</p><div class="list" id="lhist">${H.map((h,i)=>`<div class="item"><div><h3>${esc(h.page)}${h.who?' · 給 '+esc(h.who):''}</h3><div class="sub">${new Date(h.at).toLocaleString('zh-TW',{hour12:false})} 產生 · ${h.exp?'到 '+fmtD(h.exp)+' 失效':'不限期'}</div></div>
+   <div class="acts"><button data-h="${i}">複製</button></div></div>`).join('')}</div><div class="row" style="margin-top:10px"><button id="lclr">清除這份紀錄</button></div></div>`:''}
+  <div class="card"><h2>其他頁面</h2><p class="hint">之後新增會存資料的頁面，在這裡登記它的檔名和資料檔名稱，就能產生它專用的連結。資料檔名稱就是 data 資料夾裡的 json 檔名（不含 .json）。</p>
+  <div class="list">${P.map((p,i)=>`<div class="item"><div><h3>${esc(p.name)}</h3><div class="sub">${esc(p.url)} · data/${esc(p.file)}.json</div></div><div class="acts">${p.fixed?'<span class="hint">內建</span>':`<button class="dan" data-del="${i}">刪除</button>`}</div></div>`).join('')}</div>
+  <div class="grid2"><label>名稱<input id="np" placeholder="例如：記帳本"></label><label>網頁檔名<input id="nu" placeholder="例如：Budget.html"></label></div>
+  <label>資料檔名稱<input id="nf" placeholder="例如：budget" pattern="[a-z0-9][a-z0-9_-]*"></label>
+  <div class="row" style="margin-top:10px"><button id="nadd">＋ 登記頁面</button></div></div>
+  <div class="card"><h2>連結外流了怎麼辦</h2><p class="hint">可以讓某一頁之前發出的連結全部失效，其他頁不受影響：到 Cloudflare 的 Worker → Settings → Variables and Secrets，設定 <code>LINK_VERSIONS</code>（Type 選 Text），例如要作廢行程地圖的連結就填 <code>{"itinerary":2}</code>；之後要再作廢一次就改成 3。改完記得 Deploy，再重新產生新的連結給需要的人。</p>
+  <p class="hint">各頁的資料檔名稱：${P.map(p=>`${esc(p.name)} = <code>${esc(p.file)}</code>`).join('、')}</p></div>`;
+ $('#lgo').onclick=async()=>{const p=P[+$('#lp').value],days=+$('#ld').value,who=$('#lw').value.trim(),b=$('#lgo');b.disabled=true;b.textContent='產生中…';
+  try{const r=await wFetch('/link?file='+encodeURIComponent(p.file),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({days,name:who})});
+   const j=await r.json().catch(()=>({}));
+   if(r.status===401)throw '管理員密碼錯誤或已變更';if(r.status===404&&!j.error)throw 'Worker 還沒更新成支援授權連結的版本';if(!r.ok||!j.key)throw j.error||('編輯服務錯誤 '+r.status);
+   const link=new URL(p.url,location.href).href.split('#')[0]+'#key='+encodeURIComponent(j.key);
+   const H2=[{page:p.name,who,exp:j.exp,at:Date.now(),link},...(LS.get('linkHist')||[])].slice(0,20);LS.set('linkHist',H2);
+   linksView();$('#lres').innerHTML=`<label>連結（${esc(p.name)}${who?' · 給 '+esc(who):''} · ${j.exp?'到 '+fmtD(j.exp)+' 失效':'不限期'}）<input id="lout" readonly value="${esc(link)}"></label>
+    <div class="row" style="margin-top:8px"><button class="pri" id="lcp">複製連結</button>${navigator.share?'<button id="lsh">分享…</button>':''}</div>
+    <p class="hint">用 LINE 或訊息傳給對方。這個連結等於鑰匙，請不要貼在公開的地方。</p>`;
+   $('#lcp').onclick=()=>copyText(link,$('#lout'));if($('#lsh'))$('#lsh').onclick=()=>navigator.share({title:p.name,text:p.name+' 的授權連結',url:link}).catch(()=>{})}
+  catch(e){toast('⚠️ '+e,7000);b.disabled=false;b.textContent='產生連結'}};
+ $('#lhist')?.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)copyText(H[+b.dataset.h].link)});
+ $('#lclr')?.addEventListener('click',()=>{if(confirm('清除這台裝置上的連結紀錄？（已發出的連結仍然有效）')){LS.del('linkHist');linksView()}});
+ $('#nadd').onclick=()=>{const name=$('#np').value.trim(),url=$('#nu').value.trim(),file=$('#nf').value.trim().toLowerCase();
+  if(!name||!url||!file){toast('名稱、網頁檔名、資料檔名稱都要填');return}
+  if(!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(file)){toast('資料檔名稱只能用小寫英文、數字、- 和 _');return}
+  if(/^(javascript|data):/i.test(url)){toast('這種網址不能用');return}
+  (DOC.linkPages??=[]).push({name,url,file});view();toast('已登記，記得按「💾 儲存」')};
+ $('#panel').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const p=P[+b.dataset.del];DOC.linkPages=(DOC.linkPages||[]).filter(x=>x.url!==p.url);if(!DOC.linkPages.length)delete DOC.linkPages;view()});
+}
+
+start();
 </script>
 </body>
 </html>
