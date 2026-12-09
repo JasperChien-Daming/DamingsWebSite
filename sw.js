@@ -1,5 +1,5 @@
 /* 冰島四方案 plans.html 的離線快取（只控制 plans.html，不影響 index.html） */
-const V = 'v1', APP = 'app-' + V, TILE = 'tiles', DATA = 'data';
+const V = 'v2', APP = 'app-' + V, TILE = 'tiles', DATA = 'data';
 const SHELL = ['./plans.html', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'];
 const MAXT = 6000; // 地圖圖磚最多保留張數（約 100 MB 內）
 
@@ -50,6 +50,7 @@ self.addEventListener('fetch', e => {
   if (u.hostname === 'tile.openstreetmap.org') return e.respondWith(cacheFirst(r, TILE));
   if (u.hostname === 'cdnjs.cloudflare.com') return e.respondWith(cacheFirst(r, APP));
   if (u.hostname === 'router.project-osrm.org') return e.respondWith(netFirst(r, DATA));
+  if (u.hostname === 'raw.githubusercontent.com' && u.pathname.endsWith('/road.json')) return e.respondWith(netFirst(r, DATA, u.origin + u.pathname));
   if (u.origin === location.origin) {
     if (u.pathname.endsWith('/road.json')) return e.respondWith(netFirst(r, DATA, new URL('road.json', self.registration.scope).href));
     if (r.mode === 'navigate' || u.pathname.endsWith('/plans.html')) return e.respondWith(netFirst(r, APP, new URL('plans.html', self.registration.scope).href));
