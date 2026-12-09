@@ -62,19 +62,25 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 const b64e=s=>{const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(t)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 let PW=LS.get('bdPw')||'',ME=LS.get('bdName')||'',mode=null,SHA=null,BASE='',BUSY=false,amsg='',svm='';
-const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW},cache:'no-store'});
+// 授權連結：網址裡的 #key=… 存到這台裝置後，立刻從網址列清掉；這個連結只能用在羽球頁
+const KEYK='linkKey:badminton',linkInfo=k=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return{}}};
+let KEY=LS.get(KEYK)||'';
+{const m=location.hash.match(/(?:^#|&)key=([^&]+)/);if(m){KEY=decodeURIComponent(m[1]);LS.set(KEYK,KEY);history.replaceState(null,'',location.pathname+location.search)}}
+if(KEY&&!ME&&linkInfo(KEY).nm){ME=linkInfo(KEY).nm;LS.set('bdName',ME)}
+const dropAuth=()=>{PW='';KEY='';LS.del('bdPw');LS.del(KEYK)};
+const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW,...(KEY?{'X-Trip-Key':KEY}:{})},cache:'no-store'});
 const cfgOf=()=>{const o={};for(const n in S.profiles){const {sess,...r}=S.profiles[n];o[n]=r}return o};
 const dirty=()=>mode==='user'&&JSON.stringify(cfgOf())!==BASE;
 /* 設定（名單、場地、等級…）存到網站；排打狀態（誰在場上）只存在這台裝置 */
 const save=()=>{if(mode==='user'){for(const n in S.profiles){const p=S.profiles[n];LS.set('bdsess:'+ME+':'+p.pid,p.sess)}LS.set('bdcur:'+ME,S.cur)}};
 function uSv(){const e=document.getElementById('sv');if(!e)return;e.innerHTML=mode==='user'?(BUSY?'<span class="cnt">儲存中…</span>':dirty()?'<span class="cnt">有未儲存的修改</span> <button class="btn pri sm" data-act="savecloud">💾 儲存</button>':'<span class="cnt">已儲存 ✓</span>')+(svm?' <span class="cnt">'+esc(svm)+'</span>':''):mode==='guest'?'<span class="cnt">訪客・不儲存</span>':''}
-async function login(pw,nm){let r;try{r=await fetch(WORKER_URL+'/check?file='+FILE,{method:'POST',headers:{'X-Trip-Password':pw}})}catch(e){throw '連不到編輯服務（Worker），請確認網路'}
- if(r.status===401)throw '密碼錯誤';const j=await r.json().catch(()=>({}));
+async function login(pw,nm){let r;try{r=await fetch(WORKER_URL+'/check?file='+FILE,{method:'POST',headers:{'X-Trip-Password':pw,...(KEY&&!pw?{'X-Trip-Key':KEY}:{})}})}catch(e){throw '連不到編輯服務（Worker），請確認網路'}
+ if(r.status===401){if(!pw){dropAuth();throw '授權連結無效、已過期或已作廢，請改用密碼或索取新的連結'}throw '密碼錯誤'}const j=await r.json().catch(()=>({}));
  if(r.status===404)throw 'Worker 還沒更新（不認得 badminton 檔案）';
  if(r.status===500)throw j.error||'Worker 還沒設定好';
  if(!r.ok)throw '編輯服務錯誤：'+(j.error||r.status);
- PW=pw;ME=nm;LS.set('bdPw',pw);LS.set('bdName',nm)}
-async function getRemote(){const r=await wFetch('/data?file='+FILE);if(r.status===401){PW='';LS.del('bdPw');throw '密碼已變更，請重新登入'}
+ PW=pw;ME=nm;if(pw)LS.set('bdPw',pw);LS.set('bdName',nm)}
+async function getRemote(){const r=await wFetch('/data?file='+FILE);if(r.status===401){dropAuth();throw '密碼已變更或授權連結已失效，請重新登入'}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
  let data=null;if(j.content){const t=b64d(j.content).trim();if(t){try{data=JSON.parse(t)}catch(e){throw 'data/badminton.json 內容不是正確的 JSON，請到 GitHub 刪除該檔案或修正後再試'}}}
  if(data&&!data.users&&(data.days||data.posts))throw 'Worker 不認得 badminton 檔案，請更新 worker.js';
@@ -87,7 +93,7 @@ async function loadUser(){const g=await getRemote();const mine=g.data&&g.data.us
  S.cur=LS.get('bdcur:'+ME);if(!S.profiles[S.cur])S.cur=Object.keys(S.profiles)[0];
  BASE=JSON.stringify(cfgOf());SHA=g.sha;mode='user';tab='play';sel=null;gm=null;amsg='';svm='';render()}
 async function doLogin(){const nm=document.getElementById('nm').value.trim(),pw=document.getElementById('pw').value.trim();
- if(!nm||!pw){amsg='名字和密碼都要填';return render()}ME=nm;amsg='檢查中…';render();
+ if(!nm||(!pw&&!KEY)){amsg=KEY?'請填名字':'名字和密碼都要填';return render()}ME=nm;amsg='檢查中…';render();
  try{await login(pw,nm);await loadUser()}catch(e){amsg=String(e);mode=null;render()}}
 async function saveRemote(){if(!dirty()||BUSY)return;BUSY=true;svm='';uSv();
  try{const cfg=cfgOf(),cs=JSON.stringify(cfg);
@@ -95,7 +101,7 @@ async function saveRemote(){if(!dirty()||BUSY)return;BUSY=true;svm='';uSv();
    const now=new Date().toISOString();d.users[ME]={profiles:cfg,updated:now};d.version=1;d.updated=now;d.by=ME;
    const r=await wFetch('/save?file='+FILE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'羽球更新（'+ME+'）',content:b64e(JSON.stringify(d,null,1)+'\n'),sha:g.sha})});
    if(r.status===409)continue;
-   if(r.status===401){PW='';LS.del('bdPw');throw '密碼錯誤或已變更，請重新登入'}
+   if(r.status===401){dropAuth();throw '密碼錯誤或授權連結已失效，請重新登入'}
    const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
    SHA=j.sha;BASE=cs;svm='（網站約 1 分鐘後更新）';BUSY=false;uSv();return}
   throw '多次遇到同時存檔，請稍後再試'}
@@ -103,7 +109,7 @@ async function saveRemote(){if(!dirty()||BUSY)return;BUSY=true;svm='';uSv();
  BUSY=false;uSv()}
 function startGuest(){mode='guest';tab='play';sel=null;gm=null;S={cur:'預設',profiles:{'預設':{courts:4,players:[]}}};Object.values(S.profiles).forEach(fix);amsg='';render()}
 function leave(){const go=()=>{mode=null;amsg='';render()};if(dirty())return modal('<b>有未儲存的修改，確定離開？</b>',go,'離開');if(mode==='user'){PW='';LS.del('bdPw')}go()}
-const authView=()=>`<div class="pan" style="max-width:380px;margin:30px auto"><h2 style="margin-top:0">🏸 羽球排打系統</h2><div class="row"><input id="nm" placeholder="你的名字" value="${esc(ME)}" style="flex:1"></div><div class="row"><input id="pw" type="password" placeholder="密碼" style="flex:1"></div><div class="row"><button class="btn pri" data-act="login">登入</button><button class="btn" data-act="guest">以訪客使用（不儲存）</button></div><div class="cnt">${esc(amsg)}</div><div class="cnt">登入後，設定紀錄依「名字」分開保存；按「儲存」才會寫入網站。</div></div>`;
+const authView=()=>`<div class="pan" style="max-width:380px;margin:30px auto"><h2 style="margin-top:0">🏸 羽球排打系統</h2><div class="row"><input id="nm" placeholder="你的名字" value="${esc(ME)}" style="flex:1"></div>${KEY?`<div class="cnt">🔗 已使用授權連結，只要填名字就能登入。<button class="btn sm" data-act="dropkey">不是我的裝置，清除授權</button></div><input id="pw" type="hidden" value="">`:`<div class="row"><input id="pw" type="password" placeholder="密碼" style="flex:1"></div>`}<div class="row"><button class="btn pri" data-act="login">登入</button><button class="btn" data-act="guest">以訪客使用（不儲存）</button></div><div class="cnt">${esc(amsg)}</div><div class="cnt">登入後，設定紀錄依「名字」分開保存；按「儲存」才會寫入網站。</div></div>`;
 addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw')doLogin()});
 const P=()=>S.profiles[S.cur];
@@ -223,6 +229,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  const a=t.dataset.act,i=+t.dataset.i,id=t.dataset.id,s=P().sess;
  if(a==='login'){doLogin();return}
  else if(a==='guest'){startGuest();return}
+ else if(a==='dropkey'){dropAuth();amsg='已清除這台裝置上的授權';render();return}
  else if(a==='leave'){leave();return}
  else if(a==='savecloud'){saveRemote();return}
  else if(a==='tab'){tab=t.dataset.v;sel=null}
@@ -282,5 +289,5 @@ document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;if(!a)re
  else return;
  render()});
 render();
-if(PW&&ME){amsg='登入中…';render();login(PW,ME).then(loadUser).catch(e=>{amsg=String(e);mode=null;render()})}
+if((PW||KEY)&&ME){amsg='登入中…';render();login(PW,ME).then(loadUser).catch(e=>{amsg=String(e);mode=null;render()})}
 </script></body></html>
