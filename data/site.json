@@ -58,6 +58,13 @@
    "hidden": true
   },
   {
+   "id": "m0j1uy9",
+   "icon": "QQ",
+   "group": "g28zubn",
+   "title": "VIEW",
+   "url": "2026NovIcelandView.html"
+  },
+  {
    "id": "mhu240i",
    "icon": "🚧",
    "group": "g28zubn",
@@ -74,19 +81,19 @@
    "url": "https://en.vedur.is/"
   },
   {
+   "id": "m3fuziw",
+   "icon": "🏸",
+   "group": "gwj02zt",
+   "title": "羽球排點網站",
+   "url": "BadmintonSchedule.html"
+  },
+  {
    "id": "md1dqb7",
    "icon": "🌌",
    "group": "g28zubn",
    "title": "冰島極光預報",
    "desc": "冰島氣象局的雲量與極光指數",
    "url": "https://en.vedur.is/weather/forecasts/aurora/"
-  },
-  {
-   "id": "m3fuziw",
-   "icon": "🏸",
-   "group": "gwj02zt",
-   "title": "羽球排點網站",
-   "url": "BadmintonSchedule.html"
   },
   {
    "id": "mgznrb9",
@@ -106,6 +113,6 @@
    "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
  ],
- "updated": "2026-12-09T05:47:56.518Z",
+ "updated": "2026-12-09T06:37:20.434Z",
  "by": "大名"
 }
