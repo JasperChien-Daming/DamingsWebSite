@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "spots": {
   "101": {
    "name": "台北101",
@@ -309,7 +309,9 @@
    "lng": -21.922273873076044
   },
   "harpa": {
-   "name": "哈帕音樂廳 Harpa"
+   "name": "哈帕音樂廳 Harpa",
+   "lat": 64.150947,
+   "lng": -21.932471
   },
   "harpa-2": {
    "name": "哈帕音樂廳Harpa",
@@ -1037,807 +1039,2060 @@
    "lat": 64.31037009214852,
    "lng": -20.302338879931163,
    "intro": "Geysir（蓋錫爾／大間歇泉）與 Strokkur（史托克／斯特羅柯間歇泉）位於冰島西南部 Haukadalur 地熱谷，是冰島黃金圈（Golden Circle）三大核心景點之一；其中英文「geyser（間歇泉）」一詞便源自此處的 Geysir，而目前最活躍的主角則是每 5 至 10 分鐘噴發一次的 Strokkur。"
+  },
+  "grotta-lighthouse": {
+   "name": "Grótta Lighthouse",
+   "lat": 64.166489,
+   "lng": -22.021563
+  },
+  "grabrok": {
+   "name": "Grábrók",
+   "lat": 64.788956,
+   "lng": -21.542613
+  },
+  "snaefellsjokull": {
+   "name": "Snæfellsjökull",
+   "lat": 64.802439,
+   "lng": -23.783911
+  },
+  "berserkjahraun": {
+   "name": "Berserkjahraun",
+   "lat": 64.974351,
+   "lng": -22.960332
+  },
+  "stykkisholmur": {
+   "name": "Stykkishólmur",
+   "lat": 65.073216,
+   "lng": -22.73508
+  },
+  "varmahlid": {
+   "name": "Varmahlíð",
+   "lat": 65.552045,
+   "lng": -19.446706
+  },
+  "glaumbaer-turf-house": {
+   "name": "Glaumbær Turf House",
+   "lat": 65.617922,
+   "lng": -19.502544
+  },
+  "myvatn-nature-baths-jardbodin": {
+   "name": "Mývatn Nature Baths (Jarðböðin)",
+   "lat": 65.633757,
+   "lng": -16.846242
+  },
+  "skaftafell": {
+   "name": "Skaftafell",
+   "lat": 64.01581,
+   "lng": -16.974
+  },
+  "svartifoss": {
+   "name": "Svartifoss",
+   "lat": 64.0278,
+   "lng": -16.9753
+  },
+  "reynisdrangar": {
+   "name": "Reynisdrangar",
+   "lat": 63.405356,
+   "lng": -19.028692
+  },
+  "old-harbour": {
+   "name": "Old Harbour",
+   "lat": 64.151222,
+   "lng": -21.94439
+  },
+  "tjornin": {
+   "name": "Tjörnin",
+   "lat": 64.14355,
+   "lng": -21.944437
+  },
+  "bonus": {
+   "name": "Bónus",
+   "lat": 64.1192767247091,
+   "lng": -21.7934322259097
+  },
+  "diamond-beach-b": {
+   "name": "Diamond Beach B",
+   "lat": 64.050934,
+   "lng": -16.196256
+  },
+  "guesthouse-reynir": {
+   "name": "Guesthouse Reynir(黑沙灘旁）",
+   "lat": 63.4241497865576,
+   "lng": -19.0458564500974
   }
  },
- "days": [
+ "updated": "2026-12-09T06:26:29.032Z",
+ "by": "大名",
+ "plans": [
   {
-   "id": "dux3umb7",
-   "items": [
+   "id": "A",
+   "name": "方案 A",
+   "days": [
     {
-     "id": "ijki6k0a",
-     "spot": "keflavik-airport-kef",
-     "note": "出/入境大廳",
-     "title": "Keflavík Airport 凱夫拉維克國際機場(KEF)"
+     "id": "dux3umb7",
+     "items": [
+      {
+       "id": "ijki6k0a",
+       "spot": "keflavik-airport-kef",
+       "note": "出/入境大廳",
+       "title": "Keflavík Airport 凱夫拉維克國際機場(KEF)"
+      },
+      {
+       "id": "ii2z80jp",
+       "spot": "blue-car-rental-iceland-kef",
+       "title": "Blue Car Rental Iceland (KEF) 機場租車公司",
+       "note": "租車公司取車，可線上先辦理好直接過去取車。\n可先下載Parka或EasyPark App，綁定信用卡和登入車牌，後續景點或市區停車可以直接用。\n一、首都 雷克雅維克(Reykjavík) 收費時段：\n        P1、P2、P3 周一~周六 09:00~21:00、周日 10:00~21:00\n        P4 周一~周五 08:00~16:00\n二、北部大城 阿克雷里(Akureyri) 收費時段：\n        P1、P2 周一~周五 10:00~16:00\n三、景點停車場：\n        通常採計次或計日收費，會依不同車型不同費率，同一區代號僅需付費一次。",
+       "remind": "1.市區點停車要看路段需不需要收費，要的話記得繳費。(罰款 ISK 4,500起)\n  2.景點停車先確定需不需要停車費，若是入口有設車牌辨識相機的，須於24小時內繳費。\n     (罰款 ISK 4,500 ~ 10,000)\n  3.收費路段/隧道過路費記得繳費。(罰款 原過路費 + 罰金 ISK 1,000起)\n     [目前(2026)僅有兩處需收過路費] \n      A.Vaðlaheiðargöng 隧道（冰島北部阿克雷里附近）\n      B.霍恩阿菲厄澤跨海大橋／新路段（冰島東南部赫本 Höfn 附近）\n  4.禁止逆向停車，無論收費或免費路段，一律必須「順著車流方向」停車。\n     (罰款 ISK 10,000)\n  5.禁止路邊隨意臨停。 (罰款 ISK 10,000 ~ 20,000)\n  6.禁止越野駕駛[路邊苔原、非道路規劃路段、未標示路段、未規劃的河道...] \n     (罰款 ISK 100,000 ~ 350,000)\n  7.全天候需開啟近光燈。(罰款 ISK 20,000起)\n  8.每位乘客皆需繫上安全帶。(罰款 ISK 20,000/人)\n  9.開車請勿使用手機。(罰款 ISK 40,000)\n10.禁止超速-無寬容值，若駕駛露營車或總重3.5噸以上的車子，罰款加收20%。\n       1 ~ 15 km/h 罰款 ISK   10,000  ~   30,000\n     16 ~ 30 km/h 罰款 ISK   50,000  ~   90,000\n     31 ~ 45 km/h 罰款 ISK 100,000  ~ 150,000\n     46 km/h 以上 罰款 ISK 240,000 起"
+      },
+      {
+       "id": "i1iri3bl",
+       "spot": "sun-voyager-solfar-2",
+       "title": "Sun Voyager/Sólfar 太陽航海者"
+      },
+      {
+       "id": "iixqnd6j",
+       "spot": "harpa-3",
+       "title": "Harpa 哈帕音樂廳"
+      },
+      {
+       "id": "iqfrg69g",
+       "spot": "svarta-kaffid",
+       "note": "Reykjavík最好喝的麵包湯",
+       "title": "Svarta Kaffið 麵包湯"
+      },
+      {
+       "id": "ixwh6dj7",
+       "spot": "braud-co",
+       "title": "Braud & Co 烘焙麵包店(肉桂捲)",
+       "note": "Brauð & Co \n營業時間：06:30-17:00\n地址：Frakkastígur 16, 101 Reykjavík, Iceland"
+      },
+      {
+       "id": "i1nsbnr6",
+       "spot": "skolavordustigur",
+       "title": "Skólavörðustígur 雷克雅未克彩虹街",
+       "note": "沿著彩虹路面往高處走，可拍出彩虹街道延伸至 哈爾格林姆教堂 的經典畫面。"
+      },
+      {
+       "id": "i9afj3kw",
+       "spot": "hallgrimskirkja-2",
+       "title": "Hallgrímskirkja 哈爾格林姆教堂"
+      },
+      {
+       "id": "il1zd82e",
+       "spot": "moar-guesthouse",
+       "title": "Moar Guesthouse-第一天住宿"
+      }
+     ]
     },
     {
-     "id": "ii2z80jp",
-     "spot": "blue-car-rental-iceland-kef",
-     "title": "Blue Car Rental Iceland (KEF) 機場租車公司",
-     "note": "租車公司取車，可線上先辦理好直接過去取車。\n可先下載Parka或EasyPark App，綁定信用卡和登入車牌，後續景點或市區停車可以直接用。\n一、首都 雷克雅維克(Reykjavík) 收費時段：\n        P1、P2、P3 周一~周六 09:00~21:00、周日 10:00~21:00\n        P4 周一~周五 08:00~16:00\n二、北部大城 阿克雷里(Akureyri) 收費時段：\n        P1、P2 周一~周五 10:00~16:00\n三、景點停車場：\n        通常採計次或計日收費，會依不同車型不同費率，同一區代號僅需付費一次。",
-     "remind": "1.市區點停車要看路段需不需要收費，要的話記得繳費。(罰款 ISK 4,500起)\n  2.景點停車先確定需不需要停車費，若是入口有設車牌辨識相機的，須於24小時內繳費。\n     (罰款 ISK 4,500 ~ 10,000)\n  3.收費路段/隧道過路費記得繳費。(罰款 原過路費 + 罰金 ISK 1,000起)\n     [目前(2026)僅有兩處需收過路費] \n      A.Vaðlaheiðargöng 隧道（冰島北部阿克雷里附近）\n      B.霍恩阿菲厄澤跨海大橋／新路段（冰島東南部赫本 Höfn 附近）\n  4.禁止逆向停車，無論收費或免費路段，一律必須「順著車流方向」停車。\n     (罰款 ISK 10,000)\n  5.禁止路邊隨意臨停。 (罰款 ISK 10,000 ~ 20,000)\n  6.禁止越野駕駛[路邊苔原、非道路規劃路段、未標示路段、未規劃的河道...] \n     (罰款 ISK 100,000 ~ 350,000)\n  7.全天候需開啟近光燈。(罰款 ISK 20,000起)\n  8.每位乘客皆需繫上安全帶。(罰款 ISK 20,000/人)\n  9.開車請勿使用手機。(罰款 ISK 40,000)\n10.禁止超速-無寬容值，若駕駛露營車或總重3.5噸以上的車子，罰款加收20%。\n       1 ~ 15 km/h 罰款 ISK   10,000  ~   30,000\n     16 ~ 30 km/h 罰款 ISK   50,000  ~   90,000\n     31 ~ 45 km/h 罰款 ISK 100,000  ~ 150,000\n     46 km/h 以上 罰款 ISK 240,000 起"
+     "id": "d34hmpu9",
+     "items": [
+      {
+       "id": "iodupgun",
+       "spot": "moar-guesthouse",
+       "title": "Moar Guesthouse-第一天住宿"
+      },
+      {
+       "id": "iwpy45ag",
+       "spot": "ytri-tunga-beach-parking",
+       "title": "Ytri Tunga 海豹沙灘-停車場",
+       "note": "要停車費，有簡易廁所"
+      },
+      {
+       "id": "i5j3158s",
+       "spot": "ytri-tunga-2",
+       "title": "Ytri Tunga 海豹沙灘",
+       "note": "建議退潮的時候來，海豹有可能會爬到玄武岩礁石上曬太陽。",
+       "remind": "務必保持 50 公尺以上的安全與禮貌距離。"
+      },
+      {
+       "id": "i338v78r",
+       "spot": "budakirkja-2",
+       "title": "Búðakirkja 布迪爾黑教堂",
+       "note": "教堂前方空地就可以停車"
+      },
+      {
+       "id": "ipwc3hcp",
+       "spot": "bjarnarfoss-view-point-parking",
+       "title": "Bjarnarfoss 瀑布-停車場",
+       "note": "可以在停車場遠眺山巒及瀑布"
+      },
+      {
+       "id": "ic4jlkiz",
+       "spot": "bjarnarfoss-2",
+       "title": "Bjarnarfoss 瀑布",
+       "note": "時間充足再考慮走進去，時間有限可以在停車場拍拍遠景就很美了。"
+      },
+      {
+       "id": "inryo2nz",
+       "spot": "arnarstapi-2",
+       "title": "Arnarstapi 阿爾納斯塔皮",
+       "note": "主要景點：加特克萊圖爾海蝕拱門(Gatklettur)、巴爾德爾石像(Barodar)、玄武岩懸崖與石橋(Stone Bridge)"
+      },
+      {
+       "id": "ic6j96ti",
+       "spot": "hellnar",
+       "title": "Hellnar 海德納爾",
+       "note": "主要景點：小鎮外圍的海崖與步道是"
+      },
+      {
+       "id": "izq7nbtu",
+       "spot": "laugarbrekka-snaefellsnes",
+       "title": "Laugarbrekka (Snæfellsnes) 遠行者-古德里德青銅雕像<維京女人雕像>",
+       "note": "一個雕塑品，有時間有路過可以去看看，不需要特別繞過去"
+      },
+      {
+       "id": "iiwpyw6o",
+       "spot": "londrangar-parking",
+       "title": "Lóndrangar Parking 怪物海灘停車場"
+      },
+      {
+       "id": "ij2ecjgt",
+       "spot": "londrangar-2",
+       "title": "Lóndrangar 怪物海灘",
+       "note": "水鳥只有在5~8月才看得到，冬天只能看奇石美景"
+      },
+      {
+       "id": "idxzqtff",
+       "spot": "djupalonssandur-parking",
+       "title": "Djúpalónssandur Parking 沈船灣停車場"
+      },
+      {
+       "id": "i1mdozs2",
+       "spot": "djupalonssandur-2",
+       "title": "Djúpalónssandur 沈船灣黑沙灘"
+      },
+      {
+       "id": "izj0659a",
+       "spot": "n1-self-service",
+       "title": "N1 Self-service 加油站-斯奈山半島"
+      },
+      {
+       "id": "i1qhcqve",
+       "spot": "ingjaldsholskirkja-2",
+       "title": "Ingjaldshólskirkja 英嘉德紅教堂"
+      },
+      {
+       "id": "i9fy8hnf",
+       "spot": "kirkjufell-parking",
+       "note": "教會山、教會山瀑布同一個停車場",
+       "title": "Kirkjufell Parking 教會山停車場"
+      },
+      {
+       "id": "iffpotf7",
+       "spot": "kirkjufell-2",
+       "title": "Kirkjufell 教會山"
+      },
+      {
+       "id": "iobnbacd",
+       "spot": "kirkjufellsfoss-view-point",
+       "title": "Kirkjufellsfoss 教會山 View Point"
+      },
+      {
+       "id": "iradmo3j",
+       "spot": "kirkjufell-waterfall",
+       "title": "Kirkjufell Waterfall 教會山瀑布"
+      },
+      {
+       "id": "iazf7ksd",
+       "spot": "kirkjufell-guesthouse",
+       "title": "Kirkjufell Guesthouse-第二天住宿"
+      }
+     ]
     },
     {
-     "id": "i1iri3bl",
-     "spot": "sun-voyager-solfar-2",
-     "title": "Sun Voyager/Sólfar 太陽航海者"
+     "id": "dewkrz05",
+     "items": [
+      {
+       "id": "iwmnk4u2",
+       "spot": "kirkjufell-guesthouse",
+       "title": "Kirkjufell Guesthouse-第二天住宿"
+      },
+      {
+       "id": "ictzu4vc",
+       "spot": "kolugljufur-car-park",
+       "title": "Kolugljúfur Car Park 巨人峽谷停車場"
+      },
+      {
+       "id": "i4u8tofa",
+       "spot": "kolugljufur-2",
+       "title": "Kolugljúfur 巨人峽谷",
+       "note": "停車場走過來約5分鐘"
+      },
+      {
+       "id": "ifsxf916",
+       "spot": "vatnsdalsholar",
+       "title": "※Vatnsdalshólar 瓦斯達爾丘陵-蟻丘火山"
+      },
+      {
+       "id": "ikcohtfb",
+       "spot": "hvitserkur-parking-lot",
+       "title": "※Hvítserkur parking lot 犀牛石停車場"
+      },
+      {
+       "id": "iz2gmgi5",
+       "spot": "hvitserkur-2",
+       "title": "※Hvítserkur 犀牛石"
+      },
+      {
+       "id": "imicu36w",
+       "spot": "blonduos-2",
+       "note": "加油加滿、休息",
+       "title": "※Blönduós 布倫迪歐斯小鎮"
+      },
+      {
+       "id": "ino5vasy",
+       "spot": "blonduoskirkja",
+       "title": "※Blönduóskirkja 布倫迪歐斯教堂-鯨魚教堂"
+      },
+      {
+       "id": "iw6i7d0s",
+       "spot": "vioimyrarkirkja-turf-church",
+       "title": "Vioimyrarkirkja Turf Church 維德麥里草皮教堂"
+      },
+      {
+       "id": "i7zdne4i",
+       "spot": "oxnadalur",
+       "title": "Öxnadalur 厄赫斯纳谷"
+      },
+      {
+       "id": "ieg5j8tp",
+       "spot": "akureyri-2",
+       "title": "Akureyri 阿克雷里(亞庫來利)",
+       "note": "市區的紅燈是愛心形狀的"
+      },
+      {
+       "id": "i7m19pj0",
+       "spot": "menningarhusid-hof",
+       "title": "※Menningarhúsið Hof 霍夫文化與會議中心"
+      },
+      {
+       "id": "iee1ch2w",
+       "spot": "pylsuvagninn-a-akureyri",
+       "note": "營業時間：周一到六11:00~18:00，周日12:00~17:00",
+       "title": "Pylsuvagninn á Akureyri 熱狗堡"
+      },
+      {
+       "id": "irxn901x",
+       "spot": "akureyrarkirkja",
+       "title": "Akureyrarkirkja 阿克雷里大教堂"
+      },
+      {
+       "id": "ivvgrb3s",
+       "spot": "lystigardurinn",
+       "title": "※Lystigarðurinn 阿克萊里植物園",
+       "note": "免費入園"
+      },
+      {
+       "id": "i74wl9vn",
+       "spot": "k16-apartment",
+       "title": "K16 apartment-第三天住宿"
+      }
+     ]
     },
     {
-     "id": "iixqnd6j",
-     "spot": "harpa-3",
-     "title": "Harpa 哈帕音樂廳"
+     "id": "d0y36hzc",
+     "items": [
+      {
+       "id": "iy578cjx",
+       "spot": "k16-apartment",
+       "title": "K16 apartment-第三天住宿"
+      },
+      {
+       "id": "ipfftr21",
+       "spot": "godafoss-west-bank-parking",
+       "title": "Goðafoss West Bank Parking 眾神瀑布西側停車場"
+      },
+      {
+       "id": "i5o6a67v",
+       "spot": "godafoss-2",
+       "title": "Goðafoss 眾神瀑布",
+       "note": "距離停車場步行時間不長，步道也算好走，停車場免費，瀑布的東、西兩側都規劃了非常完善的觀景步道。西側（West Bank）設有平緩的觀景平台，能正面拍攝到瀑布最對稱、最寬廣的全景；東側（East Bank）則建有一條沿著峽谷下切的蜿蜒小徑，可以一路步行走到最底部的河灘石堆上，以極近距離的仰視視角，感受水霧撲面而來的震撼力。"
+      },
+      {
+       "id": "imknb03j",
+       "spot": "godafoss-east-bank-parking",
+       "title": "Goðafoss East Bank Parking 眾神瀑布東側停車場",
+       "note": "東側有一家大型商店和加油站"
+      },
+      {
+       "id": "ifrxctio",
+       "spot": "viti-parking",
+       "title": "Viti parking 維提火山口湖停車場",
+       "remind": "同一區停車代號相同只需付款一次"
+      },
+      {
+       "id": "itdl0qwu",
+       "spot": "viti-in-krafla",
+       "title": "Víti in Krafla 克拉夫拉維提火山湖"
+      },
+      {
+       "id": "irmerita",
+       "spot": "hverir-parking",
+       "title": "Hverir Parking 地熱區停車場"
+      },
+      {
+       "id": "iqxdk4fz",
+       "spot": "hverir-2",
+       "title": "Hverir 地熱區"
+      },
+      {
+       "id": "iyt8z2l2",
+       "spot": "jardbodin-vid-myvatn",
+       "note": "• Earth Essential（基礎方案）：成人約 7,900 ISK 起（依時段與季節浮動），包含主溫泉池、熱水按摩池、蒸氣浴及標準更衣室與私人淋浴間。\n• Earth Signature（升級方案）：成人約 9,900 ISK 起，額外包含毛巾、飲品兌換券與餐廳折扣（使用特色熔岩更衣區，無獨立隔間淋浴）。",
+       "title": "※Jarðböðin við Mývatn 米湖溫泉"
+      },
+      {
+       "id": "ilag9azs",
+       "spot": "grjotagja-2",
+       "title": "Grjótagjá 洞穴溫泉",
+       "remind": "禁止下水泡湯或觸摸溫泉水"
+      },
+      {
+       "id": "iy9qvbq5",
+       "spot": "hverfell-parking",
+       "title": "Hverfell Parking 惠爾火山停車場",
+       "note": "收費停車場，旁邊有乾淨的洗手間。"
+      },
+      {
+       "id": "igzp6ajb",
+       "spot": "hverfell",
+       "note": "直接爬坡道上山，單程約20分鐘。",
+       "title": "Hverfell 惠爾火山"
+      },
+      {
+       "id": "i81fikx0",
+       "spot": "dimmuborgir-parking",
+       "title": "Dimmuborgir Parking 黑色城堡停車場"
+      },
+      {
+       "id": "ivyuj0er",
+       "spot": "dimmuborgir-2",
+       "title": "Dimmuborgir 黑色城堡"
+      },
+      {
+       "id": "io20qavw",
+       "spot": "skutustadir-farmers-guesthouse",
+       "title": "Skútustaðir farmers guesthouse-第四天住宿",
+       "note": "斯庫圖斯塔德農家樂，有提供早餐"
+      }
+     ]
     },
     {
-     "id": "iqfrg69g",
-     "spot": "svarta-kaffid",
-     "note": "Reykjavík最好喝的麵包湯",
-     "title": "Svarta Kaffið 麵包湯"
+     "id": "ddv58v0l",
+     "items": [
+      {
+       "id": "idufa2vn",
+       "spot": "skutustadir-farmers-guesthouse",
+       "title": "Skútustaðir farmers guesthouse-第四天住宿"
+      },
+      {
+       "id": "ipb3c41v",
+       "spot": "skutustadagigar-2",
+       "title": "Skútustaðagígar 偽火山口"
+      },
+      {
+       "id": "iuzbekgt",
+       "spot": "dettifoss-parking-east",
+       "title": "Dettifoss Parking (East) 黛提瀑布東側停車場",
+       "note": "走864號公路，路況較顛波難走，但風景比較壯麗，停車場廁所冬季常關閉。",
+       "remind": "前往前先查詢是否封路。"
+      },
+      {
+       "id": "ilby95cm",
+       "spot": "dettifoss",
+       "note": "西岸走862 號公路，路況較好，但遊客多。\n東岸走864 號公路，路況較差，冬季容易封路。",
+       "title": "Dettifoss 黛提瀑布"
+      },
+      {
+       "id": "is1qsvyi",
+       "spot": "asbyrgi",
+       "title": "Ásbyrgi 馬蹄峽谷"
+      },
+      {
+       "id": "ieqhjebz",
+       "spot": "studlagil-east-side-parking",
+       "title": "Stuðlagil - East Side Parking 斯圖拉吉爾峽谷東側停車場",
+       "note": "東岸（Klaustursel 方向），觀景視角\t可走到峽谷底部與河岸旁，近距離接觸玄武岩柱，需走一段碎石與自然小徑，單程約 30 分鐘至 1.5 小時不等"
+      },
+      {
+       "id": "i54g6trk",
+       "spot": "studlagil-canyon",
+       "note": "峽谷兩岸之間沒有橋樑相通，出發前需決定要從哪一側前往。\n東岸（Klaustursel 方向），可走到峽谷底部與河岸旁，近距離接觸玄武岩柱（經典近景角度），需走一段碎石與自然小徑，單程約 30 分鐘至 1.5 小時不等，碎石路與農路較顛簸，沿途設施較少。\n西岸（Grund 方向），主要在上方觀景台俯瞰峽谷與河流全景，步行時間較短，需走一段階梯前往觀景平台，設有觀景平台、洗手間與季節性餐車/露營區等設施。",
+       "title": "Stuðlagil Canyon 斯圖德拉吉爾玄武岩峽谷"
+      },
+      {
+       "id": "ip0frx2b",
+       "spot": "ormurinn-guesthouse",
+       "title": "Ormurinn Guesthouse-第五天住宿"
+      }
+     ]
     },
     {
-     "id": "ixwh6dj7",
-     "spot": "braud-co",
-     "title": "Braud & Co 烘焙麵包店(肉桂捲)",
-     "note": "Brauð & Co \n營業時間：06:30-17:00\n地址：Frakkastígur 16, 101 Reykjavík, Iceland"
+     "id": "dqy9hgjz",
+     "items": [
+      {
+       "id": "i0b8cv3l",
+       "spot": "ormurinn-guesthouse",
+       "title": "Ormurinn Guesthouse-第五天住宿"
+      },
+      {
+       "id": "ipageqwt",
+       "spot": "seydisfjordur",
+       "title": "Seyðisfjörður 塞濟斯菲厄澤-白日夢冒險王小鎮"
+      },
+      {
+       "id": "ix5ng4dy",
+       "spot": "seydisfjardarkirkja",
+       "title": "Seyðisfjarðarkirkja 塞濟斯菲厄澤教堂(藍色教堂與彩虹街)"
+      },
+      {
+       "id": "iidof1j7",
+       "spot": "how-s-it-going-phone-booth",
+       "title": "How's It Going? Phone Booth 電話亭裝置藝術"
+      },
+      {
+       "id": "iqjsius6",
+       "spot": "gufufoss",
+       "title": "Gufufoss 蒸汽瀑布"
+      },
+      {
+       "id": "i5drcahl",
+       "spot": "bulandstindur-2",
+       "title": "Búlandstindur 金字塔山"
+      },
+      {
+       "id": "ivy5jmur",
+       "spot": "eggin-i-gledivik",
+       "title": "Eggin í Gleðivík 巨型蛋雕塑"
+      },
+      {
+       "id": "igcjshht",
+       "spot": "viking-cafe-guesthouse",
+       "title": "Viking Cafe & Guesthouse 維京咖啡-西角山/蝙蝠山入園購票區",
+       "note": "要進去拍 西角山/蝙蝠山 需要先在這邊買票"
+      },
+      {
+       "id": "i54nsens",
+       "spot": "vestrahorn-2",
+       "note": "需要入場費，天氣不好可以考慮不要進去，漲潮時才可以拍到倒影",
+       "title": "Vestrahorn 蝙蝠山/西角山"
+      },
+      {
+       "id": "ixadklse",
+       "spot": "stokksnes",
+       "title": "Stokksnes 黑沙灘-拍攝西角山/蝙蝠山倒影最佳點",
+       "note": "Stokksnes 為可以欣賞「西角山Vestrahorn 和蝙蝠山Brunnhorn」最佳角度的私人黑沙灘。"
+      },
+      {
+       "id": "ie2shjs6",
+       "spot": "hofn-2",
+       "title": "Höfn 赫本/霍芬"
+      },
+      {
+       "id": "ifl8fnc5",
+       "spot": "pakkhus-restaurant",
+       "title": "Pakkhús Restaurant 龍蝦餐廳"
+      },
+      {
+       "id": "iz8t2ew4",
+       "spot": "hofn-hi-hostel",
+       "title": "Höfn HI Hostel-第六天住宿"
+      }
+     ]
     },
     {
-     "id": "i1nsbnr6",
-     "spot": "skolavordustigur",
-     "title": "Skólavörðustígur 雷克雅未克彩虹街",
-     "note": "沿著彩虹路面往高處走，可拍出彩虹街道延伸至 哈爾格林姆教堂 的經典畫面。"
+     "id": "dmsgpk55",
+     "items": [
+      {
+       "id": "im1ktfgp",
+       "spot": "hofn-hi-hostel",
+       "title": "Höfn HI Hostel-第六天住宿"
+      },
+      {
+       "id": "iitugn80",
+       "spot": "blue-ice-lake-diamond-beach-parking-nort",
+       "title": "Blue Ice Lake / Diamond Beach Parking North 冰河湖/鑽石沙灘停車場",
+       "note": "也是藍冰洞tour集合地點"
+      },
+      {
+       "id": "iii20e4n",
+       "spot": "jokulsarlon-2",
+       "title": "Jökulsárlón 冰河湖"
+      },
+      {
+       "id": "irdmz5pq",
+       "spot": "diamond-beach-ice-on-beach",
+       "title": "Diamond Beach 鑽石沙灘-沙灘冰塊"
+      },
+      {
+       "id": "izv0dh36",
+       "spot": "diamond-beach-ice-in-lake",
+       "title": "Diamond Beach 鑽石沙灘-冰河湖浮冰"
+      },
+      {
+       "id": "ifr24clb",
+       "spot": "crystal-blue-ice-cave-super-jeep-tour-me",
+       "title": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point(Jökulsárlón)-藍冰洞Tour集合點",
+       "note": "水晶藍冰洞超級吉普車之旅集合地點",
+       "remind": "13:00-16:00\n12:40前須報到完畢"
+      },
+      {
+       "id": "i8w9tx66",
+       "spot": "fjallsarlon-2",
+       "title": "※Fjallsárlón 小冰河湖"
+      },
+      {
+       "id": "idbcspds",
+       "spot": "mulagljufur-2",
+       "note": "來回健行約 1.5 小時，抓緊日照",
+       "title": "※Múlagljúfur 侏儸紀峽谷"
+      },
+      {
+       "id": "iiueq8po",
+       "spot": "hofskirkja-2",
+       "note": "草皮屋頂教堂",
+       "title": "※Hofskirkja 霍夫斯草皮教堂"
+      },
+      {
+       "id": "izjsrgms",
+       "spot": "litla-hof",
+       "title": "Litla Hof-第七天住宿",
+       "note": "離冰川健行Tour 20min車程"
+      }
+     ]
     },
     {
-     "id": "i9afj3kw",
-     "spot": "hallgrimskirkja-2",
-     "title": "Hallgrímskirkja 哈爾格林姆教堂"
+     "id": "dvm9926g",
+     "items": [
+      {
+       "id": "ihjc06f5",
+       "spot": "litla-hof",
+       "title": "Litla Hof-第七天住宿"
+      },
+      {
+       "id": "is2npmu8",
+       "spot": "vatnajokull-blue-ice-glacier-hike-meetin",
+       "note": "瓦特那冰川藍冰健行 09:30–13:30\n9:10前需報到完畢",
+       "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)-冰川健行集合點",
+       "remind": "全年皆可參加。夏季（6–8 月）日照長、氣溫較宜人；冬季（10–3 月）則有機會參加「冰川健行＋藍冰洞探險」的季節限定組合團。"
+      },
+      {
+       "id": "iypalqsb",
+       "spot": "fjadrargljufur-parking",
+       "title": "Fjaðrárgljúfur parking 羽毛峽谷停車場"
+      },
+      {
+       "id": "i84p6off",
+       "spot": "fjadrargljufur-2",
+       "title": "Fjaðrárgljúfur 羽毛峽谷"
+      },
+      {
+       "id": "ik5mlcn3",
+       "spot": "skaftarhreppur-waterfall",
+       "title": "Skaftárhreppur Waterfall 瀑布"
+      },
+      {
+       "id": "ihha0ic6",
+       "spot": "reynir-guesthouse",
+       "title": "Reynir Guesthouse-第八天住宿",
+       "note": "黑沙灘附近"
+      }
+     ]
     },
     {
-     "id": "il1zd82e",
-     "spot": "moar-guesthouse",
-     "title": "Moar Guesthouse-第一天住宿"
+     "id": "do7edugh",
+     "items": [
+      {
+       "id": "in9dq3bw",
+       "spot": "reynir-guesthouse",
+       "title": "Reynir Guesthouse-第八天住宿"
+      },
+      {
+       "id": "i2n0orul",
+       "spot": "vik-i-myrdal-church",
+       "title": "Vík i Myrdal Church  維克教堂",
+       "note": "停車費自由捐贈"
+      },
+      {
+       "id": "ixdq160p",
+       "spot": "vik-parking-black-sand-beach",
+       "note": "免費",
+       "title": "Vik-Parking Black Sand Beach 維克黑沙灘停車場"
+      },
+      {
+       "id": "i3q5utxk",
+       "spot": "vikurfjara-black-sand-beach",
+       "title": "Víkurfjara Black Sand Beach 維克黑沙灘"
+      },
+      {
+       "id": "i8rv2ao3",
+       "spot": "parkplatz-fur-strand",
+       "title": "Parkplatz für Strand 雷尼斯黑沙灘停車場"
+      },
+      {
+       "id": "iqy3b5ja",
+       "spot": "reynisfjara-2",
+       "title": "Reynisfjara 雷尼斯黑沙灘",
+       "remind": "注意潮汐，小心海浪"
+      },
+      {
+       "id": "imhcubyt",
+       "spot": "dyrholaey-2",
+       "title": "※Dyrhólaey 海蝕洞燈塔"
+      },
+      {
+       "id": "ib82ei4t",
+       "spot": "skogafoss-parking",
+       "title": "Skógafoss Parking 史可加瀑布停車場"
+      },
+      {
+       "id": "ijv01gqo",
+       "spot": "skogafoss-2",
+       "title": "Skógafoss 史可加爾瀑布(彩虹瀑布)"
+      },
+      {
+       "id": "i3p6adrp",
+       "spot": "hestavadsfoss",
+       "title": "Hestavaðsfoss 瀑布"
+      },
+      {
+       "id": "iorrk4yd",
+       "spot": "steinbogafoss",
+       "title": "Steinbogafoss 瀑布"
+      },
+      {
+       "id": "ipf70thd",
+       "spot": "seljalandsfoss-parking",
+       "title": "Seljalandsfoss Parking 塞里雅蘭瀑布停車場"
+      },
+      {
+       "id": "ihfcqosq",
+       "spot": "seljalandsfoss-2",
+       "title": "Seljalandsfoss 塞里雅蘭瀑布(水濂洞瀑布)"
+      },
+      {
+       "id": "i1o70mt2",
+       "spot": "gljufrabui-2",
+       "title": "Gljúfrabúi 秘密瀑布",
+       "note": "可能需要涉水"
+      },
+      {
+       "id": "i3x6qr7n",
+       "spot": "gesthus-selfoss",
+       "title": "Gesthús Selfoss-第九天住宿",
+       "note": "小木屋"
+      }
+     ]
+    },
+    {
+     "id": "dzafo2ts",
+     "items": [
+      {
+       "id": "irvsga32",
+       "spot": "gesthus-selfoss",
+       "title": "Gesthús Selfoss-第九天住宿"
+      },
+      {
+       "id": "iu7ap16v",
+       "spot": "kerid-parking",
+       "title": "Kerið Parking 火口湖停車軮"
+      },
+      {
+       "id": "ipavge27",
+       "spot": "kerid-2",
+       "title": "Kerið 火口湖",
+       "note": "需入場費，依人為單位"
+      },
+      {
+       "id": "isk731ye",
+       "spot": "geysir-parking",
+       "title": "Geysir Parking 蓋錫爾與斯特羅柯間歇泉停車場"
+      },
+      {
+       "id": "ia9rwcdh",
+       "spot": "geysir-strokkur",
+       "title": "Geysir (蓋錫爾／大間歇泉）與 Strokkur（史托克／斯特羅柯間歇泉）",
+       "note": "Geysir長期休眠中，目前活耀的是Strokkur"
+      },
+      {
+       "id": "i4rvfacz",
+       "spot": "gullfoss-falls-car-park",
+       "title": "Gullfoss falls Car Park 古佛斯瀑布停車場"
+      },
+      {
+       "id": "ikecfz1x",
+       "spot": "gullfoss-2",
+       "title": "Gullfoss 古佛斯瀑布"
+      },
+      {
+       "id": "ixwf1y0w",
+       "spot": "bruarfoss-parking",
+       "title": "Brúarfoss Parking 藍色秘境瀑布停車場"
+      },
+      {
+       "id": "ih8ud5bx",
+       "spot": "bruarfoss-2",
+       "title": "Brúarfoss 藍色秘境瀑布"
+      },
+      {
+       "id": "illjgxec",
+       "spot": "thingvellir-parking",
+       "title": "Þingvellir Parking 辛格韋德利國家公園停車場"
+      },
+      {
+       "id": "i24fowz4",
+       "spot": "thingvellir-2",
+       "title": "Þingvellir 辛格韋德利國家公園"
+      },
+      {
+       "id": "is63qv0c",
+       "spot": "grindavik-guesthouse",
+       "title": "Grindavik Guesthouse-第十天住宿"
+      }
+     ]
+    },
+    {
+     "id": "dsksliyp",
+     "items": [
+      {
+       "id": "i1xfjszi",
+       "spot": "grindavik-guesthouse",
+       "title": "Grindavik Guesthouse-第十天住宿"
+      },
+      {
+       "id": "it98j06i",
+       "spot": "blue-lagoon-parking",
+       "title": "Blue Lagoon Parking 藍湖溫泉停車場"
+      },
+      {
+       "id": "iq94fe3b",
+       "spot": "blue-lagoon-blaa-lonid",
+       "title": "Blue Lagoon(Bláa lónið) 藍湖溫泉",
+       "note": "需預訂。第一時段8:00AM入場\n沒限時間"
+      },
+      {
+       "id": "it7cjobl",
+       "spot": "gunnuhver-east-parking",
+       "title": "Gunnuhver East Parking 地熱區停車場"
+      },
+      {
+       "id": "i8dbxjeh",
+       "spot": "gunnuhver-2",
+       "title": "Gunnuhver 地熱區"
+      },
+      {
+       "id": "ibuuci9e",
+       "spot": "reykjanes-2",
+       "title": "※Reykjanes 雷恰內斯"
+      },
+      {
+       "id": "in08pu6m",
+       "spot": "perlan",
+       "title": "※Perlan 珍珠樓博物館",
+       "note": "需購票入場"
+      },
+      {
+       "id": "itfb5xxw",
+       "spot": "hofdi-house",
+       "title": "※Höfði House 霍夫迪樓"
+      },
+      {
+       "id": "iqe1jj4v",
+       "spot": "baejarins-beztu-pylsur",
+       "title": "Bæjarins Beztu Pylsur BBP熱狗堡",
+       "note": "號稱歐洲最好吃的肉狗堡，美國前總統柯林頓有吃過"
+      },
+      {
+       "id": "i128x9nn",
+       "spot": "refurinn-guesthouse",
+       "note": "整理行李",
+       "title": "Refurinn Guesthouse-第十一天住宿"
+      }
+     ]
+    },
+    {
+     "id": "d1smq5zt",
+     "items": [
+      {
+       "id": "iqnnexkb",
+       "spot": "refurinn-guesthouse",
+       "title": "Refurinn Guesthouse-第十一天住宿"
+      },
+      {
+       "id": "ifc3aypc",
+       "spot": "keflavik-airport-kef"
+      }
+     ]
     }
    ]
   },
   {
-   "id": "d34hmpu9",
-   "items": [
+   "id": "pjyen9n2",
+   "name": "方案 B",
+   "days": [
     {
-     "id": "iodupgun",
-     "spot": "moar-guesthouse",
-     "title": "Moar Guesthouse-第一天住宿"
+     "id": "deg3twxi",
+     "items": [
+      {
+       "id": "izwyo0ps",
+       "spot": "keflavik-airport-kef",
+       "title": "Keflavík Airport(KEF) 凱夫拉維克國際機場",
+       "note": "10:30 已確定：航班抵達。入境與領行李預留約1小時。"
+      },
+      {
+       "id": "i3t2rie1",
+       "title": "取車（機場租車櫃台）",
+       "note": "12:00 辦理取車並拍照留存車況，建議加保砂石與強風險；採買水和補給。",
+       "remind": "🍽 午餐：機場或沿途加油站熱狗（約800–900 ISK）。"
+      },
+      {
+       "id": "ixtmj0cf",
+       "spot": "hallgrimskirkja",
+       "title": "Hallgrímskirkja 哈爾格林姆教堂",
+       "note": "13:20 車程約50分鐘；登塔約45分鐘，需購票。"
+      },
+      {
+       "id": "i2fgusc3",
+       "spot": "skolavordustigur",
+       "title": "Skólavörðustígur Regnbogagatan 彩虹街",
+       "note": "14:30 順著教堂下坡步行，約20分鐘。",
+       "remind": "🍽 午餐：Svarta Kaffið 麵包湯（Laugavegur 54；湯+啤酒套餐約3,800 ISK，單點較便宜）。"
+      },
+      {
+       "id": "ihzvl39t",
+       "spot": "harpa",
+       "title": "Harpa 哈帕音樂廳",
+       "note": "15:00 步行約15分鐘；外觀與內部大廳約30分鐘。",
+       "remind": "🍽 點心：Bæjarins Beztu 熱狗（Tryggvagata 1，離 Harpa 步行約5分鐘；約800–900 ISK，點 eina með öllu）。"
+      },
+      {
+       "id": "i3k92ufp",
+       "spot": "sun-voyager-solfar",
+       "title": "Sun Voyager Reykjavík 太陽航海者",
+       "note": "15:45 沿海濱步行約10分鐘，停留約20分鐘。"
+      },
+      {
+       "id": "itzllop5",
+       "spot": "grotta-lighthouse",
+       "title": "Grótta Lighthouse 格羅塔燈塔",
+       "note": "16:30 車程約15分鐘；日落約17:15，需先查潮汐，漲潮時步道會被淹沒。"
+      },
+      {
+       "id": "im3jfrp6",
+       "title": "住宿：Borgarnes",
+       "note": "17:30 車程約1小時15分，夜間行駛請放慢；當晚住博爾加內斯。",
+       "remind": "🍽 晚餐：Bónus 超市（Digranesgötu 6）熟食或自煮；隔天早餐買 Geirabakarí 肉桂麵包。"
+      }
+     ]
     },
     {
-     "id": "iwpy45ag",
-     "spot": "ytri-tunga-beach-parking",
-     "title": "Ytri Tunga 海豹沙灘-停車場",
-     "note": "要停車費，有簡易廁所"
+     "id": "du7obyik",
+     "items": [
+      {
+       "id": "iwx39nzp",
+       "spot": "grabrok",
+       "title": "Grábrók 格拉布魯克火山口",
+       "note": "09:15 車程約30分鐘；步道登頂約40分鐘，風大時留意安全。",
+       "remind": "🍽 早餐：Geirabakarí 的 snúður（半甜麵包，Borgarnes 名物）買好帶走。"
+      },
+      {
+       "id": "ir3e4j42",
+       "spot": "ytri-tunga-2",
+       "title": "Ytri Tunga 海豹沙灘",
+       "note": "11:30 車程約1小時15分；11月海豹較少，請保持距離。"
+      },
+      {
+       "id": "irdnr8dx",
+       "spot": "budakirkja-2",
+       "title": "Búðakirkja 布迪爾黑教堂",
+       "note": "12:15 車程約30分鐘；教堂內部通常不開放，外觀拍照約20分鐘。"
+      },
+      {
+       "id": "iwbl4ykq",
+       "spot": "bjarnarfoss-2",
+       "title": "Bjarnarfoss 巴爾納瀑布",
+       "note": "12:50 車程約15分鐘；短程步行拍攝，約30分鐘。"
+      },
+      {
+       "id": "itjx96e9",
+       "spot": "arnarstapi-2",
+       "title": "Arnarstapi 阿爾納斯塔皮",
+       "note": "13:45 午餐；海岸步道約45分鐘，懸崖邊請勿靠近。",
+       "remind": "🍽 午餐：自備三明治或麵包（前晚在超市買）；景區餐飲少且偏貴。"
+      },
+      {
+       "id": "ih2it24t",
+       "spot": "hellnar",
+       "title": "Hellnar 海德納爾",
+       "note": "14:45 車程約10分鐘；停留約30分鐘。"
+      },
+      {
+       "id": "ip9yek5y",
+       "spot": "londrangar-2",
+       "title": "Lóndrangar 怪物海岸",
+       "note": "15:30 車程約20分鐘；停留約20分鐘。"
+      },
+      {
+       "id": "iczerl7v",
+       "spot": "djupalonssandur-2",
+       "title": "Djúpalónssandur 黑沙灘",
+       "note": "16:00 停留約30分鐘，海浪強勁；日落約16:50，天色漸暗。"
+      },
+      {
+       "id": "iufjob34",
+       "spot": "snaefellsjokull",
+       "title": "Snæfellsjökull 斯奈菲爾火山冰川",
+       "note": "16:45 沿574號路遠眺冰川，不安排登頂。"
+      },
+      {
+       "id": "iaukfx29",
+       "title": "住宿：Hellissandur / Ólafsvík 一帶",
+       "note": "17:15 車程約25分鐘；當晚住斯奈山半島。",
+       "remind": "🍽 晚餐：超市或加油站熱狗。"
+      }
+     ]
     },
     {
-     "id": "i5j3158s",
-     "spot": "ytri-tunga-2",
-     "title": "Ytri Tunga 海豹沙灘",
-     "note": "建議退潮的時候來，海豹有可能會爬到玄武岩礁石上曬太陽。",
-     "remind": "務必保持 50 公尺以上的安全與禮貌距離。"
+     "id": "dic8xad9",
+     "items": [
+      {
+       "id": "i1blm6i1",
+       "spot": "ingjaldsholskirkja-2",
+       "title": "Ingjaldshólskirkja 紅教堂",
+       "note": "09:15 就在住宿附近，停留約20分鐘。"
+      },
+      {
+       "id": "isi5qhyu",
+       "spot": "grundarfjordur",
+       "title": "Grundarfjörður 格倫達菲厄澤",
+       "note": "10:15 車程約50分鐘；補給與咖啡。"
+      },
+      {
+       "id": "iqhi35cv",
+       "spot": "kirkjufellsfoss-view-point",
+       "title": "Kirkjufellsfoss 教會山瀑布",
+       "note": "10:45 停留約30分鐘；冬季路面易滑。"
+      },
+      {
+       "id": "i0atnvuq",
+       "spot": "kirkjufell",
+       "title": "Kirkjufell 教會山",
+       "note": "11:30 對面停車場即可拍攝，約20分鐘。"
+      },
+      {
+       "id": "i7ole8vj",
+       "spot": "berserkjahraun",
+       "title": "Berserkjahraun 貝爾塞克熔岩區",
+       "note": "12:15 車程約30分鐘；路邊停留拍照。"
+      },
+      {
+       "id": "ic870ln4",
+       "spot": "stykkisholmur",
+       "title": "Stykkishólmur 斯蒂基斯霍爾米",
+       "note": "13:00 午餐並散步，約1小時。",
+       "remind": "🍽 午餐：Nesbrauð 麵包店（麵包、肉桂捲與輕食）。"
+      },
+      {
+       "id": "iwc0rrqk",
+       "title": "住宿：Hvammstangi",
+       "note": "17:00 14:15出發，車程約2小時45分，走58→60→59號路；冬季Brattabrekka山路可能封閉，出發前查road.is。",
+       "remind": "🍽 晚餐：自備（路上先補給），小鎮餐廳較少。"
+      }
+     ]
     },
     {
-     "id": "i338v78r",
-     "spot": "budakirkja-2",
-     "title": "Búðakirkja 布迪爾黑教堂",
-     "note": "教堂前方空地就可以停車"
+     "id": "da3fad3z",
+     "items": [
+      {
+       "id": "iwr6pz2h",
+       "spot": "kolugljufur-2",
+       "title": "Kolugljúfur 巨人峽谷",
+       "note": "09:15 車程約25分鐘；峽谷邊緣無護欄，停留約30分鐘。"
+      },
+      {
+       "id": "irmtek12",
+       "spot": "hvitserkur",
+       "title": "Hvítserkur 犀牛石",
+       "note": "10:30 走711號路，部分為碎石路，冬季可能結冰；退潮時可走近，需注意泥濘。"
+      },
+      {
+       "id": "ic1m79t7",
+       "spot": "blonduos",
+       "title": "Blönduós 布倫迪歐斯",
+       "note": "12:00 午餐，教堂外觀拍照。",
+       "remind": "🍽 午餐：加油站熱狗或自備三明治。"
+      },
+      {
+       "id": "i1bcjxpk",
+       "spot": "vioimyrarkirkja-turf-church",
+       "title": "Víðimýrarkirkja 維德麥里教堂",
+       "note": "13:15 車程約45分鐘；草皮教堂冬季通常不開放內部，外觀約20分鐘。"
+      },
+      {
+       "id": "iv1pno8i",
+       "spot": "varmahlid",
+       "title": "Varmahlíð 馬場區",
+       "note": "13:45 冰島馬牧場，停留約20分鐘。"
+      },
+      {
+       "id": "i772lu2i",
+       "spot": "glaumbaer-turf-house",
+       "title": "Glaumbær Turf House 格勞姆拜爾草皮屋",
+       "note": "14:10 可略過：往北繞約10公里，冬季館內通常不開放；略過則直接前往阿克雷里。"
+      },
+      {
+       "id": "iaucoasw",
+       "spot": "oxnadalur",
+       "title": "Öxnadalur 山谷",
+       "note": "15:30 沿途山谷景觀，路邊停留拍照。"
+      },
+      {
+       "id": "itizsej9",
+       "spot": "akureyrarkirkja",
+       "title": "Akureyrarkirkja 阿克雷里大教堂",
+       "note": "16:00 車程約1小時15分；日落約16:45。",
+       "remind": "🍽 點心：Bakaríið við Brúna（Dalsbraut 1）麵包、kleinur 與肉桂捲。"
+      },
+      {
+       "id": "i78q8fqo",
+       "spot": "lystigardurinn",
+       "title": "Lystigarður Akureyrar 北極植物園",
+       "note": "16:30 冬季可能已關閉，請先確認；關閉則改逛市區與晚餐。"
+      },
+      {
+       "id": "iqzvucoq",
+       "title": "住宿：Akureyri",
+       "note": "17:00 市區晚餐，當晚住阿克雷里。",
+       "remind": "🍽 晚餐：Pylsuvagninn 熱狗（阿克雷里）或超市自煮。"
+      }
+     ]
     },
     {
-     "id": "ipwc3hcp",
-     "spot": "bjarnarfoss-view-point-parking",
-     "title": "Bjarnarfoss 瀑布-停車場",
-     "note": "可以在停車場遠眺山巒及瀑布"
+     "id": "d7z65el5",
+     "items": [
+      {
+       "id": "ixv74v5x",
+       "spot": "godafoss",
+       "title": "Goðafoss 眾神瀑布",
+       "note": "09:30 08:45出發，車程約40分鐘；停留約45分鐘。"
+      },
+      {
+       "id": "i0t82ooa",
+       "spot": "skutustadagigar-2",
+       "title": "Skútustaðagígar 偽火山口",
+       "note": "10:50 車程約50分鐘；環形步道約30分鐘。"
+      },
+      {
+       "id": "ioltlw3v",
+       "spot": "dimmuborgir-2",
+       "title": "Dimmuborgir 黑色城堡",
+       "note": "12:00 車程約15分鐘；步道約45分鐘，午餐可在附近。",
+       "remind": "🍽 午餐：自備（早上在阿克雷里麵包店或超市買）。"
+      },
+      {
+       "id": "idbgfboz",
+       "spot": "hverfell",
+       "title": "Hverfell 惠爾火山",
+       "note": "13:15 車程約10分鐘；登頂環繞約1小時，風大且多碎石。"
+      },
+      {
+       "id": "ihiv3f4c",
+       "spot": "grjotagja-2",
+       "title": "Grjótagjá 洞穴溫泉",
+       "note": "14:30 停留約15分鐘，目前禁止下水。"
+      },
+      {
+       "id": "ilfngwps",
+       "spot": "hverir-2",
+       "title": "Hverir 地熱谷",
+       "note": "14:50 停留約30分鐘，請走在步道上。"
+      },
+      {
+       "id": "ibpsi6fd",
+       "spot": "viti-in-krafla",
+       "title": "Viti 維提火山湖",
+       "note": "15:40 車程約20分鐘；日落約16:20，視天色決定是否前往。"
+      },
+      {
+       "id": "i0dy2ila",
+       "spot": "myvatn-nature-baths-jardbodin",
+       "title": "Mývatn Nature Baths (Jarðböðin) 米湖溫泉",
+       "note": "17:30 泡湯約2小時，建議事先預訂；自備泳衣與毛巾。"
+      },
+      {
+       "id": "iw3inrns",
+       "title": "住宿：Reykjahlíð（米湖周邊）",
+       "note": "19:30 當晚住米湖。",
+       "remind": "🍽 晚餐：超市自煮；米湖周邊餐廳偏貴。"
+      }
+     ]
     },
     {
-     "id": "ic4jlkiz",
-     "spot": "bjarnarfoss-2",
-     "title": "Bjarnarfoss 瀑布",
-     "note": "時間充足再考慮走進去，時間有限可以在停車場拍拍遠景就很美了。"
+     "id": "d978jgen",
+     "items": [
+      {
+       "id": "i5fk1out",
+       "spot": "dettifoss",
+       "title": "Dettifoss 黛提瀑布",
+       "note": "09:30 08:45出發，車程約45分鐘；走西岸862號路，東岸864號路冬季常封閉；水氣大請穿防水衣物。"
+      },
+      {
+       "id": "i3usht18",
+       "spot": "modrudalur-2",
+       "title": "Möðrudalur 莫茲魯達勒",
+       "note": "11:45 車程約1小時30分；停留約15分鐘。"
+      },
+      {
+       "id": "ix2k2a2x",
+       "spot": "egilsstadir",
+       "title": "Egilsstaðir 埃伊爾斯塔濟",
+       "note": "13:15 車程約1小時30分；午餐與加油，約45分鐘。",
+       "remind": "🍽 午餐：加油站熱狗，並在超市補給接下來兩天的食物。"
+      },
+      {
+       "id": "i7qzfbqp",
+       "spot": "bulandstindur",
+       "title": "Búlandstindur 金字塔山",
+       "note": "15:45 14:00出發，車程約1小時45分；Breiðdalsheiði路段冬季先查路況。"
+      },
+      {
+       "id": "imuy2k94",
+       "spot": "eggin-i-gledivik",
+       "title": "Eggin í Gleðivík 海邊巨蛋雕塑",
+       "note": "16:15 車程約20分鐘；天色漸暗，停留約15分鐘。"
+      },
+      {
+       "id": "ilyf0d95",
+       "spot": "pakkhus-restaurant",
+       "title": "Pakkhús Restaurant 龍蝦餐廳",
+       "note": "17:30 車程約1小時；晚餐吃小龍蝦。",
+       "remind": "🍽 晚餐：Pakkhús Restaurant（已選）小龍蝦料理；單價較高，想省可兩人分享一份主菜加麵包。"
+      },
+      {
+       "id": "i1w28cyo",
+       "title": "住宿：Höfn",
+       "note": "19:00 當晚住赫本，隔天要往冰河湖。"
+      }
+     ]
     },
     {
-     "id": "inryo2nz",
-     "spot": "arnarstapi-2",
-     "title": "Arnarstapi 阿爾納斯塔皮",
-     "note": "主要景點：加特克萊圖爾海蝕拱門(Gatklettur)、巴爾德爾石像(Barodar)、玄武岩懸崖與石橋(Stone Bridge)"
+     "id": "dtn6yc0s",
+     "items": [
+      {
+       "id": "iuth5usi",
+       "spot": "vestrahorn",
+       "title": "Vestrahorn 西角山/蝙蝠山",
+       "note": "09:30 09:05自赫本出發，車程約20分鐘；需在維京咖啡館購票，停留約1小時15分。",
+       "remind": "🍽 早餐：在 Höfn 超市買麵包或 skyr 自備。"
+      },
+      {
+       "id": "i9ylqyp8",
+       "title": "Diamond Beach",
+       "note": "11:55 10:45出發，車程約1小時10分；停留約25分鐘，注意海浪。"
+      },
+      {
+       "id": "ixaeqpa1",
+       "spot": "crystal-blue-ice-cave-super-jeep-tour-me",
+       "title": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point (Jökulsárlón) 水晶藍冰洞超級吉普車之旅集合點",
+       "note": "12:20 已確定：13:00水晶藍冰洞超級吉普車之旅，最晚12:40抵達（提前20分鐘），建議12:20到。行程預估3到4小時，結束時間以業者公告為準。",
+       "remind": "🍽 午餐：冰河湖遊客中心咖啡廳簡餐，或自備三明治（建議自備，節省時間）。"
+      },
+      {
+       "id": "iuwhg394",
+       "title": "住宿：Freysnes / Hof（Skaftafell 附近）",
+       "note": "17:15 行程結束後車程約1小時；夜間行駛請小心。",
+       "remind": "🍽 晚餐：Freysnes 加油站餐廳（漢堡、熱狗、午餐特餐，Skaftafell 附近少數便宜選擇）。"
+      }
+     ]
     },
     {
-     "id": "ic6j96ti",
-     "spot": "hellnar",
-     "title": "Hellnar 海德納爾",
-     "note": "主要景點：小鎮外圍的海崖與步道是"
+     "id": "dgp0uwb5",
+     "items": [
+      {
+       "id": "i60fs7vb",
+       "spot": "vatnajokull-blue-ice-glacier-hike-meetin",
+       "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell) 瓦特納冰川藍冰健行集合點",
+       "note": "08:30 已確定：09:00瓦特納冰川藍冰健行，最晚08:40抵達（提前20分鐘），建議08:30到，08:10自住宿出發。"
+      },
+      {
+       "id": "i8v5bfb0",
+       "spot": "skaftafell",
+       "title": "Skaftafell 斯卡夫塔山",
+       "note": "12:30 健行結束後在遊客中心午餐（結束時間以業者公告為準）。",
+       "remind": "🍽 午餐：Freysnes 加油站餐廳或自備。"
+      },
+      {
+       "id": "id6b5jow",
+       "spot": "svartifoss",
+       "title": "Svartifoss 黑瀑布",
+       "note": "13:15 步行往返約1.5小時；冬季步道可能結冰，需防滑。"
+      },
+      {
+       "id": "i10ypve9",
+       "title": "住宿：Kirkjubæjarklaustur",
+       "note": "16:30 15:00出發，車程約1小時30分；鎮上有Systrafoss可順路看。",
+       "remind": "🍽 晚餐：Vík 到 Klaustur 之間餐飲少，建議在 Freysnes 先買好。"
+      }
+     ]
     },
     {
-     "id": "izq7nbtu",
-     "spot": "laugarbrekka-snaefellsnes",
-     "title": "Laugarbrekka (Snæfellsnes) 遠行者-古德里德青銅雕像<維京女人雕像>",
-     "note": "一個雕塑品，有時間有路過可以去看看，不需要特別繞過去"
+     "id": "dkr25cj3",
+     "items": [
+      {
+       "id": "ipzkiovz",
+       "spot": "fjadrargljufur",
+       "title": "Fjaðrárgljúfur 羽毛峽谷",
+       "note": "09:15 車程約10分鐘；步道約1小時，11月天色微亮請提早。"
+      },
+      {
+       "id": "id8k67a3",
+       "spot": "vik-i-myrdal-church",
+       "title": "Vík í Mýrdal Church 維克教堂",
+       "note": "11:15 車程約1小時15分；停留約15分鐘。",
+       "remind": "🍽 午餐：N1 加油站熱狗，或 Wok on Vík 等平價小店。"
+      },
+      {
+       "id": "igenanjs",
+       "spot": "reynisdrangar",
+       "title": "Reynisdrangar 雷尼斯得藍格崖",
+       "note": "11:45 維克鎮旁觀景，約15分鐘。"
+      },
+      {
+       "id": "i29s2to4",
+       "spot": "reynisfjara-2",
+       "title": "Reynisfjara 雷尼斯黑沙灘",
+       "note": "12:15 停留約1小時；瘋狗浪極度危險，嚴禁靠近海水。"
+      },
+      {
+       "id": "iwyajd5v",
+       "spot": "dyrholaey-2",
+       "title": "Dyrhólaey 海蝕洞燈塔 / 迪霍拉里半島",
+       "note": "13:45 停留約45分鐘；冬季強風，燈塔上方道路可能封閉。"
+      },
+      {
+       "id": "iefwvtw1",
+       "spot": "skogafoss",
+       "title": "Skógafoss 彩虹瀑布(斯科加爾瀑布)",
+       "note": "15:10 車程約40分鐘；停留約40分鐘。"
+      },
+      {
+       "id": "is87h4vd",
+       "spot": "seljalandsfoss",
+       "title": "Seljalandsfoss 水濂洞瀑布(塞里雅蘭瀑布)",
+       "note": "16:20 車程約30分鐘；日落約16:30，冬季瀑布後方步道常封閉。"
+      },
+      {
+       "id": "ijnoidsq",
+       "spot": "gljufrabui",
+       "title": "Gljúfrabúi 秘密瀑布",
+       "note": "16:50 步行約5分鐘；需防水鞋，天色已暗請帶頭燈。"
+      },
+      {
+       "id": "i56ujom0",
+       "title": "住宿：Selfoss",
+       "note": "18:00 車程約45分鐘；市區晚餐與補給。",
+       "remind": "🍽 晚餐：Pylsuvagninn 熱狗店（Selfoss，營業超過30年）或 Bónus/Krónan 超市。"
+      }
+     ]
     },
     {
-     "id": "iiwpyw6o",
-     "spot": "londrangar-parking",
-     "title": "Lóndrangar Parking 怪物海灘停車場"
+     "id": "dwzgwtse",
+     "items": [
+      {
+       "id": "itt53tlk",
+       "spot": "kerid",
+       "title": "Kerið 火山口湖",
+       "note": "09:15 車程約20分鐘；需購票入場，停留約30分鐘。"
+      },
+      {
+       "id": "ihtjsjms",
+       "spot": "gullfoss",
+       "title": "Gullfoss 古佛斯瀑布",
+       "note": "10:30 車程約50分鐘；冬季步道可能結冰。"
+      },
+      {
+       "id": "irhfqk5j",
+       "spot": "geysir",
+       "title": "Geysir 蓋錫爾與斯特羅柯間歇泉",
+       "note": "11:45 車程約10分鐘；停留約1小時，含午餐。",
+       "remind": "🍽 午餐：自備麵包或三明治，景區餐廳偏貴。"
+      },
+      {
+       "id": "iea1fam4",
+       "spot": "bruarfoss-2",
+       "title": "Brúarfoss 藍色秘境瀑布",
+       "note": "13:30 車程約35分鐘；步行往返約2小時，冬季路面結冰需防滑。"
+      },
+      {
+       "id": "idpfztg5",
+       "spot": "thingvellir-2",
+       "title": "Þingvellir 辛格韋德利國家公園",
+       "note": "16:15 車程約45分鐘；日落約16:20，重點看Almannagjá，約45分鐘。"
+      },
+      {
+       "id": "ijimvdw5",
+       "title": "住宿：Keflavík",
+       "note": "18:30 17:00出發，車程約1小時30分；離隔天藍湖較近。",
+       "remind": "🍽 晚餐：Bónus 超市熟食或熱狗。"
+      }
+     ]
     },
     {
-     "id": "ij2ecjgt",
-     "spot": "londrangar-2",
-     "title": "Lóndrangar 怪物海灘",
-     "note": "水鳥只有在5~8月才看得到，冬天只能看奇石美景"
+     "id": "dgf6jhw9",
+     "items": [
+      {
+       "id": "iul9tv97",
+       "spot": "blue-lagoon",
+       "title": "Blue Lagoon 藍湖溫泉",
+       "note": "07:30 已確定：08:00藍湖溫泉，最晚07:40抵達（提前20分鐘），建議07:30到，07:05自Keflavík出發。泡湯約2.5小時；近年火山活動頻繁，出發前確認開放狀態與道路。",
+       "remind": "🍽 早餐：先自備麵包或 skyr 吃好，藍湖內餐點價格偏高。"
+      },
+      {
+       "id": "ixx18kus",
+       "spot": "gunnuhver-2",
+       "title": "Gunnuhver 地熱區",
+       "note": "11:00 車程約25分鐘；請走在木棧道上。"
+      },
+      {
+       "id": "imlioni8",
+       "spot": "reykjanes-2",
+       "title": "Reykjanes 雷恰內斯",
+       "note": "11:45 車程約5分鐘；海岸懸崖與燈塔。"
+      },
+      {
+       "id": "iuhk8rrw",
+       "spot": "perlan",
+       "title": "Perlan 珍珠樓(自然歷史博物館)",
+       "note": "14:30 12:45出發並用午餐，車程約1小時；室內展覽與冰洞約1.5小時。",
+       "remind": "🍽 午餐：出發前在路上加油站吃熱狗。"
+      },
+      {
+       "id": "ikjgy87i",
+       "spot": "hofdi-house",
+       "title": "Höfði House 霍夫迪大廈",
+       "note": "16:15 外觀參觀；日落約16:30。"
+      },
+      {
+       "id": "in7ofm3c",
+       "spot": "old-harbour",
+       "title": "Old Harbour 舊港區",
+       "note": "17:00 晚餐。",
+       "remind": "🍽 晚餐：Bæjarins Beztu 熱狗（港邊，Tryggvagata 1），或 Svarta Kaffið 麵包湯。"
+      },
+      {
+       "id": "il3ondiw",
+       "title": "住宿：Reykjavik",
+       "note": "19:00 當晚住雷克雅維克。"
+      }
+     ]
     },
     {
-     "id": "idxzqtff",
-     "spot": "djupalonssandur-parking",
-     "title": "Djúpalónssandur Parking 沈船灣停車場"
-    },
-    {
-     "id": "i1mdozs2",
-     "spot": "djupalonssandur-2",
-     "title": "Djúpalónssandur 沈船灣黑沙灘"
-    },
-    {
-     "id": "izj0659a",
-     "spot": "n1-self-service",
-     "title": "N1 Self-service 加油站-斯奈山半島"
-    },
-    {
-     "id": "i1qhcqve",
-     "spot": "ingjaldsholskirkja-2",
-     "title": "Ingjaldshólskirkja 英嘉德紅教堂"
-    },
-    {
-     "id": "i9fy8hnf",
-     "spot": "kirkjufell-parking",
-     "note": "教會山、教會山瀑布同一個停車場",
-     "title": "Kirkjufell Parking 教會山停車場"
-    },
-    {
-     "id": "iffpotf7",
-     "spot": "kirkjufell-2",
-     "title": "Kirkjufell 教會山"
-    },
-    {
-     "id": "iobnbacd",
-     "spot": "kirkjufellsfoss-view-point",
-     "title": "Kirkjufellsfoss 教會山 View Point"
-    },
-    {
-     "id": "iradmo3j",
-     "spot": "kirkjufell-waterfall",
-     "title": "Kirkjufell Waterfall 教會山瀑布"
-    },
-    {
-     "id": "iazf7ksd",
-     "spot": "kirkjufell-guesthouse",
-     "title": "Kirkjufell Guesthouse-第二天住宿"
+     "id": "dy8gn9lt",
+     "items": [
+      {
+       "id": "i3oo4bqi",
+       "spot": "tjornin",
+       "title": "Tjörnin 湖區與市政廳周邊",
+       "note": "09:30 市政廳與湖畔散步。",
+       "remind": "🍽 早餐：Brauð & Co 肉桂捲（市中心，旗艦店 Frakkastígur 16，營業時間請確認）。"
+      },
+      {
+       "id": "igjgn6ch",
+       "spot": "skolavordustigur",
+       "title": "Skólavörðustígur Regnbogagatan 彩虹街",
+       "note": "10:30 最後購物與伴手禮，約2小時。",
+       "remind": "🍽 午餐備選：Svarta Kaffið 麵包湯（Laugavegur 54）。"
+      },
+      {
+       "id": "idd3jd82",
+       "title": "午餐與加油",
+       "note": "12:30 還車前請加滿油。",
+       "remind": "🍽 午餐：Bæjarins Beztu 熱狗（機場有分店，營業時間請確認），或超市三明治。"
+      },
+      {
+       "id": "ibx73lmb",
+       "title": "出發前往機場",
+       "note": "13:30 車程約50分鐘。"
+      },
+      {
+       "id": "ip985tut",
+       "title": "還車（KEF）",
+       "note": "14:30 預留還車約30分鐘。"
+      },
+      {
+       "id": "ila0tb1x",
+       "spot": "keflavik-airport-kef",
+       "title": "Keflavík Airport(KEF) 凱夫拉維克國際機場",
+       "note": "15:00 辦理報到與託運，建議起飛前3小時抵達。"
+      },
+      {
+       "id": "itwtn1dn",
+       "title": "起飛（KEF）",
+       "note": "18:00 已確定：航班起飛。"
+      }
+     ]
     }
    ]
   },
   {
-   "id": "dewkrz05",
-   "items": [
-    {
-     "id": "iwmnk4u2",
-     "spot": "kirkjufell-guesthouse",
-     "title": "Kirkjufell Guesthouse-第二天住宿"
-    },
-    {
-     "id": "ictzu4vc",
-     "spot": "kolugljufur-car-park",
-     "title": "Kolugljúfur Car Park 巨人峽谷停車場"
-    },
-    {
-     "id": "i4u8tofa",
-     "spot": "kolugljufur-2",
-     "title": "Kolugljúfur 巨人峽谷",
-     "note": "停車場走過來約5分鐘"
-    },
-    {
-     "id": "ifsxf916",
-     "spot": "vatnsdalsholar",
-     "title": "※Vatnsdalshólar 瓦斯達爾丘陵-蟻丘火山"
-    },
-    {
-     "id": "ikcohtfb",
-     "spot": "hvitserkur-parking-lot",
-     "title": "※Hvítserkur parking lot 犀牛石停車場"
-    },
-    {
-     "id": "iz2gmgi5",
-     "spot": "hvitserkur-2",
-     "title": "※Hvítserkur 犀牛石"
-    },
-    {
-     "id": "imicu36w",
-     "spot": "blonduos-2",
-     "note": "加油加滿、休息",
-     "title": "※Blönduós 布倫迪歐斯小鎮"
-    },
-    {
-     "id": "ino5vasy",
-     "spot": "blonduoskirkja",
-     "title": "※Blönduóskirkja 布倫迪歐斯教堂-鯨魚教堂"
-    },
-    {
-     "id": "iw6i7d0s",
-     "spot": "vioimyrarkirkja-turf-church",
-     "title": "Vioimyrarkirkja Turf Church 維德麥里草皮教堂"
-    },
-    {
-     "id": "i7zdne4i",
-     "spot": "oxnadalur",
-     "title": "Öxnadalur 厄赫斯纳谷"
-    },
-    {
-     "id": "ieg5j8tp",
-     "spot": "akureyri-2",
-     "title": "Akureyri 阿克雷里(亞庫來利)",
-     "note": "市區的紅燈是愛心形狀的"
-    },
-    {
-     "id": "i7m19pj0",
-     "spot": "menningarhusid-hof",
-     "title": "※Menningarhúsið Hof 霍夫文化與會議中心"
-    },
-    {
-     "id": "iee1ch2w",
-     "spot": "pylsuvagninn-a-akureyri",
-     "note": "營業時間：周一到六11:00~18:00，周日12:00~17:00",
-     "title": "Pylsuvagninn á Akureyri 熱狗堡"
-    },
-    {
-     "id": "irxn901x",
-     "spot": "akureyrarkirkja",
-     "title": "Akureyrarkirkja 阿克雷里大教堂"
-    },
-    {
-     "id": "ivvgrb3s",
-     "spot": "lystigardurinn",
-     "title": "※Lystigarðurinn 阿克萊里植物園",
-     "note": "免費入園"
-    },
-    {
-     "id": "i74wl9vn",
-     "spot": "k16-apartment",
-     "title": "K16 apartment-第三天住宿"
-    }
-   ]
-  },
-  {
-   "id": "d0y36hzc",
-   "items": [
-    {
-     "id": "iy578cjx",
-     "spot": "k16-apartment",
-     "title": "K16 apartment-第三天住宿"
-    },
-    {
-     "id": "ipfftr21",
-     "spot": "godafoss-west-bank-parking",
-     "title": "Goðafoss West Bank Parking 眾神瀑布西側停車場"
-    },
-    {
-     "id": "i5o6a67v",
-     "spot": "godafoss-2",
-     "title": "Goðafoss 眾神瀑布",
-     "note": "距離停車場步行時間不長，步道也算好走，停車場免費，瀑布的東、西兩側都規劃了非常完善的觀景步道。西側（West Bank）設有平緩的觀景平台，能正面拍攝到瀑布最對稱、最寬廣的全景；東側（East Bank）則建有一條沿著峽谷下切的蜿蜒小徑，可以一路步行走到最底部的河灘石堆上，以極近距離的仰視視角，感受水霧撲面而來的震撼力。"
-    },
-    {
-     "id": "imknb03j",
-     "spot": "godafoss-east-bank-parking",
-     "title": "Goðafoss East Bank Parking 眾神瀑布東側停車場",
-     "note": "東側有一家大型商店和加油站"
-    },
-    {
-     "id": "ifrxctio",
-     "spot": "viti-parking",
-     "title": "Viti parking 維提火山口湖停車場",
-     "remind": "同一區停車代號相同只需付款一次"
-    },
-    {
-     "id": "itdl0qwu",
-     "spot": "viti-in-krafla",
-     "title": "Víti in Krafla 克拉夫拉維提火山湖"
-    },
-    {
-     "id": "irmerita",
-     "spot": "hverir-parking",
-     "title": "Hverir Parking 地熱區停車場"
-    },
-    {
-     "id": "iqxdk4fz",
-     "spot": "hverir-2",
-     "title": "Hverir 地熱區"
-    },
-    {
-     "id": "iyt8z2l2",
-     "spot": "jardbodin-vid-myvatn",
-     "note": "• Earth Essential（基礎方案）：成人約 7,900 ISK 起（依時段與季節浮動），包含主溫泉池、熱水按摩池、蒸氣浴及標準更衣室與私人淋浴間。\n• Earth Signature（升級方案）：成人約 9,900 ISK 起，額外包含毛巾、飲品兌換券與餐廳折扣（使用特色熔岩更衣區，無獨立隔間淋浴）。",
-     "title": "※Jarðböðin við Mývatn 米湖溫泉"
-    },
-    {
-     "id": "ilag9azs",
-     "spot": "grjotagja-2",
-     "title": "Grjótagjá 洞穴溫泉",
-     "remind": "禁止下水泡湯或觸摸溫泉水"
-    },
-    {
-     "id": "iy9qvbq5",
-     "spot": "hverfell-parking",
-     "title": "Hverfell Parking 惠爾火山停車場",
-     "note": "收費停車場，旁邊有乾淨的洗手間。"
-    },
-    {
-     "id": "igzp6ajb",
-     "spot": "hverfell",
-     "note": "直接爬坡道上山，單程約20分鐘。",
-     "title": "Hverfell 惠爾火山"
-    },
-    {
-     "id": "i81fikx0",
-     "spot": "dimmuborgir-parking",
-     "title": "Dimmuborgir Parking 黑色城堡停車場"
-    },
-    {
-     "id": "ivyuj0er",
-     "spot": "dimmuborgir-2",
-     "title": "Dimmuborgir 黑色城堡"
-    },
-    {
-     "id": "io20qavw",
-     "spot": "skutustadir-farmers-guesthouse",
-     "title": "Skútustaðir farmers guesthouse-第四天住宿",
-     "note": "斯庫圖斯塔德農家樂，有提供早餐"
-    }
-   ]
-  },
-  {
-   "id": "ddv58v0l",
-   "items": [
-    {
-     "id": "idufa2vn",
-     "spot": "skutustadir-farmers-guesthouse",
-     "title": "Skútustaðir farmers guesthouse-第四天住宿"
-    },
-    {
-     "id": "ipb3c41v",
-     "spot": "skutustadagigar-2",
-     "title": "Skútustaðagígar 偽火山口"
-    },
-    {
-     "id": "iuzbekgt",
-     "spot": "dettifoss-parking-east",
-     "title": "Dettifoss Parking (East) 黛提瀑布東側停車場",
-     "note": "走864號公路，路況較顛波難走，但風景比較壯麗，停車場廁所冬季常關閉。",
-     "remind": "前往前先查詢是否封路。"
-    },
-    {
-     "id": "ilby95cm",
-     "spot": "dettifoss",
-     "note": "西岸走862 號公路，路況較好，但遊客多。\n東岸走864 號公路，路況較差，冬季容易封路。",
-     "title": "Dettifoss 黛提瀑布"
-    },
-    {
-     "id": "is1qsvyi",
-     "spot": "asbyrgi",
-     "title": "Ásbyrgi 馬蹄峽谷"
-    },
-    {
-     "id": "ieqhjebz",
-     "spot": "studlagil-east-side-parking",
-     "title": "Stuðlagil - East Side Parking 斯圖拉吉爾峽谷東側停車場",
-     "note": "東岸（Klaustursel 方向），觀景視角\t可走到峽谷底部與河岸旁，近距離接觸玄武岩柱，需走一段碎石與自然小徑，單程約 30 分鐘至 1.5 小時不等"
-    },
-    {
-     "id": "i54g6trk",
-     "spot": "studlagil-canyon",
-     "note": "峽谷兩岸之間沒有橋樑相通，出發前需決定要從哪一側前往。\n東岸（Klaustursel 方向），可走到峽谷底部與河岸旁，近距離接觸玄武岩柱（經典近景角度），需走一段碎石與自然小徑，單程約 30 分鐘至 1.5 小時不等，碎石路與農路較顛簸，沿途設施較少。\n西岸（Grund 方向），主要在上方觀景台俯瞰峽谷與河流全景，步行時間較短，需走一段階梯前往觀景平台，設有觀景平台、洗手間與季節性餐車/露營區等設施。",
-     "title": "Stuðlagil Canyon 斯圖德拉吉爾玄武岩峽谷"
-    },
-    {
-     "id": "ip0frx2b",
-     "spot": "ormurinn-guesthouse",
-     "title": "Ormurinn Guesthouse-第五天住宿"
-    }
-   ]
-  },
-  {
-   "id": "dqy9hgjz",
-   "items": [
-    {
-     "id": "i0b8cv3l",
-     "spot": "ormurinn-guesthouse",
-     "title": "Ormurinn Guesthouse-第五天住宿"
-    },
-    {
-     "id": "ipageqwt",
-     "spot": "seydisfjordur",
-     "title": "Seyðisfjörður 塞濟斯菲厄澤-白日夢冒險王小鎮"
-    },
-    {
-     "id": "ix5ng4dy",
-     "spot": "seydisfjardarkirkja",
-     "title": "Seyðisfjarðarkirkja 塞濟斯菲厄澤教堂(藍色教堂與彩虹街)"
-    },
-    {
-     "id": "iidof1j7",
-     "spot": "how-s-it-going-phone-booth",
-     "title": "How's It Going? Phone Booth 電話亭裝置藝術"
-    },
-    {
-     "id": "iqjsius6",
-     "spot": "gufufoss",
-     "title": "Gufufoss 蒸汽瀑布"
-    },
-    {
-     "id": "i5drcahl",
-     "spot": "bulandstindur-2",
-     "title": "Búlandstindur 金字塔山"
-    },
-    {
-     "id": "ivy5jmur",
-     "spot": "eggin-i-gledivik",
-     "title": "Eggin í Gleðivík 巨型蛋雕塑"
-    },
-    {
-     "id": "igcjshht",
-     "spot": "viking-cafe-guesthouse",
-     "title": "Viking Cafe & Guesthouse 維京咖啡-西角山/蝙蝠山入園購票區",
-     "note": "要進去拍 西角山/蝙蝠山 需要先在這邊買票"
-    },
-    {
-     "id": "i54nsens",
-     "spot": "vestrahorn-2",
-     "note": "需要入場費，天氣不好可以考慮不要進去，漲潮時才可以拍到倒影",
-     "title": "Vestrahorn 蝙蝠山/西角山"
-    },
-    {
-     "id": "ixadklse",
-     "spot": "stokksnes",
-     "title": "Stokksnes 黑沙灘-拍攝西角山/蝙蝠山倒影最佳點",
-     "note": "Stokksnes 為可以欣賞「西角山Vestrahorn 和蝙蝠山Brunnhorn」最佳角度的私人黑沙灘。"
-    },
-    {
-     "id": "ie2shjs6",
-     "spot": "hofn-2",
-     "title": "Höfn 赫本/霍芬"
-    },
-    {
-     "id": "ifl8fnc5",
-     "spot": "pakkhus-restaurant",
-     "title": "Pakkhús Restaurant 龍蝦餐廳"
-    },
-    {
-     "id": "iz8t2ew4",
-     "spot": "hofn-hi-hostel",
-     "title": "Höfn HI Hostel-第六天住宿"
-    }
-   ]
-  },
-  {
-   "id": "dmsgpk55",
-   "items": [
-    {
-     "id": "im1ktfgp",
-     "spot": "hofn-hi-hostel",
-     "title": "Höfn HI Hostel-第六天住宿"
-    },
-    {
-     "id": "iitugn80",
-     "spot": "blue-ice-lake-diamond-beach-parking-nort",
-     "title": "Blue Ice Lake / Diamond Beach Parking North 冰河湖/鑽石沙灘停車場",
-     "note": "也是藍冰洞tour集合地點"
-    },
-    {
-     "id": "iii20e4n",
-     "spot": "jokulsarlon-2",
-     "title": "Jökulsárlón 冰河湖"
-    },
-    {
-     "id": "irdmz5pq",
-     "spot": "diamond-beach-ice-on-beach",
-     "title": "Diamond Beach 鑽石沙灘-沙灘冰塊"
-    },
-    {
-     "id": "izv0dh36",
-     "spot": "diamond-beach-ice-in-lake",
-     "title": "Diamond Beach 鑽石沙灘-冰河湖浮冰"
-    },
-    {
-     "id": "ifr24clb",
-     "spot": "crystal-blue-ice-cave-super-jeep-tour-me",
-     "title": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point(Jökulsárlón)-藍冰洞Tour集合點",
-     "note": "水晶藍冰洞超級吉普車之旅集合地點",
-     "remind": "13:00-16:00\n12:40前須報到完畢"
-    },
-    {
-     "id": "i8w9tx66",
-     "spot": "fjallsarlon-2",
-     "title": "※Fjallsárlón 小冰河湖"
-    },
-    {
-     "id": "idbcspds",
-     "spot": "mulagljufur-2",
-     "note": "來回健行約 1.5 小時，抓緊日照",
-     "title": "※Múlagljúfur 侏儸紀峽谷"
-    },
-    {
-     "id": "iiueq8po",
-     "spot": "hofskirkja-2",
-     "note": "草皮屋頂教堂",
-     "title": "※Hofskirkja 霍夫斯草皮教堂"
-    },
-    {
-     "id": "izjsrgms",
-     "spot": "litla-hof",
-     "title": "Litla Hof-第七天住宿",
-     "note": "離冰川健行Tour 20min車程"
-    }
-   ]
-  },
-  {
-   "id": "dvm9926g",
-   "items": [
-    {
-     "id": "ihjc06f5",
-     "spot": "litla-hof",
-     "title": "Litla Hof-第七天住宿"
-    },
-    {
-     "id": "is2npmu8",
-     "spot": "vatnajokull-blue-ice-glacier-hike-meetin",
-     "note": "瓦特那冰川藍冰健行 09:30–13:30\n9:10前需報到完畢",
-     "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)-冰川健行集合點",
-     "remind": "全年皆可參加。夏季（6–8 月）日照長、氣溫較宜人；冬季（10–3 月）則有機會參加「冰川健行＋藍冰洞探險」的季節限定組合團。"
-    },
-    {
-     "id": "iypalqsb",
-     "spot": "fjadrargljufur-parking",
-     "title": "Fjaðrárgljúfur parking 羽毛峽谷停車場"
-    },
-    {
-     "id": "i84p6off",
-     "spot": "fjadrargljufur-2",
-     "title": "Fjaðrárgljúfur 羽毛峽谷"
-    },
-    {
-     "id": "ik5mlcn3",
-     "spot": "skaftarhreppur-waterfall",
-     "title": "Skaftárhreppur Waterfall 瀑布"
-    },
-    {
-     "id": "ihha0ic6",
-     "spot": "reynir-guesthouse",
-     "title": "Reynir Guesthouse-第八天住宿",
-     "note": "黑沙灘附近"
-    }
-   ]
-  },
-  {
-   "id": "do7edugh",
-   "items": [
-    {
-     "id": "in9dq3bw",
-     "spot": "reynir-guesthouse",
-     "title": "Reynir Guesthouse-第八天住宿"
-    },
-    {
-     "id": "i2n0orul",
-     "spot": "vik-i-myrdal-church",
-     "title": "Vík i Myrdal Church  維克教堂",
-     "note": "停車費自由捐贈"
-    },
-    {
-     "id": "ixdq160p",
-     "spot": "vik-parking-black-sand-beach",
-     "note": "免費",
-     "title": "Vik-Parking Black Sand Beach 維克黑沙灘停車場"
-    },
-    {
-     "id": "i3q5utxk",
-     "spot": "vikurfjara-black-sand-beach",
-     "title": "Víkurfjara Black Sand Beach 維克黑沙灘"
-    },
-    {
-     "id": "i8rv2ao3",
-     "spot": "parkplatz-fur-strand",
-     "title": "Parkplatz für Strand 雷尼斯黑沙灘停車場"
-    },
-    {
-     "id": "iqy3b5ja",
-     "spot": "reynisfjara-2",
-     "title": "Reynisfjara 雷尼斯黑沙灘",
-     "remind": "注意潮汐，小心海浪"
-    },
-    {
-     "id": "imhcubyt",
-     "spot": "dyrholaey-2",
-     "title": "※Dyrhólaey 海蝕洞燈塔"
-    },
-    {
-     "id": "ib82ei4t",
-     "spot": "skogafoss-parking",
-     "title": "Skógafoss Parking 史可加瀑布停車場"
-    },
-    {
-     "id": "ijv01gqo",
-     "spot": "skogafoss-2",
-     "title": "Skógafoss 史可加爾瀑布(彩虹瀑布)"
-    },
-    {
-     "id": "i3p6adrp",
-     "spot": "hestavadsfoss",
-     "title": "Hestavaðsfoss 瀑布"
-    },
-    {
-     "id": "iorrk4yd",
-     "spot": "steinbogafoss",
-     "title": "Steinbogafoss 瀑布"
-    },
-    {
-     "id": "ipf70thd",
-     "spot": "seljalandsfoss-parking",
-     "title": "Seljalandsfoss Parking 塞里雅蘭瀑布停車場"
-    },
-    {
-     "id": "ihfcqosq",
-     "spot": "seljalandsfoss-2",
-     "title": "Seljalandsfoss 塞里雅蘭瀑布(水濂洞瀑布)"
-    },
-    {
-     "id": "i1o70mt2",
-     "spot": "gljufrabui-2",
-     "title": "Gljúfrabúi 秘密瀑布",
-     "note": "可能需要涉水"
-    },
-    {
-     "id": "i3x6qr7n",
-     "spot": "gesthus-selfoss",
-     "title": "Gesthús Selfoss-第九天住宿",
-     "note": "小木屋"
-    }
-   ]
-  },
-  {
-   "id": "dzafo2ts",
-   "items": [
-    {
-     "id": "irvsga32",
-     "spot": "gesthus-selfoss",
-     "title": "Gesthús Selfoss-第九天住宿"
-    },
-    {
-     "id": "iu7ap16v",
-     "spot": "kerid-parking",
-     "title": "Kerið Parking 火口湖停車軮"
-    },
-    {
-     "id": "ipavge27",
-     "spot": "kerid-2",
-     "title": "Kerið 火口湖",
-     "note": "需入場費，依人為單位"
-    },
-    {
-     "id": "isk731ye",
-     "spot": "geysir-parking",
-     "title": "Geysir Parking 蓋錫爾與斯特羅柯間歇泉停車場"
-    },
-    {
-     "id": "ia9rwcdh",
-     "spot": "geysir-strokkur",
-     "title": "Geysir (蓋錫爾／大間歇泉）與 Strokkur（史托克／斯特羅柯間歇泉）",
-     "note": "Geysir長期休眠中，目前活耀的是Strokkur"
-    },
-    {
-     "id": "i4rvfacz",
-     "spot": "gullfoss-falls-car-park",
-     "title": "Gullfoss falls Car Park 古佛斯瀑布停車場"
-    },
-    {
-     "id": "ikecfz1x",
-     "spot": "gullfoss-2",
-     "title": "Gullfoss 古佛斯瀑布"
-    },
-    {
-     "id": "ixwf1y0w",
-     "spot": "bruarfoss-parking",
-     "title": "Brúarfoss Parking 藍色秘境瀑布停車場"
-    },
-    {
-     "id": "ih8ud5bx",
-     "spot": "bruarfoss-2",
-     "title": "Brúarfoss 藍色秘境瀑布"
-    },
-    {
-     "id": "illjgxec",
-     "spot": "thingvellir-parking",
-     "title": "Þingvellir Parking 辛格韋德利國家公園停車場"
-    },
-    {
-     "id": "i24fowz4",
-     "spot": "thingvellir-2",
-     "title": "Þingvellir 辛格韋德利國家公園"
-    },
-    {
-     "id": "is63qv0c",
-     "spot": "grindavik-guesthouse",
-     "title": "Grindavik Guesthouse-第十天住宿"
-    }
-   ]
-  },
-  {
-   "id": "dsksliyp",
-   "items": [
-    {
-     "id": "i1xfjszi",
-     "spot": "grindavik-guesthouse",
-     "title": "Grindavik Guesthouse-第十天住宿"
-    },
-    {
-     "id": "it98j06i",
-     "spot": "blue-lagoon-parking",
-     "title": "Blue Lagoon Parking 藍湖溫泉停車場"
-    },
-    {
-     "id": "iq94fe3b",
-     "spot": "blue-lagoon-blaa-lonid",
-     "title": "Blue Lagoon(Bláa lónið) 藍湖溫泉",
-     "note": "需預訂。第一時段8:00AM入場\n沒限時間"
-    },
-    {
-     "id": "it7cjobl",
-     "spot": "gunnuhver-east-parking",
-     "title": "Gunnuhver East Parking 地熱區停車場"
-    },
-    {
-     "id": "i8dbxjeh",
-     "spot": "gunnuhver-2",
-     "title": "Gunnuhver 地熱區"
-    },
-    {
-     "id": "ibuuci9e",
-     "spot": "reykjanes-2",
-     "title": "※Reykjanes 雷恰內斯"
-    },
-    {
-     "id": "in08pu6m",
-     "spot": "perlan",
-     "title": "※Perlan 珍珠樓博物館",
-     "note": "需購票入場"
-    },
-    {
-     "id": "itfb5xxw",
-     "spot": "hofdi-house",
-     "title": "※Höfði House 霍夫迪樓"
-    },
-    {
-     "id": "iqe1jj4v",
-     "spot": "baejarins-beztu-pylsur",
-     "title": "Bæjarins Beztu Pylsur BBP熱狗堡",
-     "note": "號稱歐洲最好吃的肉狗堡，美國前總統柯林頓有吃過"
-    },
-    {
-     "id": "i128x9nn",
-     "spot": "refurinn-guesthouse",
-     "note": "整理行李",
-     "title": "Refurinn Guesthouse-第十一天住宿"
-    }
-   ]
-  },
-  {
-   "id": "d1smq5zt",
-   "items": [
-    {
-     "id": "iqnnexkb",
-     "spot": "refurinn-guesthouse",
-     "title": "Refurinn Guesthouse-第十一天住宿"
-    },
-    {
-     "id": "ifc3aypc",
-     "spot": "keflavik-airport-kef"
+   "id": "pqtob25k",
+   "name": "方案 C",
+   "days": [
+    {
+     "id": "d0nhurrt",
+     "items": [
+      {
+       "id": "imzsj7n1",
+       "spot": "keflavik-airport-kef",
+       "title": "Keflavík Airport(KEF) 凱夫拉維克國際機場",
+       "note": "10:30 已確定：航班抵達。入境與領行李預留約1小時。"
+      },
+      {
+       "id": "ipkzo74n",
+       "spot": "hallgrimskirkja",
+       "title": "Hallgrímskirkja 哈爾格林姆教堂"
+      },
+      {
+       "id": "iss1r50n",
+       "spot": "skolavordustigur",
+       "title": "Skólavörðustígur Regnbogagatan 彩虹街"
+      },
+      {
+       "id": "ibrln4ha",
+       "spot": "harpa",
+       "title": "Harpa 哈帕音樂廳"
+      },
+      {
+       "id": "icfa1rc7",
+       "spot": "sun-voyager-solfar",
+       "title": "Sun Voyager Reykjavík 太陽航海者"
+      },
+      {
+       "id": "iox6gmi8",
+       "spot": "bonus",
+       "title": "Bónus 雷克雅維克市小豬超市"
+      },
+      {
+       "id": "i2hjt8w4",
+       "spot": "orkan-hraunbaer",
+       "title": "Orkan 加油站"
+      },
+      {
+       "id": "i9r7iioc",
+       "spot": "moar-guesthouse",
+       "note": "19:00 booking $62.1 ＡＰＰ"
+      }
+     ]
+    },
+    {
+     "id": "dl8lafaz",
+     "items": [
+      {
+       "id": "i2a8lqty",
+       "spot": "moar-guesthouse",
+       "title": "Moar Guesthouse 第一天住宿",
+       "note": "8:00"
+      },
+      {
+       "id": "ilkmanu7",
+       "spot": "ytri-tunga-2",
+       "title": "Ytri Tunga 海豹沙灘",
+       "note": "10:30"
+      },
+      {
+       "id": "iehowa9l",
+       "spot": "budakirkja-2",
+       "title": "Búðakirkja 布迪爾黑教堂"
+      },
+      {
+       "id": "iwmzmxi0",
+       "spot": "bjarnarfoss-2",
+       "title": "Bjarnarfoss 巴爾納瀑布"
+      },
+      {
+       "id": "itf0gf6o",
+       "spot": "arnarstapi-2",
+       "title": "Arnarstapi 阿爾納斯塔皮"
+      },
+      {
+       "id": "iudiups8",
+       "spot": "hellnar",
+       "title": "Hellnar 海德納爾"
+      },
+      {
+       "id": "idwghyr0",
+       "spot": "londrangar-2",
+       "title": "Lóndrangar 怪物海岸"
+      },
+      {
+       "id": "i6on12mw",
+       "spot": "ingjaldsholskirkja-2",
+       "title": "Ingjaldshólskirkja 紅教堂"
+      },
+      {
+       "id": "il1c7fm3",
+       "spot": "n1-self-service",
+       "title": "N1 Self-service 加油站"
+      },
+      {
+       "id": "iyxs7cel",
+       "spot": "kirkjufellsfoss-view-point",
+       "title": "Kirkjufellsfoss 教會山瀑布"
+      },
+      {
+       "id": "ihrgdqis",
+       "spot": "kirkjufell-guesthouse",
+       "title": "Kirkjufell Guesthouse 第二天住宿",
+       "note": "19:00 booking $144.01 ＡＰＰ"
+      }
+     ]
+    },
+    {
+     "id": "do2ps0yy",
+     "items": [
+      {
+       "id": "if7mgzf9",
+       "spot": "kirkjufell-guesthouse",
+       "title": "Kirkjufell Guesthouse 第二天住宿"
+      },
+      {
+       "id": "iti1ao4g",
+       "spot": "kolugljufur-2",
+       "title": "Kolugljúfur 巨人峽谷"
+      },
+      {
+       "id": "iuam0cbh",
+       "spot": "vioimyrarkirkja-turf-church",
+       "title": "Víðimýrarkirkja 維德麥里教堂"
+      },
+      {
+       "id": "ip6m995l",
+       "spot": "varmahlid",
+       "title": "Varmahlíð 馬場區"
+      },
+      {
+       "id": "ixraug88",
+       "spot": "oxnadalur",
+       "title": "Öxnadalur 山谷"
+      },
+      {
+       "id": "idb1s3pg",
+       "spot": "akureyrarkirkja",
+       "title": "Akureyrarkirkja 阿克雷里大教堂"
+      },
+      {
+       "id": "ipwfwidd",
+       "spot": "k16-apartment",
+       "title": "(K16Apartments) K16公寓",
+       "note": "18:00 agoda NT$ 4,162.59不可取消，可以洗衣服"
+      }
+     ]
+    },
+    {
+     "id": "d2sz0qnk",
+     "items": [
+      {
+       "id": "isv2ou13",
+       "spot": "akureyrarkirkja",
+       "title": "Akureyrarkirkja 阿克雷里大教堂",
+       "note": "8:00"
+      },
+      {
+       "id": "i75t1tly",
+       "spot": "godafoss",
+       "title": "Goðafoss 眾神瀑布"
+      },
+      {
+       "id": "ik1dzp7e",
+       "spot": "skutustadagigar-2",
+       "title": "Skútustaðagígar 偽火山口"
+      },
+      {
+       "id": "ire0jb3c",
+       "spot": "dimmuborgir-2",
+       "title": "Dimmuborgir 黑色城堡"
+      },
+      {
+       "id": "iyk34xuc",
+       "spot": "hverfell",
+       "title": "Hverfell 惠爾火山"
+      },
+      {
+       "id": "i36lmbvx",
+       "spot": "grjotagja-2",
+       "title": "Grjótagjá 洞穴溫泉"
+      },
+      {
+       "id": "iac067xt",
+       "spot": "hverir-2",
+       "title": "Hverir 地熱谷"
+      },
+      {
+       "id": "ixr7uqge",
+       "spot": "viti-in-krafla",
+       "title": "Viti 維提火山湖"
+      },
+      {
+       "id": "ie9q0n1a",
+       "spot": "myvatn-nature-baths-jardbodin",
+       "title": "Mývatn Nature Baths (Jarðböðin) 米湖溫泉"
+      },
+      {
+       "id": "idmavoq3",
+       "spot": "skutustadir-farmers-guesthouse",
+       "title": "Skútustadir Guesthouse 斯庫圖斯塔德農家樂",
+       "note": "19:00 booking.11/2免費取消。歐元106.86（有早餐）Ｇmail"
+      }
+     ]
+    },
+    {
+     "id": "d21wj7v6",
+     "items": [
+      {
+       "id": "iftvnuzl",
+       "spot": "myvatn-nature-baths-jardbodin",
+       "title": "Mývatn Nature Baths (Jarðböðin) 米湖溫泉",
+       "note": "9:00"
+      },
+      {
+       "id": "i1r0530z",
+       "spot": "dettifoss",
+       "title": "Dettifoss 黛提瀑布"
+      },
+      {
+       "id": "i7au5isl",
+       "spot": "modrudalur-2",
+       "title": "Möðrudalur 莫茲魯達勒"
+      },
+      {
+       "id": "ifkmgzlb",
+       "spot": "studlagil-canyon"
+      },
+      {
+       "id": "iuifacow",
+       "spot": "seydisfjordur",
+       "title": "Seyðisfjörður 彩虹街 + 藍教堂"
+      },
+      {
+       "id": "i8vsm7d4",
+       "spot": "egilsstadir",
+       "title": "Egilsstaðir 埃伊爾斯塔濟"
+      },
+      {
+       "id": "imk3kq6j",
+       "spot": "ormurinn-guesthouse",
+       "title": "Ormurinn Guesthouse 奧姆林旅館",
+       "note": "19:00 agoda 11/4可免費取消 NT$ 3,962.85"
+      }
+     ]
+    },
+    {
+     "id": "doxwmrhg",
+     "items": [
+      {
+       "id": "iccznw63",
+       "spot": "egilsstadir",
+       "title": "Egilsstaðir 埃伊爾斯塔濟"
+      },
+      {
+       "id": "i9qyfcmt",
+       "spot": "bulandstindur",
+       "title": "Búlandstindur 金字塔山"
+      },
+      {
+       "id": "i92o7pju",
+       "spot": "eggin-i-gledivik",
+       "title": "Eggin í Gleðivík 海邊巨蛋雕塑"
+      },
+      {
+       "id": "iy4l17hn",
+       "spot": "vestrahorn",
+       "title": "Vestrahorn 西角山/蝙蝠山"
+      },
+      {
+       "id": "ipogcynk",
+       "spot": "pakkhus-restaurant",
+       "title": "Pakkhús Restaurant 龍蝦餐廳"
+      },
+      {
+       "id": "i7b5xfyu",
+       "spot": "hofn-hi-hostel",
+       "title": "Höfn Hostel 霍芬旅館",
+       "note": "booking 11/2前免費取消 € 100 (gmail)"
+      }
+     ]
+    },
+    {
+     "id": "djru1ryx",
+     "items": [
+      {
+       "id": "it9w66dp",
+       "spot": "hofn-hi-hostel",
+       "note": "09:30 09:05自赫本出發，車程約20分鐘；需在維京咖啡館購票，停留約1小時15分。",
+       "remind": "🍽 早餐：在 Höfn 超市買麵包或 skyr 自備。"
+      },
+      {
+       "id": "i9jjmynf",
+       "spot": "diamond-beach-ice-on-beach",
+       "title": "Diamond Beach A 鑽石沙灘-沙灘冰塊",
+       "note": "11:55 10:45出發，車程約1小時10分；停留約25分鐘，注意海浪。"
+      },
+      {
+       "id": "ik6clpjx",
+       "spot": "diamond-beach-b",
+       "title": "Diamond Beach B 鑽石沙灘-湖面漂浮冰",
+       "note": "11:55 10:45出發，車程約1小時10分；停留約25分鐘，注意海浪。"
+      },
+      {
+       "id": "i7rbjh25",
+       "spot": "crystal-blue-ice-cave-super-jeep-tour-me",
+       "title": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point (Jökulsárlón) 水晶藍冰洞超級吉普車之旅集合點",
+       "note": "12:20 已確定：13:00水晶藍冰洞超級吉普車之旅，最晚12:40抵達（提前20分鐘），建議12:20到。行程預估3到4小時，結束時間以業者公告為準。",
+       "remind": "🍽 午餐：冰河湖遊客中心咖啡廳簡餐，或自備三明治（建議自備，節省時間）。"
+      },
+      {
+       "id": "ibbzlu6a",
+       "spot": "litla-hof",
+       "title": "Litla Hof Litla Hof(20mins到冰川）",
+       "note": "17:15 行程結束後車程約1小時；夜間行駛請小心。\nagoda 11/1免費取消 NT$ 5,649.63 有微波爐",
+       "remind": "🍽 晚餐：Freysnes 加油站餐廳（漢堡、熱狗、午餐特餐，Skaftafell 附近少數便宜選擇）。"
+      }
+     ]
+    },
+    {
+     "id": "dicgwhxd",
+     "items": [
+      {
+       "id": "ioq1zrka",
+       "spot": "vatnajokull-blue-ice-glacier-hike-meetin",
+       "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell) 瓦特納冰川藍冰健行集合點",
+       "note": "08:30 已確定：09:00瓦特納冰川藍冰健行，最晚08:40抵達（提前20分鐘），建議08:30到，08:00自住宿出發。"
+      },
+      {
+       "id": "ihosmz2f",
+       "spot": "skaftafell",
+       "title": "Skaftafell 斯卡夫塔山",
+       "note": "12:30 健行結束後在遊客中心午餐（結束時間以業者公告為準）。",
+       "remind": "🍽 午餐：Freysnes 加油站餐廳或自備。"
+      },
+      {
+       "id": "i9hvdx9r",
+       "spot": "svartifoss",
+       "title": "Svartifoss 黑瀑布",
+       "note": "13:15 步行往返約1.5小時；冬季步道可能結冰，需防滑。"
+      },
+      {
+       "id": "ia1at41q",
+       "spot": "guesthouse-reynir",
+       "note": "16:30 15:00出發，車程約1小時30分；鎮上有Systrafoss可順路看。\nbooking-gmail 11/5前免費 € 152.1",
+       "remind": "🍽 晚餐：Vík 到 Klaustur 之間餐飲少，建議在 Freysnes 先買好。"
+      }
+     ]
+    },
+    {
+     "id": "dkekd10o",
+     "items": [
+      {
+       "id": "i0wt3bla",
+       "spot": "guesthouse-reynir",
+       "note": "15:00出發，車程約1小時30分；鎮上有Systrafoss可順路看。\nbooking-gmail 11/5前免費 € 152.1",
+       "remind": "🍽 晚餐：Vík 到 Klaustur 之間餐飲少，建議在 Freysnes 先買好。"
+      },
+      {
+       "id": "io5flwxg",
+       "spot": "reynisfjara-2",
+       "title": "Reynisfjara 雷尼斯黑沙灘",
+       "note": "12:15 停留約1小時；瘋狗浪極度危險，嚴禁靠近海水。"
+      },
+      {
+       "id": "iuh8ye9n",
+       "spot": "reynisdrangar",
+       "title": "Reynisdrangar 雷尼斯得藍格崖",
+       "note": "11:45 維克鎮旁觀景，約15分鐘。"
+      },
+      {
+       "id": "ieyr9pa4",
+       "spot": "vik-i-myrdal-church",
+       "title": "Vík í Mýrdal Church 維克教堂",
+       "note": "11:15 車程約1小時15分；停留約15分鐘。",
+       "remind": "🍽 午餐：N1 加油站熱狗，或 Wok on Vík 等平價小店。"
+      },
+      {
+       "id": "idxgk753",
+       "spot": "dyrholaey-2",
+       "title": "Dyrhólaey 海蝕洞燈塔 / 迪霍拉里半島",
+       "note": "13:45 停留約45分鐘；冬季強風，燈塔上方道路可能封閉。"
+      },
+      {
+       "id": "iwzadaqr",
+       "spot": "skogafoss",
+       "title": "Skógafoss 彩虹瀑布(斯科加爾瀑布)",
+       "note": "15:10 車程約40分鐘；停留約40分鐘。"
+      },
+      {
+       "id": "ij9rjvpr",
+       "spot": "seljalandsfoss",
+       "title": "Seljalandsfoss 水濂洞瀑布(塞里雅蘭瀑布)",
+       "note": "16:20 車程約30分鐘；日落約16:30，冬季瀑布後方步道常封閉。"
+      },
+      {
+       "id": "ipcsvarc",
+       "spot": "gljufrabui",
+       "title": "Gljúfrabúi 秘密瀑布",
+       "note": "16:50 步行約5分鐘；需防水鞋，天色已暗請帶頭燈。"
+      },
+      {
+       "id": "ig23bt7n",
+       "spot": "gesthus-selfoss",
+       "note": "18:00 車程約45分鐘；市區晚餐與補給。",
+       "remind": "🍽 晚餐：Pylsuvagninn 熱狗店（Selfoss，營業超過30年）或 Bónus/Krónan 超市。"
+      }
+     ]
+    },
+    {
+     "id": "dtikmpa9",
+     "items": [
+      {
+       "id": "isskr4wy",
+       "spot": "gesthus-selfoss",
+       "note": "18:00 車程約45分鐘；市區晚餐與補給。",
+       "remind": "🍽 晚餐：Pylsuvagninn 熱狗店（Selfoss，營業超過30年）或 Bónus/Krónan 超市。"
+      },
+      {
+       "id": "i1yr0kw5",
+       "spot": "kerid",
+       "title": "Kerið 火山口湖",
+       "note": "09:15 車程約20分鐘；需購票入場，停留約30分鐘。"
+      },
+      {
+       "id": "i6b3g7pm",
+       "spot": "gullfoss",
+       "title": "Gullfoss 古佛斯瀑布",
+       "note": "10:30 車程約50分鐘；冬季步道可能結冰。"
+      },
+      {
+       "id": "ib41aw8q",
+       "spot": "geysir",
+       "title": "Geysir 蓋錫爾與斯特羅柯間歇泉",
+       "note": "11:45 車程約10分鐘；停留約1小時，含午餐。",
+       "remind": "🍽 午餐：自備麵包或三明治，景區餐廳偏貴。"
+      },
+      {
+       "id": "ikns2yqe",
+       "spot": "bruarfoss-2",
+       "title": "Brúarfoss 藍色秘境瀑布",
+       "note": "13:30 車程約35分鐘；步行往返約2小時，冬季路面結冰需防滑。"
+      },
+      {
+       "id": "i5n4co7u",
+       "spot": "thingvellir-2",
+       "title": "Þingvellir 辛格韋德利國家公園",
+       "note": "16:15 車程約45分鐘；日落約16:20，重點看Almannagjá，約45分鐘。"
+      },
+      {
+       "id": "ievcb3de",
+       "spot": "grindavik-guesthouse",
+       "note": "18:30 agoda 自助ci(16:00)11/4免費 $3966"
+      }
+     ]
+    },
+    {
+     "id": "dlisp34b",
+     "items": [
+      {
+       "id": "ikmhb513",
+       "spot": "blue-lagoon",
+       "title": "Blue Lagoon 藍湖溫泉",
+       "note": "07:30 已確定：08:00藍湖溫泉，最晚07:40抵達（提前20分鐘），建議07:30到，07:05自Keflavík出發。泡湯約2.5小時；近年火山活動頻繁，出發前確認開放狀態與道路。",
+       "remind": "🍽 早餐：先自備麵包或 skyr 吃好，藍湖內餐點價格偏高。"
+      },
+      {
+       "id": "igkvgqbi",
+       "spot": "gunnuhver-2",
+       "title": "Gunnuhver 地熱區",
+       "note": "11:00 車程約25分鐘；請走在木棧道上。"
+      },
+      {
+       "id": "i25llomd",
+       "spot": "reykjanes-2",
+       "title": "Reykjanes 雷恰內斯",
+       "note": "11:45 車程約5分鐘；海岸懸崖與燈塔。"
+      },
+      {
+       "id": "ieo4g6te",
+       "spot": "perlan",
+       "title": "Perlan 珍珠樓(自然歷史博物館)",
+       "note": "14:30 12:45出發並用午餐，車程約1小時；室內展覽與冰洞約1.5小時。",
+       "remind": "🍽 午餐：出發前在路上加油站吃熱狗。"
+      },
+      {
+       "id": "i4u2y3y4",
+       "spot": "hofdi-house",
+       "title": "Höfði House 霍夫迪大廈",
+       "note": "16:15 外觀參觀；日落約16:30。"
+      },
+      {
+       "id": "iw7n3zi1",
+       "spot": "old-harbour",
+       "title": "Old Harbour 舊港區",
+       "note": "17:00 晚餐。",
+       "remind": "🍽 晚餐：Bæjarins Beztu 熱狗（港邊，Tryggvagata 1），或 Svarta Kaffið 麵包湯。"
+      },
+      {
+       "id": "ii5hsfgd",
+       "spot": "refurinn-guesthouse",
+       "note": "19:00 當晚住雷克雅維克。booking.app 11/3免費取消 128.21歐元"
+      }
+     ]
+    },
+    {
+     "id": "d7b3hebb",
+     "items": [
+      {
+       "id": "i8evl33s",
+       "spot": "tjornin",
+       "title": "Tjörnin 湖區與市政廳周邊",
+       "note": "09:30 市政廳與湖畔散步。",
+       "remind": "🍽 早餐：Brauð & Co 肉桂捲（市中心，旗艦店 Frakkastígur 16，營業時間請確認）。"
+      },
+      {
+       "id": "idr24xl0",
+       "spot": "skolavordustigur",
+       "title": "Skólavörðustígur Regnbogagatan 彩虹街",
+       "note": "10:30 最後購物與伴手禮，約2小時。",
+       "remind": "🍽 午餐備選：Svarta Kaffið 麵包湯（Laugavegur 54）。"
+      },
+      {
+       "id": "i6jm2o2q",
+       "title": "午餐與加油",
+       "note": "12:30 還車前請加滿油。",
+       "remind": "🍽 午餐：Bæjarins Beztu 熱狗（機場有分店，營業時間請確認），或超市三明治。"
+      },
+      {
+       "id": "ictdd300",
+       "title": "出發前往機場",
+       "note": "13:30 車程約50分鐘。"
+      },
+      {
+       "id": "ilay1lfp",
+       "title": "還車（KEF）",
+       "note": "14:30 預留還車約30分鐘。"
+      },
+      {
+       "id": "icvwjgkk",
+       "spot": "keflavik-airport-kef",
+       "title": "Keflavík Airport(KEF) 凱夫拉維克國際機場",
+       "note": "15:00 辦理報到與託運，建議起飛前3小時抵達。"
+      },
+      {
+       "id": "i44dcgl0",
+       "title": "起飛（KEF）",
+       "note": "18:00 已確定：航班起飛。"
+      }
+     ]
     }
    ]
   }
- ],
- "updated": "2026-12-05T04:19:25.783Z",
- "by": "大名"
+ ]
 }
