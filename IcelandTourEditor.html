@@ -667,10 +667,11 @@ $('#xp').onclick=xpDialog;
 /* ===== 方案列：切換／新增／管理 ===== */
 function pbarR(){
  const el=$('#pbar');if(!TRIP){el.hidden=true;return}
- el.hidden=TRIP.plans.length<2&&!EDIT;const cp=CP();
+ el.hidden=false;const cp=CP();
  el.innerHTML=TRIP.plans.map(p=>`<button data-p="${esc(p.id)}" class="${!CMP&&p===cp?'on':''}" style="--pc:${pcol(p)}"><i style="background:${pcol(p)}"></i>${esc(p.name)}</button>`).join('')+
   (TRIP.plans.length>1?`<button data-p="!cmp" class="${CMP?'on':''}">⚖️ 方案比對</button>`:'')+
-  (EDIT?`<span class="sp"></span><button data-p="!add">＋ 新增方案</button>${CMP?'':`<button data-p="!cfg">⚙︎ 管理「${esc(cp.name)}」</button>`}`:'')}
+  (TRIP.plans.length<2?'<small style="flex:none;color:var(--mut)">目前只有一個方案，按右邊「＋ 新增方案」加入 B、C 後就能比對</small>':'')+
+  `<span class="sp"></span><button data-p="!add">＋ 新增方案</button>${EDIT&&!CMP?`<button data-p="!cfg">⚙︎ 管理「${esc(cp.name)}」</button>`:''}`}
 $('#pbar').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
  if(p==='!cmp'){CMP=!CMP;init(false);return}
  if(p==='!add')return planAddDialog();
@@ -681,6 +682,8 @@ function sheetFields(tab){return`<div id="shf"><label>試算表分頁名稱<inpu
   <label>試算表 ID（網址 /d/ 後面那串；試算表需設為「知道連結的人都能檢視」）<input id="p_sid" value="${SHEET_ID}"></label></div>`}
 function planAddDialog(){
  if(!AUTH())return loginDialog();
+ if(!ME)return nameDialog(planAddDialog);
+ if(!EDIT){EDIT=true;bar()}
  const cp=CP(),k=TRIP.plans.length,tab=SHEET_TABS[Math.max(0,k-1)]||'';
  const f=dialog(`<h3>新增方案</h3>
   <label>方案名稱<input id="p_nm" value="${esc(nextPlanName())}"></label>
