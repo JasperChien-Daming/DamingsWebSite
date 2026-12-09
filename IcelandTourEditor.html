@@ -141,7 +141,6 @@ const PK='plan:'+FILE;let PID=LS.get(PK)||'',CMP=false;
 const PCOL=['#1971c2','#9c36b5','#2f9e44','#0c8599','#364fc7','#5c940d','#495057','#862e9c'];
 const CP=()=>TRIP?(TRIP.plans.find(p=>p.id===PID)||TRIP.plans[0]):null;
 const pcol=p=>PCOL[Math.max(0,TRIP.plans.indexOf(p))%PCOL.length];
-const SHEET_ID='11_OOwwmxWXNXVU_AN5B521HpmTqmnsvCRhFrAbdDkUE',SHEET_TABS=['Plan_A1','Plan_A2','Plan_B1','Plan_B2'];
 // 編輯透過 Cloudflare Worker：GitHub token 存在 Worker，網頁只需要行程密碼
 const WORKER_URL='https://iceland-trip.jasper-chien0904.workers.dev'.replace(/\/+$/,'');
 let PW=LS.get('tripPw')||'',ME=LS.get('tripName')||'';
@@ -603,11 +602,15 @@ if(window.L){const map=L.map('map'),all=[],G={};
 else document.getElementById('map').style.display='none';
 <\/script></body></html>`;
  download(`iceland-trip_${today()}.html`,new Blob([html],{type:'text/html;charset=utf-8'}));toast('✅ 已匯出網頁')}
-async function readTable(file){ // 讀匯入的檔案 → 二維陣列
+async function openBook(file){ // 讀匯入的檔案：Excel 可能有好幾個分頁
  if(/\.xlsx?$/i.test(file.name)){const X=await loadXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array'});
-  const nm=wb.SheetNames.find(n=>n===String(CP().name).slice(0,31))||wb.SheetNames[0]; // 有同名分頁就讀那個
-  return X.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:false,defval:''})}
- return parseCSV(await file.text())}
+  return{names:wb.SheetNames,rows:n=>X.utils.sheet_to_json(wb.Sheets[n]||wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''})}}
+ const R=parseCSV(await file.text());return{names:[],rows:()=>R}}
+async function readTable(file){ // 有和目前方案同名的分頁就讀那個，否則讀第一個
+ const b=await openBook(file);return toImportRows(b.rows(b.names.find(n=>n===String(CP().name).slice(0,31))||b.names[0]))}
+// 舊四方案試算表的格式（Day／時間／景點/事項／景點原文/英文／緯度／經度／停留與提醒／用餐建議）也能直接匯入
+function toImportRows(T){const hi=T.findIndex(r=>r.some(v=>/^day/i.test(String(v).trim())));
+ if(hi>=0){const h=T[hi].map(v=>String(v).trim());if(h.some(v=>/原文|英文/.test(v))&&!h.includes('地點'))return sheetToRows(T.slice(hi))}return T}
 function buildImport(rows){ // 資料列 → 資料庫格式，盡量沿用現有地點
  const hi=rows.findIndex(r=>r.some(v=>/^(day|天)/i.test(String(v).trim()))&&r.some(v=>/地點|景點|顯示名稱/.test(v)));
  if(hi<0)throw '找不到表頭（第一列需要有 Day、地點 等欄位名稱）';
@@ -650,7 +653,7 @@ function xpDialog(){
   <button type="button" data-x="xlsx">📊 匯出 Excel（.xlsx）<small>一列一個項目，每個方案一個分頁；可用 Excel、Numbers、Google 試算表編輯</small></button>
   <button type="button" data-x="csv">📄 匯出 CSV（.csv）<small>純文字資料表，任何試算表軟體都能開</small></button></div>
   <h3 style="margin-top:14px">匯入</h3>
-  ${AUTH()?`<p>選擇從這裡匯出的 Excel 或 CSV（改過也可以）。匯入會<b>取代目前方案「${esc(CP().name)}」</b>（其他方案不受影響），按「💾 儲存」前都可以放棄。要新增一個方案，請在編輯模式按上方「＋ 新增方案」。</p>
+  ${AUTH()?`<p>選擇從這裡匯出的 Excel 或 CSV（改過也可以；Excel 有好幾個分頁時，會讀和目前方案同名的分頁）。匯入會<b>取代目前方案「${esc(CP().name)}」</b>（其他方案不受影響），按「💾 儲存」前都可以放棄。要新增一個方案，請在編輯模式按上方「＋ 新增方案」。</p>
   <label>選擇檔案<input type="file" id="xf" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>`
   :`<p>匯入會改寫行程，需要先登入編輯。</p><div class="xpg"><button type="button" data-x="login">✏️ 輸入行程密碼</button></div>`}`,()=>{});
  f.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const x=b.dataset.x;
@@ -678,52 +681,51 @@ $('#pbar').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p
  if(p==='!cfg')return planCfgDialog();
  PID=p;LS.set(PK,p);CMP=false;init(false)};
 const nextPlanName=()=>{for(let i=0;i<26;i++){const n='方案 '+String.fromCharCode(65+i);if(!TRIP.plans.some(p=>p.name===n))return n}return '新方案'};
-function sheetFields(tab){return`<div id="shf"><label>試算表分頁名稱<input id="p_tab" list="tabl" value="${esc(tab)}" autocomplete="off"><datalist id="tabl">${SHEET_TABS.map(t=>`<option value="${t}"></option>`).join('')}</datalist></label>
-  <label>試算表 ID（網址 /d/ 後面那串；試算表需設為「知道連結的人都能檢視」）<input id="p_sid" value="${SHEET_ID}"></label></div>`}
+function fileFields(){return`<div id="shf"><label>選擇 Excel 或 CSV 檔<input type="file" id="p_file" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>
+  <label id="p_shw" hidden>要匯入哪個分頁<select id="p_sh"></select></label>
+  <p><small>可以用這裡匯出的格式，也可以用舊四方案試算表的欄位（Day、景點/事項、景點原文/英文、緯度、經度…）。</small></p></div>`}
+function wireFile(f,prefer){ // 選了檔案就先讀進來；Excel 有多個分頁時讓你挑
+ const fi=f.querySelector('#p_file'),sh=f.querySelector('#p_sh');f.book=null;
+ fi.onchange=async()=>{f.book=null;const file=fi.files[0];if(!file)return;
+  try{const b=await openBook(file);b.file=file.name;f.book=b;sh.innerHTML=b.names.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+   const pn=String(prefer()).slice(0,31);sh.value=b.names.find(x=>x===pn)||b.names[0]||'';f.querySelector('#p_shw').hidden=b.names.length<2}
+  catch(e){toast('⚠️ 讀不到檔案：'+e,6000)}}}
+function fileImport(f,apply,what){ // 讀選好的檔案 → 確認畫面
+ const b=f.book,sh=f.querySelector('#p_sh').value,src=`「${esc(b.file)}」${b.names.length>1?'的分頁「'+esc(sh)+'」':''}`;
+ try{const {data,st,spots}=buildImport(toImportRows(b.rows(sh)));setTimeout(()=>importConfirm(src,data,st,what,()=>apply(data,spots)),0)}
+ catch(e){toast('⚠️ 匯入失敗：'+e,7000)}}
 function planAddDialog(){
  if(!AUTH())return loginDialog();
  if(!ME)return nameDialog(planAddDialog);
  if(!EDIT){EDIT=true;bar()}
- const cp=CP(),k=TRIP.plans.length,tab=SHEET_TABS[Math.max(0,k-1)]||'';
+ const cp=CP();
  const f=dialog(`<h3>新增方案</h3>
   <label>方案名稱<input id="p_nm" value="${esc(nextPlanName())}"></label>
-  <label>內容從哪裡來<select id="p_src"><option value="sheet">從 Google 試算表的分頁匯入</option><option value="copy">複製「${esc(cp.name)}」再修改</option><option value="empty">空白（${cp.days.length} 天）</option></select></label>
-  ${sheetFields(tab)}`,f=>{
+  <label>內容從哪裡來<select id="p_src"><option value="file">匯入 Excel／CSV 檔</option><option value="copy">複製「${esc(cp.name)}」再修改</option><option value="empty">空白（${cp.days.length} 天）</option></select></label>
+  ${fileFields()}`,f=>{
   const nm=f.querySelector('#p_nm').value.trim(),src=f.querySelector('#p_src').value;
   if(!nm){toast('請填方案名稱');return false}
-  const id=uid('p');
-  if(src==='copy'){doOp({op:'plan.add',id,name:nm,copy:cp.id},true);PID=id;LS.set(PK,id);init(false);toast('✅ 已新增「'+nm+'」，確認後請按「💾 儲存」',5000);return}
-  if(src==='empty'){doOp({op:'plan.add',id,name:nm,n:cp.days.length},true);PID=id;LS.set(PK,id);init(false);return}
-  const tab=f.querySelector('#p_tab').value.trim(),sid=f.querySelector('#p_sid').value.trim()||SHEET_ID;
-  if(!tab){toast('請填分頁名稱');return false}
-  setTimeout(()=>sheetImport(sid,tab,(data,st,spots)=>{doOp({op:'plan.add',id,name:nm,days:data.days,spots},true);PID=id;LS.set(PK,id);CMP=false;sel=null;init(false);toast('✅ 已匯入「'+nm+'」，確認後請按「💾 儲存」',6000)},`新增方案「${esc(nm)}」`),0)});
- const sync=()=>{f.querySelector('#shf').hidden=f.querySelector('#p_src').value!=='sheet'};
+  const id=uid('p'),go=()=>{PID=id;LS.set(PK,id);CMP=false;sel=null;init(false)};
+  if(src==='copy'){doOp({op:'plan.add',id,name:nm,copy:cp.id},true);go();toast('✅ 已新增「'+nm+'」，確認後請按「💾 儲存」',5000);return}
+  if(src==='empty'){doOp({op:'plan.add',id,name:nm,n:cp.days.length},true);go();return}
+  if(!f.book){toast('請先選擇檔案');return false}
+  fileImport(f,(data,spots)=>{doOp({op:'plan.add',id,name:nm,days:data.days,spots},true);go();toast('✅ 已匯入「'+nm+'」，確認後請按「💾 儲存」',6000)},`新增方案「${esc(nm)}」`)});
+ wireFile(f,()=>f.querySelector('#p_nm').value.trim());
+ const sync=()=>{f.querySelector('#shf').hidden=f.querySelector('#p_src').value!=='file'};
  f.querySelector('#p_src').onchange=sync;sync()}
 function planCfgDialog(){
  const cp=CP();
  const f=dialog(`<h3>管理「${esc(cp.name)}」</h3>
   <label>方案名稱<input id="p_nm" value="${esc(cp.name)}"></label>
-  <fieldset><legend>從 Google 試算表重新匯入（取代這個方案的內容）</legend>${sheetFields(SHEET_TABS[Math.max(0,TRIP.plans.indexOf(cp)-1)])}
-   <div class="xpg"><button type="button" id="p_re">⬇ 從試算表取代「${esc(cp.name)}」</button></div></fieldset>
+  <fieldset><legend>用 Excel／CSV 取代這個方案的內容</legend>${fileFields()}
+   <div class="xpg"><button type="button" id="p_re">⬇ 匯入並取代「${esc(cp.name)}」</button></div></fieldset>
   ${TRIP.plans.length>1?`<div class="xpg"><button type="button" id="p_del">🗑 刪除「${esc(cp.name)}」<small>只刪這個方案，地點資料和其他方案不受影響</small></button></div>`:''}`,f=>{
   const nm=f.querySelector('#p_nm').value.trim();if(!nm){toast('請填方案名稱');return false}
   if(nm!==cp.name)doOp({op:'plan.set',plan:cp.id,f:{name:nm}})});
- f.querySelector('#p_re').onclick=()=>{const tab=f.querySelector('#p_tab').value.trim(),sid=f.querySelector('#p_sid').value.trim()||SHEET_ID;if(!tab)return toast('請填分頁名稱');
-  $('#dlg').close();sheetImport(sid,tab,(data,st,spots)=>{doOp({op:'plan.days',plan:cp.id,days:data.days,spots},true);sel=null;init(false);toast('✅ 已匯入，確認後請按「💾 儲存」',6000)},`取代「${esc(cp.name)}」（目前 ${cp.days.length} 天）`)};
+ wireFile(f,()=>cp.name);
+ f.querySelector('#p_re').onclick=()=>{if(!f.book)return toast('請先選擇檔案');$('#dlg').close();
+  fileImport(f,(data,spots)=>{doOp({op:'plan.days',plan:cp.id,days:data.days,spots},true);CMP=false;sel=null;init(false);toast('✅ 已匯入，確認後請按「💾 儲存」',6000)},`取代「${esc(cp.name)}」（目前 ${cp.days.length} 天；其他方案不受影響）`)};
  const d=f.querySelector('#p_del');if(d)d.onclick=()=>{if(!confirm('刪除「'+cp.name+'」？（按「💾 儲存」前都可以放棄）'))return;$('#dlg').close();doOp({op:'plan.del',plan:cp.id},true);PID='';LS.del(PK);sel=null;init(false)}}
-/* ===== 讀 Google 試算表的一個分頁（公開試算表，用 gviz JSONP，不需要金鑰） ===== */
-function gviz(id,sheet){return new Promise((res,rej)=>{
- const n='__gv'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');
- const done=()=>{delete window[n];sc.remove()},t=setTimeout(()=>{done();rej('試算表讀取逾時')},15000);
- window[n]=j=>{clearTimeout(t);done();
-  if(j.status==='error')return rej((j.errors||[]).map(e=>e.detailed_message||e.message).join('；')||'讀取失敗（分頁名稱對嗎？）');
-  const cv=c=>c==null?'':typeof c.v==='number'?String(c.v):String(c.f??c.v??'');
-  let head=j.table.cols.map(c=>c.label||''),rows=j.table.rows.map(r=>(r.c||[]).map(cv));
-  if(!head.some(h=>/day/i.test(h))&&rows.length){head=rows[0];rows=rows.slice(1)}
-  res([head,...rows])};
- sc.onerror=()=>{clearTimeout(t);done();rej('連不到 Google 試算表')};
- sc.src=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?headers=1&sheet=${encodeURIComponent(sheet)}&tqx=responseHandler:${n}&tq=${encodeURIComponent('select *')}`;
- document.head.appendChild(sc)})}
 // 四方案試算表的欄位（Day／日期／時間／景點/事項／景點原文/英文／緯度／經度／停留與提醒／用餐建議）→ 匯入用的欄位
 function sheetToRows(T){
  const h=T[0].map(v=>String(v).trim()),ix=re=>h.findIndex(v=>re.test(v));
@@ -734,11 +736,6 @@ function sheetToRows(T){
   const zh=g(r,'zh'),en=g(r,'en')||zh,geo=isFinite(parseFloat(g(r,'a')))&&isFinite(parseFloat(g(r,'b')));
   const title=geo?(en&&zh&&en!==zh?en+' '+zh:zh||en):zh||en;
   return[g(r,'d'),geo?en:'',title,g(r,'a'),g(r,'b'),[g(r,'t'),g(r,'n')].filter(Boolean).join(' '),g(r,'m')?'🍽 '+g(r,'m'):'']})]}
-async function sheetImport(id,tab,apply,what){
- toast('⏳ 讀取試算表「'+tab+'」…',15000);
- try{const {data,st,spots}=buildImport(sheetToRows(await gviz(id,tab)));
-  $('#toast').hidden=true;importConfirm(`試算表分頁「${esc(tab)}」`,data,st,what,()=>apply(data,st,spots))}
- catch(e){toast('⚠️ 匯入失敗：'+e,8000)}}
 function importConfirm(src,data,st,what,ok){
  const items=data.days.reduce((a,d)=>a+d.items.length,0);
  dialog(`<h3>確認匯入${src}</h3>
