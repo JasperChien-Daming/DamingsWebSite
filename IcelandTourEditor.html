@@ -78,14 +78,37 @@ dialog .acts .pri{background:var(--ac);color:#fff;border-color:var(--ac)}
 dialog p{margin:6px 0;font-size:13px}
 .xpg{display:grid;gap:8px;margin:8px 0}.xpg button{text-align:left;padding:8px 10px}.xpg button small{display:block;color:var(--mut)}
 dialog ul{margin:6px 0;padding-left:20px;font-size:13px}
+[hidden]{display:none!important}
+#pbar{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+#pbar button{flex:none;display:flex;align-items:center;gap:5px}
+#pbar button i{width:10px;height:10px;border-radius:50%}
+#pbar button.on{background:var(--pc,var(--ac));color:#fff;border-color:var(--pc,var(--ac))}
+#pbar button.on i{outline:2px solid #fff}
+#pbar .sp{flex:1}
+.cmp table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.cmp th,.cmp td{border-bottom:1px solid var(--bd);padding:5px 4px;text-align:left;vertical-align:top}
+.cmp th{font-weight:600;color:var(--mut)}
+.cmp tr.dr{cursor:pointer}.cmp tr.dr:hover td,.cmp tr.dr.on td{background:#1971c21c}
+.cmp td small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
+.cmp .best{font-weight:700}.cmp .dif{color:var(--mut);font-size:11px}
+.cmp .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.cmp .chips label{display:flex;gap:5px;align-items:center;border:1px solid var(--bd);border-radius:14px;padding:2px 10px;font-size:12px;cursor:pointer}
+.cmp .pc{border:1px solid var(--bd);border-left:5px solid;border-radius:8px;background:var(--card);padding:6px 10px;margin:8px 0}
+.cmp .pc h4{margin:0 0 4px;font-size:13px}
+.cmp .pc ol{margin:4px 0;padding-left:22px;font-size:13px}.cmp .pc li{margin:2px 0}
+.cmp .uq{background:#fab00540;border-radius:4px;padding:0 3px}
+.cmp .wh{color:var(--mut);font-size:11px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.cpin{color:#fff;border:2px solid #fff;border-radius:50%;text-align:center;font:bold 10px/16px sans-serif;width:20px;height:20px;box-shadow:0 1px 3px #0006}
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:2000;max-width:90vw}
 </style>
 </head>
 <body>
 <header><h1>🇮🇸 冰島旅遊 </h1>
 <div><a href="./">🏠 首頁</a> <button id="ed">✏️ 編輯</button> <button id="xp">⇅ 匯出／匯入</button> <button id="rf">↻ 重新讀取</button> <a href="https://umferdin.is/en" target="_blank" rel="noopener">umferdin.is ↗</a> <a href="https://kort.gis.is/mapview/?app=dronar" target="_blank" rel="noopener">🚁 空拍機地圖 ↗</a></div></header>
+<nav id="pbar" hidden></nav>
 <main><div id="map"></div><section id="panel"><div class="sum"><div><b id="s1">—</b><span>全程行車 km</span></div><div><b id="s2">—</b><span>全程開車時間</span></div><div><b id="s3">—</b><span>單日最長</span></div></div>
-<p><small>點日期展開當天路線（地圖不縮放）；點路線或景點才會放大。<br>圖例：<b>實線</b>＝行程路線（各天不同的藍綠紫色）；<b style="color:#e03131">紅色虛線</b>＝封路／不可通行；<b style="color:#f08c00">橘色虛線</b>＝惡劣或受限路段。</small></p><div id="src"></div><div id="msg"></div><div id="ebar" hidden></div><div id="list"></div>
+<p id="lgd"><small>點日期展開當天路線（地圖不縮放）；點路線或景點才會放大。<br>圖例：<b>實線</b>＝行程路線（各天不同的藍綠紫色）；<b style="color:#e03131">紅色虛線</b>＝封路／不可通行；<b style="color:#f08c00">橘色虛線</b>＝惡劣或受限路段。</small></p><div id="src"></div><div id="msg"></div><div id="ebar" hidden></div><div id="list"></div>
 <p><small>距離與時間：OSRM 路網計算，已乘 1.15 緩衝；* 表示路線服務無回應，為直線估算。</small></p></section></main>
 <dialog id="dlg"><form method="dialog" id="dlgf"></form></dialog><div id="toast" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -102,17 +125,28 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 let DAYS={},cur=1,map,layer,roadLayer,ROAD=null,srcNote='';
 const routeCache={};
 
-/* ===== 行程資料庫：GitHub repo 裡的 data/itinerary.json ===== */
+/* ===== 行程資料庫：GitHub repo 裡的 data/<FILE>.json ===== */
+// 這一頁的資料檔名稱；複製成另一個行程頁時，只要改這裡和標題
+const FILE='itinerary';
+const CK=FILE==='itinerary'?'itin':'itin:'+FILE; // 這台裝置上的資料暫存
 const GH=(()=>{const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
  return h.endsWith('.github.io')&&p.length?{o:h.split('.')[0],r:p[0]}:{o:'damingsai-ai',r:'iceland-trip'}})();
-const DATA_PATH='data/itinerary.json',API=`https://api.github.com/repos/${GH.o}/${GH.r}/contents/${DATA_PATH}`;
+const DATA_PATH='data/'+FILE+'.json',API=`https://api.github.com/repos/${GH.o}/${GH.r}/contents/${DATA_PATH}`;
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let TRIP=null,TSHA=null,TSRC='',RELOAD=true;
+/* ===== 多方案：資料檔裡 plans:[{id,name,days}]，地點（spots）各方案共用 ===== */
+// 舊格式（只有 days）自動視為「方案 A」
+function norm(t){if(!t)return t;if(!Array.isArray(t.plans)||!t.plans.length)t.plans=[{id:'A',name:'方案 A',days:t.days||[]}];delete t.days;t.spots??={};t.version=2;return t}
+const PK='plan:'+FILE;let PID=LS.get(PK)||'',CMP=false;
+const PCOL=['#1971c2','#9c36b5','#2f9e44','#0c8599','#364fc7','#5c940d','#495057','#862e9c'];
+const CP=()=>TRIP?(TRIP.plans.find(p=>p.id===PID)||TRIP.plans[0]):null;
+const pcol=p=>PCOL[Math.max(0,TRIP.plans.indexOf(p))%PCOL.length];
+const SHEET_ID='11_OOwwmxWXNXVU_AN5B521HpmTqmnsvCRhFrAbdDkUE',SHEET_TABS=['Plan_A1','Plan_A2','Plan_B1','Plan_B2'];
 // 編輯透過 Cloudflare Worker：GitHub token 存在 Worker，網頁只需要行程密碼
 const WORKER_URL='https://iceland-trip.jasper-chien0904.workers.dev'.replace(/\/+$/,'');
 let PW=LS.get('tripPw')||'',ME=LS.get('tripName')||'';
 // 授權連結：網址裡的 #key=… 存到這台裝置後，立刻從網址列清掉；這個連結只能用在行程地圖
-const KEYK='linkKey:itinerary',linkInfo=k=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return{}}};
+const KEYK='linkKey:'+FILE,linkInfo=k=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return{}}};
 let KEY=LS.get(KEYK)||'',NEWKEY=false;
 {const m=location.hash.match(/(?:^#|&)key=([^&]+)/);if(m){KEY=decodeURIComponent(m[1]);NEWKEY=true;LS.set(KEYK,KEY);history.replaceState(null,'',location.pathname+location.search)}}
 if(KEY&&!ME&&linkInfo(KEY).nm){ME=linkInfo(KEY).nm;LS.set('tripName',ME)}
@@ -120,14 +154,14 @@ const AUTH=()=>!!(PW||KEY);
 const dropAuth=()=>{PW='';KEY='';LS.del('tripPw');LS.del(KEYK)};
 LS.del('ghToken');LS.del('ghUser'); // 舊版存的 GitHub token 不再需要，順手清掉
 const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW,...(KEY?{'X-Trip-Key':KEY}:{})},cache:'no-store'});
-const OPK='itinOps:'+GH.o+'/'+GH.r;let OPS=LS.get(OPK)||[]; // 尚未儲存的修改
+const OPK='itinOps:'+(FILE==='itinerary'?'':FILE+':')+GH.o+'/'+GH.r;let OPS=LS.get(OPK)||[]; // 尚未儲存的修改
 const b64e=s=>{const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(t)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('逾時'),ms))]);
 const ghH=()=>({Accept:'application/vnd.github+json'});
 async function ghGet(){ // 讀 repo 裡最新的資料檔；不存在時 data 為 null
  if(AUTH()&&WORKER_URL){ // 編輯者走 Worker：資料最新、也不受 GitHub 每小時次數限制
-  const w=await tmo(wFetch('/data'),9000);
+  const w=await tmo(wFetch('/data?file='+FILE),9000);
   if(w.status===401){dropAuth();throw '密碼已變更或授權連結已失效，請重新登入'}
   if(!w.ok)throw 'Worker '+w.status;
   const j=await w.json();return{data:j.content?JSON.parse(b64d(j.content)):null,sha:j.sha}}
@@ -138,14 +172,14 @@ async function ghGet(){ // 讀 repo 裡最新的資料檔；不存在時 data �
 async function loadTrip(){ // 回傳 true＝有資料庫；false＝repo 裡還沒有資料檔
  TRIP=null;
  if(navigator.onLine!==false){
-  try{const g=await ghGet();TSHA=g.sha;if(g.data){TRIP=g.data;TSRC='GitHub 資料庫（即時）';LS.set('itin',TRIP);return true}return false}catch(e){}
-  try{const r=await tmo(fetch(DATA_PATH+'?t='+Date.now(),{cache:'no-store'}),8000);if(r.ok){TRIP=await r.json();TSRC='網站資料檔';LS.set('itin',TRIP);return true}if(r.status===404&&!LS.get('itin'))return false}catch(e){}
+  try{const g=await ghGet();TSHA=g.sha;if(g.data){TRIP=norm(g.data);TSRC='GitHub 資料庫（即時）';LS.set(CK,TRIP);return true}return false}catch(e){}
+  try{const r=await tmo(fetch(DATA_PATH+'?t='+Date.now(),{cache:'no-store'}),8000);if(r.ok){TRIP=norm(await r.json());TSRC='網站資料檔';LS.set(CK,TRIP);return true}if(r.status===404&&!LS.get(CK))return false}catch(e){}
  }
- const c=LS.get('itin');if(c){TRIP=c;TSRC='這台裝置上次存的資料（離線）';return true}
+ const c=LS.get(CK);if(c){TRIP=norm(c);TSRC='這台裝置上次存的資料（離線）';return true}
  return false}
-function tripStops(){ // 資料庫轉成畫面使用的資料列
+function tripStops(days){ // 資料庫轉成畫面使用的資料列
  const out=[];
- TRIP.days.forEach((d,di)=>{if(!d.items.length)out.push({day:di+1,empty:true});
+ days.forEach((d,di)=>{if(!d.items.length)out.push({day:di+1,empty:true});
   d.items.forEach((it,k)=>{const sp=it.spot?TRIP.spots[it.spot]:null,geo=!!(sp&&isFinite(sp.lat)&&isFinite(sp.lng));
    out.push({day:di+1,ord:k,name:it.title||sp?.name||'（未命名）',note:it.note||'',intro:sp?.intro||'',stay:it.stay||'',remind:it.remind||'',
     lat:sp?.lat,lng:sp?.lng,geo,iid:it.id,spot:it.spot||''})})});
@@ -153,7 +187,7 @@ function tripStops(){ // 資料庫轉成畫面使用的資料列
 async function loadSheet(){
  if(RELOAD||!TRIP){RELOAD=false;await loadTrip();if(TRIP)OPS.forEach(o=>applyOp(TRIP,o))}
  if(!TRIP){srcNote='⚠️ 讀不到行程資料（'+esc(DATA_PATH)+'）。請確認網路後按「↻ 重新讀取」。';ITSRC='讀取失敗';return[]}
- srcNote='';ITSRC=TSRC+(TRIP.updated?' · '+new Date(TRIP.updated).toLocaleString('zh-TW',{hour12:false})+(TRIP.by?' 由 '+TRIP.by:'')+' 更新':'');return tripStops()}
+ srcNote='';ITSRC=TSRC+(TRIP.updated?' · '+new Date(TRIP.updated).toLocaleString('zh-TW',{hour12:false})+(TRIP.by?' 由 '+TRIP.by:'')+' 更新':'');return tripStops(CP().days)}
 let ALLD={};
 function group(stops){DAYS={};ALLD={};
  stops.forEach(s=>{ALLD[s.day]??=[];if(!s.empty)ALLD[s.day].push(s);if(s.geo!==false&&isFinite(s.lat)&&isFinite(s.lng))(DAYS[s.day]??=[]).push(s)});
@@ -162,8 +196,9 @@ function group(stops){DAYS={};ALLD={};
 /* ===== 路線（OSRM 公共伺服器） ===== */
 const hav=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lng-a.lng);
  const h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
-async function route(day){
- const st=DAYS[day],key=st.map(s=>s.lat+','+s.lng).join(';');
+async function route(day){return routeSt(DAYS[day])}
+async function routeSt(st){
+ const key=st.map(s=>s.lat+','+s.lng).join(';');
  if(routeCache[key])return routeCache[key];
  try{
   const u=`https://router.project-osrm.org/route/v1/driving/${st.map(s=>s.lng+','+s.lat).join(';')}?overview=full&geometries=geojson`;
@@ -300,7 +335,9 @@ async function loadAll(g){
 let GEN=0;
 async function init(first){
  const g=++GEN,stops=await loadSheet();if(g!==GEN)return;
- group(stops);RT={};HIT={};updateSrc();
+ group(stops);RT={};HIT={};updateSrc();pbarR();
+ const cm=CMP&&TRIP?.plans.length>1;CMP=cm;$('.sum').hidden=cm;$('#lgd').hidden=cm;
+ if(cm){bar();$('#msg').innerHTML='';if(first)map.setView([64.9,-18.6],6);RTP=cmpInit(g);await RTP;renderRoad();return}
  buildList();bar();$('#msg').innerHTML=srcNote?`<p>${srcNote}</p>`:'';
  const all=Object.values(DAYS).flat();HOME=all.length?L.latLngBounds(all.map(s=>[s.lat,s.lng])).pad(.05):null;
  if(first||!HAD){HOME?map.fitBounds(HOME):map.setView([64.9,-18.6],6)}HAD=!!HOME;
@@ -320,7 +357,7 @@ $('#list').onclick=e=>{
 };
 $('#panel').addEventListener('click',e=>{const rb=e.target.closest('.rm');if(rb){roadMode=rb.dataset.m;drawRoad();updateSrc();return}if(e.target.id==='pt'){protOn=!protOn;protOn?protLayer.addTo(map):map.removeLayer(protLayer);updateSrc();return}});
 $('#rf').onclick=()=>{Object.keys(routeCache).forEach(k=>delete routeCache[k]);RELOAD=true;init(false);loadRoad()};
-/* ===== 編輯（存回 GitHub repo 的 data/itinerary.json） ===== */
+/* ===== 編輯（存回 GitHub repo 的 data/<FILE>.json） ===== */
 let EDIT=false,SAVING=false;
 const uid=p=>(p||'')+Math.random().toString(36).slice(2,9);
 function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,ms)}
@@ -329,22 +366,34 @@ function fI(t,id){for(const d of t.days){const i=d.items.findIndex(x=>x.id===id)
 const clean=o=>{Object.keys(o).forEach(k=>{if(o[k]===''||o[k]==null)delete o[k]});return o};
 // 每個修改都記成一個「操作」，儲存時套用到 repo 最新版本上，多人同時編輯也不會互相覆蓋
 function applyOp(t,o){
+ norm(t);
+ const cp=x=>JSON.parse(JSON.stringify(x)),fp=id=>t.plans.find(p=>p.id===id);
  switch(o.op){
-  case 'replace':Object.keys(t).forEach(k=>delete t[k]);Object.assign(t,JSON.parse(JSON.stringify(o.data)));break;
-  case 'spot.set':t.spots[o.id]=clean({...(t.spots[o.id]||{}),...o.f});break;
-  case 'item.set':{const f=fI(t,o.id);if(f)f.d.items[f.i]=clean({...f.d.items[f.i],...o.f});break}
-  case 'item.add':{const d=fD(t,o.day);if(!d)break;const i=o.before?d.items.findIndex(x=>x.id===o.before):-1;d.items.splice(i<0?d.items.length:i,0,clean({...o.item}));break}
-  case 'item.del':{const f=fI(t,o.id);if(f)f.d.items.splice(f.i,1);break}
-  case 'item.move':{const f=fI(t,o.id),d=fD(t,o.day);if(!f||!d)break;const [it]=f.d.items.splice(f.i,1);
+  case 'replace':Object.keys(t).forEach(k=>delete t[k]);Object.assign(t,cp(o.data));norm(t);return;
+  case 'spot.set':t.spots[o.id]=clean({...(t.spots[o.id]||{}),...o.f});return;
+  case 'plan.add':{if(fp(o.id))return;Object.assign(t.spots,cp(o.spots||{}));const src=o.copy?fp(o.copy):null;
+   const days=o.days?cp(o.days):src?cp(src.days):Array.from({length:o.n||0},()=>({id:uid('d'),items:[]}));
+   t.plans.push({id:o.id,name:o.name,days});return}
+  case 'plan.set':{const p=fp(o.plan);if(p)Object.assign(p,o.f);return}
+  case 'plan.del':if(t.plans.length>1)t.plans=t.plans.filter(p=>p.id!==o.plan);return;
+  case 'plan.days':{const p=fp(o.plan);if(p){Object.assign(t.spots,cp(o.spots||{}));p.days=cp(o.days)}return}
+ }
+ const P=o.plan?fp(o.plan):t.plans[0];if(!P)return; // 方案已被刪除：這個修改就不套用
+ switch(o.op){
+  case 'item.set':{const f=fI(P,o.id);if(f)f.d.items[f.i]=clean({...f.d.items[f.i],...o.f});break}
+  case 'item.add':{const d=fD(P,o.day);if(!d)break;const i=o.before?d.items.findIndex(x=>x.id===o.before):-1;d.items.splice(i<0?d.items.length:i,0,clean({...o.item}));break}
+  case 'item.del':{const f=fI(P,o.id);if(f)f.d.items.splice(f.i,1);break}
+  case 'item.move':{const f=fI(P,o.id),d=fD(P,o.day);if(!f||!d)break;const [it]=f.d.items.splice(f.i,1);
    const i=o.before?d.items.findIndex(x=>x.id===o.before):-1;d.items.splice(i<0?d.items.length:i,0,it);break}
-  case 'day.add':{const i=o.after?t.days.findIndex(d=>d.id===o.after)+1:t.days.length;t.days.splice(i,0,{id:o.id,items:[]});break}
-  case 'day.del':t.days=t.days.filter(d=>d.id!==o.day);break;
+  case 'day.add':{const i=o.after?P.days.findIndex(d=>d.id===o.after)+1:P.days.length;P.days.splice(i,0,{id:o.id,items:[]});break}
+  case 'day.del':P.days=P.days.filter(d=>d.id!==o.day);break;
  }}
 function doOp(o,keepView){
- if(!TRIP)TRIP={version:1,spots:{},days:[]};
+ if(!TRIP)TRIP=norm({spots:{},days:[]});
+ if(/^(item|day)\./.test(o.op)&&!o.plan)o.plan=CP().id; // 修改記錄屬於哪個方案
  OPS.push(o);LS.set(OPK,OPS);applyOp(TRIP,o);
  if(!keepView)init(false)}
-const OPN={'replace':'匯入','spot.set':'地點','item.set':'修改','item.add':'新增','item.del':'刪除','item.move':'移動','day.add':'新增天','day.del':'刪除天'};
+const OPN={'replace':'匯入','plan.add':'新增方案','plan.set':'方案改名','plan.del':'刪除方案','plan.days':'匯入方案','spot.set':'地點','item.set':'修改','item.add':'新增','item.del':'刪除','item.move':'移動','day.add':'新增天','day.del':'刪除天'};
 const opsSummary=()=>{const c={};OPS.forEach(o=>c[OPN[o.op]]=(c[OPN[o.op]]||0)+1);return Object.entries(c).map(([k,v])=>k+' '+v).join('、')};
 function bar(){
  const el=$('#ebar');$('#ed').classList.toggle('on',EDIT);el.hidden=!EDIT&&!OPS.length;
@@ -356,8 +405,8 @@ function bar(){
   ${EDIT?'<button data-e="exit">完成編輯</button>':'<button data-e="enter">繼續編輯</button>'}</div>
   ${EDIT?`<div class="row">${TRIP?'<button data-e="dadd">＋ 新增一天</button>':''} <button data-e="logout">登出</button></div>
   <div class="row"><small>${navigator.onLine?'按「💾 儲存」才會寫進 GitHub，其他人重新整理後就會看到。':'📴 離線中：修改會先存在這台裝置，有網路時再按儲存。'}</small></div>`:''}`}
-const dayIdOf=n=>TRIP?.days[n-1]?.id;
-function dayTools(n){if(!TRIP?.days[n-1])return'';
+const dayIdOf=n=>CP()?.days[n-1]?.id;
+function dayTools(n){if(!CP()?.days[n-1])return'';
  return`<div class="eday"><button data-e="dins" data-day="${n}">在 Day ${n} 之後插入一天</button><button data-e="ddel" data-day="${n}">🗑 刪除 Day ${n}</button></div>`}
 function itemTools(s){return`<div class="eb"><button data-e="edit" data-id="${s.iid}">✏️ 編輯</button><button data-e="up" data-id="${s.iid}">⬆</button><button data-e="down" data-id="${s.iid}">⬇</button><button data-e="del" data-id="${s.iid}">🗑</button></div>`}
 function parseLL(t){const m=String(t||'').match(/(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)/);if(!m)return null;const x=+m[1],y=+m[2];return x>0?{lat:x,lng:y}:{lat:y,lng:x}}
@@ -368,7 +417,7 @@ function dialog(html,onOk){const f=$('#dlgf'),d=$('#dlg');if(d.open)d.close();f.
  d.showModal();return f}
 const spotLabel=(id,sp)=>sp.name||id;
 function itemDialog(n,iid){
- const day=TRIP.days[n-1],fi=iid?fI(TRIP,iid):null,it=fi?fi.d.items[fi.i]:null,sp0=it?.spot?TRIP.spots[it.spot]:null;
+ const day=CP().days[n-1],fi=iid?fI(CP(),iid):null,it=fi?fi.d.items[fi.i]:null,sp0=it?.spot?TRIP.spots[it.spot]:null;
  const lab={};Object.entries(TRIP.spots).forEach(([id,sp])=>{const k=spotLabel(id,sp);if(!lab[k])lab[k]=id});
  const opts=Object.keys(lab).map(k=>`<option value="${esc(k)}"></option>`).join('');
  const v=x=>f.querySelector(x).value.trim();
@@ -378,7 +427,7 @@ function itemDialog(n,iid){
   <label>預計停留<input id="f_s" value="${esc(it?.stay||'')}" placeholder="約 30 分"></label>
   <label>備註<textarea id="f_n">${esc(it?.note||'')}</textarea></label>
   <label>提醒<textarea id="f_r">${esc(it?.remind||'')}</textarea></label>
-  ${it?`<label>放在哪一天<select id="f_day">${TRIP.days.map((d,i)=>`<option value="${d.id}" ${d.id===fi.d.id?'selected':''}>Day ${i+1}</option>`).join('')}</select></label>`:''}
+  ${it?`<label>放在哪一天<select id="f_day">${CP().days.map((d,i)=>`<option value="${d.id}" ${d.id===fi.d.id?'selected':''}>Day ${i+1}</option>`).join('')}</select></label>`:''}
   <fieldset id="spf"><legend id="spl_t">地點資料</legend>
    <label>名稱<input id="s_nm"></label>
    <label>座標（緯度, 經度；可直接貼 Google Maps 的座標）<input id="s_ll" placeholder="64.1421, -21.9266" inputmode="decimal"></label>
@@ -418,7 +467,7 @@ function loginDialog(){
   if(!nm||!pw){toast('名字和密碼都要填');return false}
   login(pw,nm).then(()=>{toast('✅ 已登入：'+ME);EDIT=true;init(false)}).catch(e=>toast('⚠️ '+e,6000))})}
 async function login(pw,nm){
- let r;try{r=await fetch(WORKER_URL+'/check',{method:'POST',headers:{'X-Trip-Password':pw}})}catch(e){throw '連不到編輯服務（Worker），請確認網路'}
+ let r;try{r=await fetch(WORKER_URL+'/check?file='+FILE,{method:'POST',headers:{'X-Trip-Password':pw}})}catch(e){throw '連不到編輯服務（Worker），請確認網路'}
  if(r.status===401)throw '行程密碼錯誤';
  if(!r.ok)throw '編輯服務錯誤（'+r.status+'）：'+((await r.json().catch(()=>({}))).error||'');
  PW=pw;ME=nm;LS.set('tripPw',pw);LS.set('tripName',nm)}
@@ -427,26 +476,26 @@ async function save(){
  SAVING=true;bar();
  try{
   for(let n=0;n<4;n++){
-   const g=await ghGet(),t=g.data?JSON.parse(JSON.stringify(g.data)):{version:1,spots:{},days:[]};
-   OPS.forEach(o=>applyOp(t,o));t.version=1;t.updated=new Date().toISOString();t.by=ME;
-   const r=await wFetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},
+   const g=await ghGet(),t=norm(g.data?JSON.parse(JSON.stringify(g.data)):{spots:{},days:[]});
+   OPS.forEach(o=>applyOp(t,o));t.version=2;t.updated=new Date().toISOString();t.by=ME;
+   const r=await wFetch('/save?file='+FILE,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({message:`行程更新（${ME}）：${opsSummary()}`,content:b64e(JSON.stringify(t,null,1)+'\n'),sha:g.sha})});
    if(r.status===409)continue; // 別人剛好也存檔：拿最新版重新套用
    if(r.status===401){dropAuth();throw '密碼錯誤或授權連結已失效，請重新登入'}
    if(!r.ok)throw (await r.json().catch(()=>({}))).error||'編輯服務錯誤 '+r.status;
-   const j=await r.json();TRIP=t;TSHA=j.sha;OPS=[];LS.set(OPK,OPS);LS.set('itin',TRIP);TSRC='GitHub 資料庫（即時）';
+   const j=await r.json();TRIP=t;TSHA=j.sha;OPS=[];LS.set(OPK,OPS);LS.set(CK,TRIP);TSRC='GitHub 資料庫（即時）';
    toast('✅ 已儲存，網站約 1 分鐘後更新');SAVING=false;init(false);return}
   throw '多次遇到同時存檔，請稍後再試'
  }catch(e){toast('⚠️ 儲存失敗：'+e,7000)}
  SAVING=false;bar()}
 async function checkRemote(){ // 定時看看別人有沒有更新
  if(document.hidden||!navigator.onLine||SAVING||!TRIP)return;
- try{const g=await ghGet();if(g.sha&&TSHA&&g.sha!==TSHA){TRIP=g.data;TSHA=g.sha;LS.set('itin',TRIP);OPS.forEach(o=>applyOp(TRIP,o));
+ try{const g=await ghGet();if(g.sha&&TSHA&&g.sha!==TSHA){TRIP=norm(g.data);TSHA=g.sha;LS.set(CK,TRIP);OPS.forEach(o=>applyOp(TRIP,o));
   toast('🔄 已載入'+(g.data.by?' '+g.data.by+' ':'其他人')+'的最新修改');init(false)}}catch(e){}}
 $('#ed').onclick=()=>{if(!AUTH()){loginDialog();return}if(!ME)return nameDialog(()=>{EDIT=true;init(false)});EDIT=!EDIT;init(false)};
 // 用授權連結登入時，只需要填一次名字（存檔紀錄會顯示是誰改的）
 function nameDialog(then){dialog(`<h3>你的名字</h3><p>存檔紀錄會顯示是誰改的，只要填一次。</p><label>名字<input id="nm2" autocomplete="nickname" required></label>`,f=>{const v=f.querySelector('#nm2').value.trim();if(!v){toast('請填名字');return false}ME=v;LS.set('tripName',v);setTimeout(then,0)})}
-if(NEWKEY)(async()=>{try{const r=await wFetch('/check?file=itinerary',{method:'POST'});const j=await r.json().catch(()=>({}));
+if(NEWKEY)(async()=>{try{const r=await wFetch('/check?file='+FILE,{method:'POST'});const j=await r.json().catch(()=>({}));
  if(r.ok){toast('✅ 已透過授權連結登入'+(ME?'：'+ME:'')+'，按「✏️ 編輯」就能修改',6000)}else{dropAuth();toast('⚠️ 這個授權連結無效、已過期或已作廢',7000)}}catch(e){}})();
 $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;e.stopPropagation();edAct(b)},true);
 $('#ebar').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)edAct(b)});
@@ -458,24 +507,24 @@ function edAct(b){
  if(a==='enter'){if(!AUTH())return loginDialog();EDIT=true;init(false);return}
  if(a==='logout'){if(OPS.length&&!confirm('還有未儲存的修改，登出後仍會保留在這台裝置。確定登出？'))return;dropAuth();EDIT=false;init(false);return}
  if(!TRIP)return;
- if(a==='dadd'){doOp({op:'day.add',id:uid('d'),after:null},true);sel=TRIP.days.length;init(false);return}
+ if(a==='dadd'){doOp({op:'day.add',id:uid('d'),after:null},true);sel=CP().days.length;init(false);return}
  if(a==='dins'){doOp({op:'day.add',id:uid('d'),after:dayIdOf(n)},true);sel=n+1;init(false);return}
- if(a==='ddel'){const d=TRIP.days[n-1];if(d.items.length&&!confirm('刪除 Day '+n+'（'+d.items.length+' 個項目）？'))return;doOp({op:'day.del',day:d.id},true);sel=null;init(false);return}
+ if(a==='ddel'){const d=CP().days[n-1];if(d.items.length&&!confirm('刪除 Day '+n+'（'+d.items.length+' 個項目）？'))return;doOp({op:'day.del',day:d.id},true);sel=null;init(false);return}
  if(a==='add')return itemDialog(n,null);
- const f=fI(TRIP,id);if(!f)return;const dn=TRIP.days.indexOf(f.d)+1;
+ const f=fI(CP(),id);if(!f)return;const dn=CP().days.indexOf(f.d)+1;
  if(a==='edit')return itemDialog(dn,id);
  if(a==='del'){const it=f.d.items[f.i];if(!confirm('刪除「'+(it.title||TRIP.spots[it.spot]?.name||'項目')+'」？'))return;doOp({op:'item.del',id});return}
- if(a==='up'){if(f.i>0)doOp({op:'item.move',id,day:f.d.id,before:f.d.items[f.i-1].id});else if(dn>1)doOp({op:'item.move',id,day:TRIP.days[dn-2].id,before:null});return}
+ if(a==='up'){if(f.i>0)doOp({op:'item.move',id,day:f.d.id,before:f.d.items[f.i-1].id});else if(dn>1)doOp({op:'item.move',id,day:CP().days[dn-2].id,before:null});return}
  if(a==='down'){if(f.i<f.d.items.length-1)doOp({op:'item.move',id,day:f.d.id,before:f.d.items[f.i+2]?.id||null});
-  else if(dn<TRIP.days.length){const nd=TRIP.days[dn];doOp({op:'item.move',id,day:nd.id,before:nd.items[0]?.id||null})}return}
+  else if(dn<CP().days.length){const nd=CP().days[dn];doOp({op:'item.move',id,day:nd.id,before:nd.items[0]?.id||null})}return}
 }
 /* ===== 匯出／匯入 ===== */
 const COLS=['Day','順序','地點','顯示名稱','緯度','經度','預計停留','備註','提醒','簡介'];
 const today=()=>new Date().toLocaleDateString('sv-SE');
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-function tableRows(){ // 行程 → 資料列（第一列是欄位名稱）
+function tableRows(plan){ // 行程 → 資料列（第一列是欄位名稱）
  const out=[COLS];
- TRIP.days.forEach((d,di)=>{if(!d.items.length){out.push([di+1,'','','','','','','','',''])}
+ (plan||CP()).days.forEach((d,di)=>{if(!d.items.length){out.push([di+1,'','','','','','','','',''])}
   d.items.forEach((it,k)=>{const sp=it.spot?TRIP.spots[it.spot]:null;
    out.push([di+1,k+1,sp?.name||'',it.title||'',sp&&isFinite(sp.lat)?sp.lat:'',sp&&isFinite(sp.lng)?sp.lng:'',it.stay||'',it.note||'',it.remind||'',sp?.intro||''])})});
  return out}
@@ -489,19 +538,19 @@ function parseCSV(t){t=t.replace(/^﻿/,'');const sep=(t.split('\n')[0].match(/\
 let XLSXP=null;
 function loadXLSX(){return XLSXP??=new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const sc=document.createElement('script');
  sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=()=>{XLSXP=null;rej('Excel 元件載入失敗，請改用 CSV')};document.head.appendChild(sc)})}
-async function exportXLSX(){const X=await loadXLSX(),ws=X.utils.aoa_to_sheet(tableRows());
- ws['!cols']=[6,6,28,20,11,11,12,40,30,40].map(w=>({wch:w}));
- const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'行程');
+async function exportXLSX(){const X=await loadXLSX(),wb=X.utils.book_new(),used=new Set();
+ [CP(),...TRIP.plans.filter(p=>p!==CP())].forEach(p=>{const ws=X.utils.aoa_to_sheet(tableRows(p));ws['!cols']=[6,6,28,20,11,11,12,40,30,40].map(w=>({wch:w}));
+  let nm=String(p.name).replace(/[\\\/?*\[\]:]/g,' ').slice(0,31)||'行程';while(used.has(nm))nm=nm.slice(0,28)+'_'+used.size;used.add(nm);X.utils.book_append_sheet(wb,ws,nm)}); // 目前方案放第一個分頁
  download(`iceland-trip_${today()}.xlsx`,new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 function exportCSV(){download(`iceland-trip_${today()}.csv`,new Blob([toCSV(tableRows())],{type:'text/csv;charset=utf-8'}))}
 async function exportHTML(){ // 匯出一個可以單獨打開的網頁（含地圖、每日路線與景點）
  toast('⏳ 整理路線中…',15000);await RTP;
- const days=TRIP.days.map((d,di)=>{const n=di+1,r=RT[n],st=ALLD[n]||[];let gi=-1;
+ const days=CP().days.map((d,di)=>{const n=di+1,r=RT[n],st=ALLD[n]||[];let gi=-1;
   const pts=[];(r?.pts||[]).forEach((p,i,a)=>{const q=[+p[1].toFixed(5),+p[0].toFixed(5)],l=pts[pts.length-1];if(!l||Math.abs(l[0]-q[0])+Math.abs(l[1]-q[1])>.0004||i===a.length-1)pts.push(q)});
   return{n,col:COL[(n-1)%COL.length],km:r?sumKm(r):0,min:r?r.legs.reduce((a,l)=>a+l.min,0):0,est:!!r?.est,pts,
    stops:st.map(s=>{const geo=isFinite(s.lat);let leg=null,no=null;if(geo){gi++;no=gi+1;const lg=gi&&r?r.legs[gi-1]:null;if(lg)leg={km:+lg.km.toFixed(1),min:Math.round(lg.min)}}
     return{no,name:s.name,lat:geo?s.lat:null,lng:geo?s.lng:null,leg,stay:s.stay,note:s.note,remind:s.remind,intro:s.intro}})}});
- const km=days.reduce((a,d)=>a+d.km,0),mn=days.reduce((a,d)=>a+d.min,0),title=document.title;
+ const km=days.reduce((a,d)=>a+d.km,0),mn=days.reduce((a,d)=>a+d.min,0),title=document.title+(TRIP.plans.length>1?'・'+CP().name:'');
  const gmU=s=>s.lat!=null?`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+' Iceland')}`;
  const body=days.map(d=>`<section class="day" id="d${d.n}"><h2 data-d="${d.n}"><i style="background:${d.col}"></i>Day ${d.n}<span>${d.stops.length?(d.km?Math.round(d.km)+' km · '+fmt(d.min)+(d.est?'（估算）':''):''):'（空白）'}</span></h2>`+
   d.stops.map(s=>`<div class="st${s.no?'':' info'}"><b class="no" style="${s.no?'background:'+d.col:''}">${s.no??'·'}</b><div><h3>${esc(s.name)}</h3>
@@ -529,7 +578,7 @@ header{padding:14px 16px;background:var(--card);border-bottom:1px solid var(--bd
 footer{color:var(--mut);font-size:12px;text-align:center;padding-bottom:24px}
 @media print{#bml{display:none}#map{height:340px}.st a{display:none}body{background:#fff;color:#000}.day{border-color:#ccc}}
 </style></head><body>
-<header><h1>🇮🇸 ${esc(title)}</h1><p>全程約 ${Math.round(km)} km · 開車約 ${fmt(mn)} · ${TRIP.days.length} 天 · 匯出於 ${new Date().toLocaleString('zh-TW',{hour12:false})}</p></header>
+<header><h1>🇮🇸 ${esc(title)}</h1><p>全程約 ${Math.round(km)} km · 開車約 ${fmt(mn)} · ${CP().days.length} 天 · 匯出於 ${new Date().toLocaleString('zh-TW',{hour12:false})}</p></header>
 <div id="mw"><div id="map"></div><label id="bml">底圖 <select id="bm"></select></label></div><main>${body}</main>
 <footer>車程為 OSRM 路網計算並乘 1.15 緩衝，僅供參考；出發前請到 umferdin.is 查路況。</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"><\/script>
@@ -556,7 +605,8 @@ else document.getElementById('map').style.display='none';
  download(`iceland-trip_${today()}.html`,new Blob([html],{type:'text/html;charset=utf-8'}));toast('✅ 已匯出網頁')}
 async function readTable(file){ // 讀匯入的檔案 → 二維陣列
  if(/\.xlsx?$/i.test(file.name)){const X=await loadXLSX(),wb=X.read(await file.arrayBuffer(),{type:'array'});
-  return X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''})}
+  const nm=wb.SheetNames.find(n=>n===String(CP().name).slice(0,31))||wb.SheetNames[0]; // 有同名分頁就讀那個
+  return X.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:false,defval:''})}
  return parseCSV(await file.text())}
 function buildImport(rows){ // 資料列 → 資料庫格式，盡量沿用現有地點
  const hi=rows.findIndex(r=>r.some(v=>/^(day|天)/i.test(String(v).trim()))&&r.some(v=>/地點|景點|顯示名稱/.test(v)));
@@ -565,7 +615,8 @@ function buildImport(rows){ // 資料列 → 資料庫格式，盡量沿用現�
  const c={d:ix(/^(day|天)/i),o:ix(/順序/),n:ix(/地點|景點/),t:ix(/顯示名稱/),a:ix(/緯度/),b:ix(/經度/),ll:ix(/座標/),s:ix(/停留/),r:ix(/備註/),m:ix(/提醒/),i:ix(/簡介|介紹/)};
  const g=(r,k)=>c[k]>=0?String(r[c[k]]??'').trim():'';
  const spots=JSON.parse(JSON.stringify(TRIP?.spots||{})),byName={};
- Object.entries(spots).forEach(([id,sp])=>(byName[sp.name]??=[]).push(id));
+ const nk=n=>{const k=slug(n);return k==='spot'?String(n).replace(/\s+/g,''):k.replace(/-/g,'')}; // 名稱比對忽略大小寫、空白、括號與重音
+ Object.entries(spots).forEach(([id,sp])=>(byName[nk(sp.name)]??=[]).push(id));
  const st={rows:0,skip:0,newSp:0,reuse:0,nogeo:0},days={};let maxD=0;
  rows.slice(hi+1).forEach((r,k)=>{
   const dn=parseInt(g(r,'d').replace(/\D/g,''));if(!dn){if(r.some(v=>String(v).trim()))st.skip++;return}
@@ -576,10 +627,11 @@ function buildImport(rows){ // 資料列 → 資料庫格式，盡量沿用現�
   else{const x=parseFloat(g(r,'a')),y=parseFloat(g(r,'b'));if(isFinite(x)&&isFinite(y))pos=x>0?{lat:x,lng:y}:{lat:y,lng:x}}
   let sid='';
   if(name){
-   const cand=byName[name]||[];
-   sid=pos?cand.find(id=>!isFinite(spots[id].lat)||Math.abs(spots[id].lat-pos.lat)<.002&&Math.abs(spots[id].lng-pos.lng)<.004)||'':cand[0]||'';
-   if(sid){st.reuse++;if(pos){spots[sid].lat=pos.lat;spots[sid].lng=pos.lng}}
-   else{sid=newSpotId(name,spots);spots[sid]=clean({name,lat:pos?.lat,lng:pos?.lng});(byName[name]??=[]).push(sid);st.newSp++}
+   const cand=byName[nk(name)]||[];
+   sid=pos?cand.map(id=>[id,isFinite(spots[id].lat)?hav(spots[id],pos):0]).filter(x=>x[1]<5).sort((x,y)=>x[1]-y[1])[0]?.[0]||'':cand[0]||''; // 同名且 5 公里內＝同一個地點（沿用原本座標）
+   if(!sid&&pos)sid=Object.keys(spots).find(id=>isFinite(spots[id].lat)&&Math.abs(spots[id].lat-pos.lat)<.0008&&Math.abs(spots[id].lng-pos.lng)<.0018)||''; // 名稱不同但座標幾乎一樣：當成同一個地點
+   if(sid){st.reuse++;if(pos&&!isFinite(spots[sid].lat)){spots[sid].lat=pos.lat;spots[sid].lng=pos.lng}}
+   else{sid=newSpotId(name,spots);spots[sid]=clean({name,lat:pos?.lat,lng:pos?.lng});(byName[nk(name)]??=[]).push(sid);st.newSp++}
    const it=g(r,'i');if(it)spots[sid].intro=it;
    if(!isFinite(spots[sid].lat))st.nogeo++}
   else st.nogeo++;
@@ -587,17 +639,18 @@ function buildImport(rows){ // 資料列 → 資料庫格式，盡量沿用現�
   const o=parseFloat(g(r,'o'));
   days[dn].push({o:isFinite(o)?o:1e6+k,k,item:clean({id:uid('i'),spot:sid,title:title&&title!==name?title:'',stay:g(r,'s'),note:g(r,'r'),remind:g(r,'m')})})});
  if(!maxD)throw '檔案裡沒有任何行程資料';
- const out={version:1,spots,days:[]};
+ const out={spots,days:[]};
  for(let n=1;n<=maxD;n++)out.days.push({id:uid('d'),items:(days[n]||[]).sort((p,q)=>p.o-q.o||p.k-q.k).map(x=>x.item)});
- return{data:out,st}}
+ const changed={};Object.entries(spots).forEach(([id,sp])=>{if(JSON.stringify(sp)!==JSON.stringify(TRIP?.spots?.[id]))changed[id]=sp}); // 只帶新增或補上座標的地點
+ return{data:out,st,spots:changed}}
 function xpDialog(){
  if(!TRIP){toast('行程還沒讀取完成');return}
  const f=dialog(`<h3>匯出／匯入行程</h3>
   <div class="xpg"><button type="button" data-x="html">🗺️ 匯出網頁（.html）<small>含地圖、每日路線與景點，可離線打開、列印或傳給別人</small></button>
-  <button type="button" data-x="xlsx">📊 匯出 Excel（.xlsx）<small>一列一個項目，可用 Excel、Numbers、Google 試算表編輯</small></button>
+  <button type="button" data-x="xlsx">📊 匯出 Excel（.xlsx）<small>一列一個項目，每個方案一個分頁；可用 Excel、Numbers、Google 試算表編輯</small></button>
   <button type="button" data-x="csv">📄 匯出 CSV（.csv）<small>純文字資料表，任何試算表軟體都能開</small></button></div>
   <h3 style="margin-top:14px">匯入</h3>
-  ${AUTH()?`<p>選擇從這裡匯出的 Excel 或 CSV（改過也可以）。匯入會<b>取代目前整個行程</b>，按「💾 儲存」前都可以放棄。</p>
+  ${AUTH()?`<p>選擇從這裡匯出的 Excel 或 CSV（改過也可以）。匯入會<b>取代目前方案「${esc(CP().name)}」</b>（其他方案不受影響），按「💾 儲存」前都可以放棄。要新增一個方案，請在編輯模式按上方「＋ 新增方案」。</p>
   <label>選擇檔案<input type="file" id="xf" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>`
   :`<p>匯入會改寫行程，需要先登入編輯。</p><div class="xpg"><button type="button" data-x="login">✏️ 輸入行程密碼</button></div>`}`,()=>{});
  f.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const x=b.dataset.x;
@@ -606,15 +659,153 @@ function xpDialog(){
   try{if(x==='html')await exportHTML();if(x==='xlsx')await exportXLSX();if(x==='csv')exportCSV()}catch(e){toast('⚠️ 匯出失敗：'+e,6000)}});
  const fi=f.querySelector('#xf');
  if(fi)fi.onchange=async()=>{const file=fi.files[0];if(!file)return;
-  try{const {data,st}=buildImport(await readTable(file));
-   const items=data.days.reduce((a,d)=>a+d.items.length,0);
-   dialog(`<h3>確認匯入「${esc(file.name)}」</h3>
-    <ul><li>${data.days.length} 天、${items} 個項目</li><li>沿用既有地點 ${st.reuse} 次，新增地點 ${st.newSp} 個</li>
-    ${st.nogeo?`<li>${st.nogeo} 個項目沒有座標（不列入路線計算）</li>`:''}${st.skip?`<li>⚠️ ${st.skip} 列沒有 Day，已略過</li>`:''}</ul>
-    <p>按「確定」會用這個檔案<b>取代目前整個行程</b>（目前 ${TRIP.days.length} 天、${TRIP.days.reduce((a,d)=>a+d.items.length,0)} 個項目）。確認畫面沒問題後，再按「💾 儲存」寫進資料庫。</p>`,()=>{
-    doOp({op:'replace',data},true);EDIT=true;sel=null;init(false);toast('✅ 已匯入，確認後請按「💾 儲存」',6000)})}
+  try{const cp=CP(),{data,st,spots}=buildImport(await readTable(file));
+   importConfirm(`「${esc(file.name)}」`,data,st,`用這個檔案<b>取代「${esc(cp.name)}」</b>（目前 ${cp.days.length} 天、${cp.days.reduce((a,d)=>a+d.items.length,0)} 個項目；其他方案不受影響）`,()=>{
+    doOp({op:'plan.days',plan:cp.id,days:data.days,spots},true);CMP=false;sel=null;init(false);toast('✅ 已匯入，確認後請按「💾 儲存」',6000)})}
   catch(e){toast('⚠️ 匯入失敗：'+e,7000)}}}
 $('#xp').onclick=xpDialog;
+/* ===== 方案列：切換／新增／管理 ===== */
+function pbarR(){
+ const el=$('#pbar');if(!TRIP){el.hidden=true;return}
+ el.hidden=TRIP.plans.length<2&&!EDIT;const cp=CP();
+ el.innerHTML=TRIP.plans.map(p=>`<button data-p="${esc(p.id)}" class="${!CMP&&p===cp?'on':''}" style="--pc:${pcol(p)}"><i style="background:${pcol(p)}"></i>${esc(p.name)}</button>`).join('')+
+  (TRIP.plans.length>1?`<button data-p="!cmp" class="${CMP?'on':''}">⚖️ 方案比對</button>`:'')+
+  (EDIT?`<span class="sp"></span><button data-p="!add">＋ 新增方案</button>${CMP?'':`<button data-p="!cfg">⚙︎ 管理「${esc(cp.name)}」</button>`}`:'')}
+$('#pbar').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+ if(p==='!cmp'){CMP=!CMP;init(false);return}
+ if(p==='!add')return planAddDialog();
+ if(p==='!cfg')return planCfgDialog();
+ PID=p;LS.set(PK,p);CMP=false;init(false)};
+const nextPlanName=()=>{for(let i=0;i<26;i++){const n='方案 '+String.fromCharCode(65+i);if(!TRIP.plans.some(p=>p.name===n))return n}return '新方案'};
+function sheetFields(tab){return`<div id="shf"><label>試算表分頁名稱<input id="p_tab" list="tabl" value="${esc(tab)}" autocomplete="off"><datalist id="tabl">${SHEET_TABS.map(t=>`<option value="${t}"></option>`).join('')}</datalist></label>
+  <label>試算表 ID（網址 /d/ 後面那串；試算表需設為「知道連結的人都能檢視」）<input id="p_sid" value="${SHEET_ID}"></label></div>`}
+function planAddDialog(){
+ if(!AUTH())return loginDialog();
+ const cp=CP(),k=TRIP.plans.length,tab=SHEET_TABS[Math.max(0,k-1)]||'';
+ const f=dialog(`<h3>新增方案</h3>
+  <label>方案名稱<input id="p_nm" value="${esc(nextPlanName())}"></label>
+  <label>內容從哪裡來<select id="p_src"><option value="sheet">從 Google 試算表的分頁匯入</option><option value="copy">複製「${esc(cp.name)}」再修改</option><option value="empty">空白（${cp.days.length} 天）</option></select></label>
+  ${sheetFields(tab)}`,f=>{
+  const nm=f.querySelector('#p_nm').value.trim(),src=f.querySelector('#p_src').value;
+  if(!nm){toast('請填方案名稱');return false}
+  const id=uid('p');
+  if(src==='copy'){doOp({op:'plan.add',id,name:nm,copy:cp.id},true);PID=id;LS.set(PK,id);init(false);toast('✅ 已新增「'+nm+'」，確認後請按「💾 儲存」',5000);return}
+  if(src==='empty'){doOp({op:'plan.add',id,name:nm,n:cp.days.length},true);PID=id;LS.set(PK,id);init(false);return}
+  const tab=f.querySelector('#p_tab').value.trim(),sid=f.querySelector('#p_sid').value.trim()||SHEET_ID;
+  if(!tab){toast('請填分頁名稱');return false}
+  setTimeout(()=>sheetImport(sid,tab,(data,st,spots)=>{doOp({op:'plan.add',id,name:nm,days:data.days,spots},true);PID=id;LS.set(PK,id);CMP=false;sel=null;init(false);toast('✅ 已匯入「'+nm+'」，確認後請按「💾 儲存」',6000)},`新增方案「${esc(nm)}」`),0)});
+ const sync=()=>{f.querySelector('#shf').hidden=f.querySelector('#p_src').value!=='sheet'};
+ f.querySelector('#p_src').onchange=sync;sync()}
+function planCfgDialog(){
+ const cp=CP();
+ const f=dialog(`<h3>管理「${esc(cp.name)}」</h3>
+  <label>方案名稱<input id="p_nm" value="${esc(cp.name)}"></label>
+  <fieldset><legend>從 Google 試算表重新匯入（取代這個方案的內容）</legend>${sheetFields(SHEET_TABS[Math.max(0,TRIP.plans.indexOf(cp)-1)])}
+   <div class="xpg"><button type="button" id="p_re">⬇ 從試算表取代「${esc(cp.name)}」</button></div></fieldset>
+  ${TRIP.plans.length>1?`<div class="xpg"><button type="button" id="p_del">🗑 刪除「${esc(cp.name)}」<small>只刪這個方案，地點資料和其他方案不受影響</small></button></div>`:''}`,f=>{
+  const nm=f.querySelector('#p_nm').value.trim();if(!nm){toast('請填方案名稱');return false}
+  if(nm!==cp.name)doOp({op:'plan.set',plan:cp.id,f:{name:nm}})});
+ f.querySelector('#p_re').onclick=()=>{const tab=f.querySelector('#p_tab').value.trim(),sid=f.querySelector('#p_sid').value.trim()||SHEET_ID;if(!tab)return toast('請填分頁名稱');
+  $('#dlg').close();sheetImport(sid,tab,(data,st,spots)=>{doOp({op:'plan.days',plan:cp.id,days:data.days,spots},true);sel=null;init(false);toast('✅ 已匯入，確認後請按「💾 儲存」',6000)},`取代「${esc(cp.name)}」（目前 ${cp.days.length} 天）`)};
+ const d=f.querySelector('#p_del');if(d)d.onclick=()=>{if(!confirm('刪除「'+cp.name+'」？（按「💾 儲存」前都可以放棄）'))return;$('#dlg').close();doOp({op:'plan.del',plan:cp.id},true);PID='';LS.del(PK);sel=null;init(false)}}
+/* ===== 讀 Google 試算表的一個分頁（公開試算表，用 gviz JSONP，不需要金鑰） ===== */
+function gviz(id,sheet){return new Promise((res,rej)=>{
+ const n='__gv'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');
+ const done=()=>{delete window[n];sc.remove()},t=setTimeout(()=>{done();rej('試算表讀取逾時')},15000);
+ window[n]=j=>{clearTimeout(t);done();
+  if(j.status==='error')return rej((j.errors||[]).map(e=>e.detailed_message||e.message).join('；')||'讀取失敗（分頁名稱對嗎？）');
+  const cv=c=>c==null?'':typeof c.v==='number'?String(c.v):String(c.f??c.v??'');
+  let head=j.table.cols.map(c=>c.label||''),rows=j.table.rows.map(r=>(r.c||[]).map(cv));
+  if(!head.some(h=>/day/i.test(h))&&rows.length){head=rows[0];rows=rows.slice(1)}
+  res([head,...rows])};
+ sc.onerror=()=>{clearTimeout(t);done();rej('連不到 Google 試算表')};
+ sc.src=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?headers=1&sheet=${encodeURIComponent(sheet)}&tqx=responseHandler:${n}&tq=${encodeURIComponent('select *')}`;
+ document.head.appendChild(sc)})}
+// 四方案試算表的欄位（Day／日期／時間／景點/事項／景點原文/英文／緯度／經度／停留與提醒／用餐建議）→ 匯入用的欄位
+function sheetToRows(T){
+ const h=T[0].map(v=>String(v).trim()),ix=re=>h.findIndex(v=>re.test(v));
+ const c={d:ix(/^day/i),zh:ix(/^景點\/事項$|^景點$|事項/),en:ix(/原文|英文/),a:ix(/緯度/),b:ix(/經度/),t:ix(/時間/),n:ix(/停留|提醒/),m:ix(/用餐/)};
+ if(c.d<0||(c.zh<0&&c.en<0))throw '分頁裡找不到 Day、景點/事項 欄位';
+ const g=(r,k)=>c[k]>=0?String(r[c[k]]??'').trim():'';
+ return [['Day','地點','顯示名稱','緯度','經度','備註','提醒'],...T.slice(1).map(r=>{
+  const zh=g(r,'zh'),en=g(r,'en')||zh,geo=isFinite(parseFloat(g(r,'a')))&&isFinite(parseFloat(g(r,'b')));
+  const title=geo?(en&&zh&&en!==zh?en+' '+zh:zh||en):zh||en;
+  return[g(r,'d'),geo?en:'',title,g(r,'a'),g(r,'b'),[g(r,'t'),g(r,'n')].filter(Boolean).join(' '),g(r,'m')?'🍽 '+g(r,'m'):'']})]}
+async function sheetImport(id,tab,apply,what){
+ toast('⏳ 讀取試算表「'+tab+'」…',15000);
+ try{const {data,st,spots}=buildImport(sheetToRows(await gviz(id,tab)));
+  $('#toast').hidden=true;importConfirm(`試算表分頁「${esc(tab)}」`,data,st,what,()=>apply(data,st,spots))}
+ catch(e){toast('⚠️ 匯入失敗：'+e,8000)}}
+function importConfirm(src,data,st,what,ok){
+ const items=data.days.reduce((a,d)=>a+d.items.length,0);
+ dialog(`<h3>確認匯入${src}</h3>
+  <ul><li>${data.days.length} 天、${items} 個項目</li><li>沿用既有地點 ${st.reuse} 次，新增地點 ${st.newSp} 個</li>
+  ${st.nogeo?`<li>${st.nogeo} 個項目沒有座標（不列入路線計算）</li>`:''}${st.skip?`<li>⚠️ ${st.skip} 列沒有 Day，已略過</li>`:''}</ul>
+  <p>按「確定」會${what}。確認畫面沒問題後，再按「💾 儲存」寫進資料庫。</p>`,()=>{EDIT=true;ok()})}
+/* ===== 方案比對：里程、車程、每天走到哪裡，地圖疊圖 ===== */
+let CSEL=null,CDAY=null,CMPD=null;
+const CR={}; // CR[方案][天]＝路線
+function cmpPlans(){return TRIP.plans.filter(p=>CSEL.has(p.id))}
+async function cmpInit(g){
+ const plans=TRIP.plans;
+ if(!CSEL)CSEL=new Set(plans.map(p=>p.id));
+ CSEL=new Set([...CSEL].filter(id=>plans.some(p=>p.id===id)));if(!CSEL.size)plans.forEach(p=>CSEL.add(p.id));
+ const PD={},PA={};let nd=0;
+ plans.forEach(p=>{const d={},a={};tripStops(p.days).forEach(s=>{if(s.empty){a[s.day]??=[];return}(a[s.day]??=[]).push(s);if(s.geo)(d[s.day]??=[]).push(s)});PD[p.id]=d;PA[p.id]=a;nd=Math.max(nd,p.days.length);CR[p.id]={}});
+ CMPD={PD,PA,nd};if(CDAY>nd)CDAY=null;
+ cmpRender();cmpDraw(true);
+ for(const p of plans)for(const d of Object.keys(PD[p.id])){
+  const r=await routeSt(PD[p.id][d]);if(g!==GEN)return;CR[p.id][d]=r;cmpRender();cmpDraw(false)}
+}
+const crKm=(pid,d)=>{const r=CR[pid]?.[d];return r?sumKm(r):CMPD.PD[pid][d]?null:0};
+const crMin=(pid,d)=>{const r=CR[pid]?.[d];return r?sumMin(r):CMPD.PD[pid][d]?null:0};
+const near2=(a,b)=>hav(a,b)<0.6; // 600 公尺內視為同一個地方（例如停車場和景點）
+function cmpRender(){
+ const ps=cmpPlans(),{PD,PA,nd}=CMPD,days=Array.from({length:nd},(_,i)=>i+1);
+ const tot=ps.map(p=>{let km=0,mn=0,ok=true,mx=0,mxd=0,n=0;days.forEach(d=>{const k=crKm(p.id,d),m=crMin(p.id,d);if(k==null){ok=false;return}km+=k;mn+=m;if(m>mx){mx=m;mxd=d}});
+  Object.values(PD[p.id]).forEach(a=>n+=a.length);return{p,km,mn,ok,mx,mxd,n,days:p.days.length,est:Object.values(CR[p.id]).some(r=>r.est)}});
+ const mins=k=>Math.min(...tot.filter(t=>t.ok).map(t=>t[k]));
+ const B=(t,k,v)=>tot.length>1&&t.ok&&t[k]===mins(k)?`<span class="best">${v}</span>`:v;
+ const head=`<tr><th></th>${ps.map(p=>`<th><span class="dot" style="background:${pcol(p)}"></span>${esc(p.name)}</th>`).join('')}</tr>`;
+ const sum=`<table>${head}
+  <tr><td>全程行車</td>${tot.map(t=>`<td>${t.ok?B(t,'km',Math.round(t.km)+' km')+(t.est?'*':''):'⏳'}</td>`).join('')}</tr>
+  <tr><td>開車時間</td>${tot.map(t=>`<td>${t.ok?B(t,'mn',fmt(t.mn)):'⏳'}</td>`).join('')}</tr>
+  <tr><td>單日最長</td>${tot.map(t=>`<td>${t.ok&&t.mxd?`Day ${t.mxd}<br>${fmt(t.mx)}`:t.ok?'—':'⏳'}</td>`).join('')}</tr>
+  <tr><td>天數／地點</td>${tot.map(t=>`<td>${t.days} 天／${t.n} 個</td>`).join('')}</tr></table>`;
+ const last=(pid,d)=>{const a=PA[pid][d]||[];return a.length?a[a.length-1].name:''};
+ const rows=days.map(d=>{const ks=ps.map(p=>crKm(p.id,d)),ok=ks.filter(k=>k!=null&&k>0),mn=ok.length>1?Math.min(...ok):null,base=ks[0];
+  return`<tr class="dr${CDAY===d?' on':''}" data-c="day" data-d="${d}"><td><b>Day ${d}</b></td>${ps.map((p,i)=>{const k=ks[i],m=crMin(p.id,d);
+   if(!p.days[d-1])return'<td>—</td>';if(k==null)return'<td>⏳</td>';
+   const dif=i&&base!=null&&k!=null?Math.round(k-base):0;
+   return`<td>${k?`<span class="${mn!=null&&k===mn?'best':''}">${Math.round(k)} km</span> · ${fmt(m)}${dif?` <span class="dif">${dif>0?'+':''}${dif}</span>`:''}`:'不開車'}<small title="${esc(last(p.id,d))}">→ ${esc(last(p.id,d))||'—'}</small></td>`}).join('')}</tr>`}).join('');
+ let det='';
+ if(CDAY){const d=CDAY;
+  det=`<h3 style="margin:12px 0 4px;font-size:14px">Day ${d} 各方案走法</h3><p><small><span class="uq">黃底</span>＝這天只有這個方案會去（600 公尺內算同一處），後面註明其他方案排在哪一天。</small></p>`+
+  ps.map(p=>{const st=PA[p.id][d]||[],r=CR[p.id][d];let gi=0;
+   return`<div class="pc" style="border-left-color:${pcol(p)}"><h4><span class="dot" style="background:${pcol(p)}"></span>${esc(p.name)} · ${r?Math.round(sumKm(r))+' km · '+fmt(sumMin(r)):PD[p.id][d]?'⏳':'不開車'}</h4>${st.length?'<ol>'+st.map(s=>{
+    if(!s.geo)return`<li style="list-style:'· '"><small>${esc(s.name)}</small></li>`;gi++;
+    const others=ps.filter(q=>q!==p),same=others.some(q=>(PD[q.id][d]||[]).some(x=>near2(x,s)));
+    let wh='';if(!same){const w=others.map(q=>{const dd=Object.keys(PD[q.id]).filter(k=>PD[q.id][k].some(x=>near2(x,s)));return dd.length?esc(q.name)+' 排在 Day '+dd.join('、'):''}).filter(Boolean);wh=` <span class="wh">${w.length?w.join('；'):'其他方案沒有'}</span>`}
+    return`<li value="${gi}"><span class="${same?'':'uq'}">${esc(s.name)}</span>${wh}</li>`}).join('')+'</ol>':'<small>（空白）</small>'}</div>`}).join('')}
+ $('#list').innerHTML=`<div class="cmp"><div class="chips">${TRIP.plans.map(p=>`<label><input type="checkbox" data-c="pick" value="${esc(p.id)}" ${CSEL.has(p.id)?'checked':''}><span class="dot" style="background:${pcol(p)}"></span>${esc(p.name)}</label>`).join('')}</div>
+  ${sum}<p><small>地圖：每個方案一種顏色，越前面的方案線越粗，路線重疊時看得出是哪幾個方案。點一天看當天疊圖與景點差異；<b>粗體</b>＝最短，灰色數字＝與「${esc(ps[0]?.name||'')}」相差的公里數。* 表示有路線是直線估算。</small></p>
+  <table>${head.replace('<th></th>','<th>天</th>')}${rows}</table>${det}${CDAY?'<p><button data-c="all">← 回到全程疊圖</button></p>':''}</div>`}
+function cmpDraw(fitAll){
+ layer.clearLayers();const ps=cmpPlans(),n=ps.length,pts=[],{PD}=CMPD;
+ ps.forEach((p,i)=>{const w=CDAY?3+2*(n-1-i)+2:2+2*(n-1-i),col=pcol(p); // 越前面的方案線越粗，重疊時看得出幾條
+  Object.keys(PD[p.id]).forEach(d=>{if(CDAY&&+d!==CDAY)return;const r=CR[p.id][d],ll=r?latlngs(r):PD[p.id][d].map(s=>[s.lat,s.lng]);
+   if(ll.length>1){L.polyline(ll,{color:'#fff',weight:w+3,opacity:.85,interactive:false}).addTo(layer);
+    L.polyline(ll,{color:col,weight:w,opacity:CDAY?.9:.8,dashArray:r?null:'4 6'}).bindTooltip(esc(p.name)+' · Day '+d+(r?' · '+Math.round(sumKm(r))+' km':'')).on('click',()=>{CDAY=+d;cmpRender();cmpDraw(true)}).addTo(layer)}
+   pts.push(...ll);
+   if(CDAY)PD[p.id][d].forEach((s,k)=>L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:`<div class="cpin" style="background:${col}">${k+1}</div>`,iconSize:[20,20]}),zIndexOffset:(n-i)*100})
+    .bindPopup(esc(p.name)+' · '+(k+1)+'. '+esc(s.name)).addTo(layer))})});
+ if(fitAll&&pts.length)map.fitBounds(L.latLngBounds(pts).pad(.08),{maxZoom:12})}
+$('#list').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c||!CMP||c.dataset.c==='pick')return;e.stopPropagation();
+ if(c.dataset.c==='day'){const d=+c.dataset.d;CDAY=CDAY===d?null:d;cmpRender();cmpDraw(true);if(CDAY)$('.cmp h3')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(c.dataset.c==='all'){CDAY=null;cmpRender();cmpDraw(true)}},true);
+$('#list').addEventListener('change',e=>{const c=e.target.closest('[data-c="pick"]');if(!c)return;
+ if(c.checked)CSEL.add(c.value);else if(CSEL.size>1)CSEL.delete(c.value);else c.checked=true;
+ cmpRender();cmpDraw(true)});
 addEventListener('beforeunload',e=>{if(OPS.length&&EDIT){e.preventDefault();e.returnValue=''}});
 setInterval(checkRemote,3*60*1000);
 init(true);loadRoad();
