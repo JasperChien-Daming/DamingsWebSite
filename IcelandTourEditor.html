@@ -111,17 +111,24 @@ let TRIP=null,TSHA=null,TSRC='',RELOAD=true;
 // 編輯透過 Cloudflare Worker：GitHub token 存在 Worker，網頁只需要行程密碼
 const WORKER_URL='https://iceland-trip.jasper-chien0904.workers.dev'.replace(/\/+$/,'');
 let PW=LS.get('tripPw')||'',ME=LS.get('tripName')||'';
+// 授權連結：網址裡的 #key=… 存到這台裝置後，立刻從網址列清掉；這個連結只能用在行程地圖
+const KEYK='linkKey:itinerary',linkInfo=k=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return{}}};
+let KEY=LS.get(KEYK)||'',NEWKEY=false;
+{const m=location.hash.match(/(?:^#|&)key=([^&]+)/);if(m){KEY=decodeURIComponent(m[1]);NEWKEY=true;LS.set(KEYK,KEY);history.replaceState(null,'',location.pathname+location.search)}}
+if(KEY&&!ME&&linkInfo(KEY).nm){ME=linkInfo(KEY).nm;LS.set('tripName',ME)}
+const AUTH=()=>!!(PW||KEY);
+const dropAuth=()=>{PW='';KEY='';LS.del('tripPw');LS.del(KEYK)};
 LS.del('ghToken');LS.del('ghUser'); // 舊版存的 GitHub token 不再需要，順手清掉
-const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW},cache:'no-store'});
+const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW,...(KEY?{'X-Trip-Key':KEY}:{})},cache:'no-store'});
 const OPK='itinOps:'+GH.o+'/'+GH.r;let OPS=LS.get(OPK)||[]; // 尚未儲存的修改
 const b64e=s=>{const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i+=0x8000)t+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(t)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('逾時'),ms))]);
 const ghH=()=>({Accept:'application/vnd.github+json'});
 async function ghGet(){ // 讀 repo 裡最新的資料檔；不存在時 data 為 null
- if(PW&&WORKER_URL){ // 編輯者走 Worker：資料最新、也不受 GitHub 每小時次數限制
+ if(AUTH()&&WORKER_URL){ // 編輯者走 Worker：資料最新、也不受 GitHub 每小時次數限制
   const w=await tmo(wFetch('/data'),9000);
-  if(w.status===401){PW='';LS.del('tripPw');throw '行程密碼已變更，請重新登入'}
+  if(w.status===401){dropAuth();throw '密碼已變更或授權連結已失效，請重新登入'}
   if(!w.ok)throw 'Worker '+w.status;
   const j=await w.json();return{data:j.content?JSON.parse(b64d(j.content)):null,sha:j.sha}}
  const r=await tmo(fetch(API+'?ref=main',{headers:ghH(),cache:'no-store'}),9000);
@@ -344,7 +351,7 @@ function bar(){
  if(el.hidden)return;
  el.innerHTML=`<div class="row"><b>✏️ ${EDIT?'編輯中':'有未儲存的修改'}</b><span>${ME?'· '+esc(ME):''}</span>
   ${OPS.length?`<span class="pend">${OPS.length} 項未儲存（${esc(opsSummary())}）</span>`:'<small>沒有未儲存的修改</small>'}</div>
-  <div class="row"><button class="pri" data-e="save" ${!OPS.length||SAVING||!PW?'disabled':''}>${SAVING?'⏳ 儲存中…':'💾 儲存'}</button>
+  <div class="row"><button class="pri" data-e="save" ${!OPS.length||SAVING||!AUTH()?'disabled':''}>${SAVING?'⏳ 儲存中…':'💾 儲存'}</button>
   <button data-e="discard" ${!OPS.length||SAVING?'disabled':''}>↶ 放棄修改</button>
   ${EDIT?'<button data-e="exit">完成編輯</button>':'<button data-e="enter">繼續編輯</button>'}</div>
   ${EDIT?`<div class="row">${TRIP?'<button data-e="dadd">＋ 新增一天</button>':''} <button data-e="logout">登出</button></div>
@@ -416,7 +423,7 @@ async function login(pw,nm){
  if(!r.ok)throw '編輯服務錯誤（'+r.status+'）：'+((await r.json().catch(()=>({}))).error||'');
  PW=pw;ME=nm;LS.set('tripPw',pw);LS.set('tripName',nm)}
 async function save(){
- if(!OPS.length||SAVING)return;if(!PW){loginDialog();return}if(!navigator.onLine){toast('📴 離線中，有網路時再儲存');return}
+ if(!OPS.length||SAVING)return;if(!AUTH()){loginDialog();return}if(!ME)return nameDialog(save);if(!navigator.onLine){toast('📴 離線中，有網路時再儲存');return}
  SAVING=true;bar();
  try{
   for(let n=0;n<4;n++){
@@ -425,7 +432,7 @@ async function save(){
    const r=await wFetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({message:`行程更新（${ME}）：${opsSummary()}`,content:b64e(JSON.stringify(t,null,1)+'\n'),sha:g.sha})});
    if(r.status===409)continue; // 別人剛好也存檔：拿最新版重新套用
-   if(r.status===401){PW='';LS.del('tripPw');throw '行程密碼錯誤或已變更，請重新登入'}
+   if(r.status===401){dropAuth();throw '密碼錯誤或授權連結已失效，請重新登入'}
    if(!r.ok)throw (await r.json().catch(()=>({}))).error||'編輯服務錯誤 '+r.status;
    const j=await r.json();TRIP=t;TSHA=j.sha;OPS=[];LS.set(OPK,OPS);LS.set('itin',TRIP);TSRC='GitHub 資料庫（即時）';
    toast('✅ 已儲存，網站約 1 分鐘後更新');SAVING=false;init(false);return}
@@ -436,7 +443,11 @@ async function checkRemote(){ // 定時看看別人有沒有更新
  if(document.hidden||!navigator.onLine||SAVING||!TRIP)return;
  try{const g=await ghGet();if(g.sha&&TSHA&&g.sha!==TSHA){TRIP=g.data;TSHA=g.sha;LS.set('itin',TRIP);OPS.forEach(o=>applyOp(TRIP,o));
   toast('🔄 已載入'+(g.data.by?' '+g.data.by+' ':'其他人')+'的最新修改');init(false)}}catch(e){}}
-$('#ed').onclick=()=>{if(!PW){loginDialog();return}EDIT=!EDIT;init(false)};
+$('#ed').onclick=()=>{if(!AUTH()){loginDialog();return}if(!ME)return nameDialog(()=>{EDIT=true;init(false)});EDIT=!EDIT;init(false)};
+// 用授權連結登入時，只需要填一次名字（存檔紀錄會顯示是誰改的）
+function nameDialog(then){dialog(`<h3>你的名字</h3><p>存檔紀錄會顯示是誰改的，只要填一次。</p><label>名字<input id="nm2" autocomplete="nickname" required></label>`,f=>{const v=f.querySelector('#nm2').value.trim();if(!v){toast('請填名字');return false}ME=v;LS.set('tripName',v);setTimeout(then,0)})}
+if(NEWKEY)(async()=>{try{const r=await wFetch('/check?file=itinerary',{method:'POST'});const j=await r.json().catch(()=>({}));
+ if(r.ok){toast('✅ 已透過授權連結登入'+(ME?'：'+ME:'')+'，按「✏️ 編輯」就能修改',6000)}else{dropAuth();toast('⚠️ 這個授權連結無效、已過期或已作廢',7000)}}catch(e){}})();
 $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;e.stopPropagation();edAct(b)},true);
 $('#ebar').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)edAct(b)});
 function edAct(b){
@@ -444,8 +455,8 @@ function edAct(b){
  if(a==='save')return save();
  if(a==='discard'){if(!confirm('放棄 '+OPS.length+' 項未儲存的修改？'))return;OPS=[];LS.set(OPK,OPS);RELOAD=true;init(false);return}
  if(a==='exit'){EDIT=false;init(false);return}
- if(a==='enter'){if(!PW)return loginDialog();EDIT=true;init(false);return}
- if(a==='logout'){if(OPS.length&&!confirm('還有未儲存的修改，登出後仍會保留在這台裝置。確定登出？'))return;PW='';LS.del('tripPw');EDIT=false;init(false);return}
+ if(a==='enter'){if(!AUTH())return loginDialog();EDIT=true;init(false);return}
+ if(a==='logout'){if(OPS.length&&!confirm('還有未儲存的修改，登出後仍會保留在這台裝置。確定登出？'))return;dropAuth();EDIT=false;init(false);return}
  if(!TRIP)return;
  if(a==='dadd'){doOp({op:'day.add',id:uid('d'),after:null},true);sel=TRIP.days.length;init(false);return}
  if(a==='dins'){doOp({op:'day.add',id:uid('d'),after:dayIdOf(n)},true);sel=n+1;init(false);return}
@@ -586,7 +597,7 @@ function xpDialog(){
   <button type="button" data-x="xlsx">📊 匯出 Excel（.xlsx）<small>一列一個項目，可用 Excel、Numbers、Google 試算表編輯</small></button>
   <button type="button" data-x="csv">📄 匯出 CSV（.csv）<small>純文字資料表，任何試算表軟體都能開</small></button></div>
   <h3 style="margin-top:14px">匯入</h3>
-  ${PW?`<p>選擇從這裡匯出的 Excel 或 CSV（改過也可以）。匯入會<b>取代目前整個行程</b>，按「💾 儲存」前都可以放棄。</p>
+  ${AUTH()?`<p>選擇從這裡匯出的 Excel 或 CSV（改過也可以）。匯入會<b>取代目前整個行程</b>，按「💾 儲存」前都可以放棄。</p>
   <label>選擇檔案<input type="file" id="xf" accept=".xlsx,.xls,.csv,.tsv,.txt"></label>`
   :`<p>匯入會改寫行程，需要先登入編輯。</p><div class="xpg"><button type="button" data-x="login">✏️ 輸入行程密碼</button></div>`}`,()=>{});
  f.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const x=b.dataset.x;
