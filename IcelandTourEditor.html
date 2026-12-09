@@ -170,10 +170,16 @@ async function route(day){
 }
 
 /* ===== 路況（Vegagerðin 開放資料，與 umferdin.is 同源） ===== */
+// 路況由 GitHub Actions 每 30 分鐘更新，存在 repo 的 road-data 分支（每次覆蓋、不留歷史，repo 不會越來越大）
+const ROAD_SRC=(()=>{const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
+ return h.endsWith('.github.io')&&p.length?`https://raw.githubusercontent.com/${h.split('.')[0]}/${p[0]}/road-data/road.json`:'road.json'})();
+async function fetchRoad(){ // 先讀 road-data 分支；讀不到再讀網站上的 road.json（舊位置）
+ for(const u of [ROAD_SRC,'road.json'])try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j.updated&&j.segs)return j}}catch(e){}
+ throw 0}
 const CLOSED=/ófært|lokað|closed|impassable/i,WARN=/þungfært|þæfingur|hálk|snjó|krap|skafrenn|éljag|slippery|snow|icy|heavy|ice/i;
 async function loadRoad(){
- try{ // 讀取倉庫裡由 GitHub Actions 每 30 分鐘更新的 road.json（同網域，無跨網域問題）
-  const j=await(await fetch('road.json?t='+Date.now())).json();
+ try{
+  const j=await fetchRoad();
   if(!j.updated||!j.segs)throw 0;
   ROAD={ok:true,segs:j.segs,at:new Date(j.updated)};
  }catch(e){ROAD={ok:false}}
