@@ -35,12 +35,20 @@
  ],
  "menu": [
   {
+   "id": "mij1ns9",
+   "group": "g28zubn",
+   "title": "2026Nov冰島行程地圖",
+   "url": "views /2026NovIcelandView.html",
+   "icon": "🇮🇸"
+  },
+  {
    "id": "mpb2npv",
    "icon": "🇮🇸🗺️",
    "group": "g28zubn",
    "title": "冰島行程地圖",
    "desc": "排點及地圖顯示行程",
-   "url": "IcelandNov2026.html"
+   "url": "IcelandNov2026.html",
+   "hidden": true
   },
   {
    "id": "mrhqgjt",
@@ -58,13 +66,6 @@
    "hidden": true
   },
   {
-   "id": "m0j1uy9",
-   "icon": "QQ",
-   "group": "g28zubn",
-   "title": "VIEW",
-   "url": "2026NovIcelandView.html"
-  },
-  {
    "id": "mhu240i",
    "icon": "🚧",
    "group": "g28zubn",
@@ -73,19 +74,19 @@
    "desc": "冰島公路局官方路況地圖（umferdin.is）"
   },
   {
+   "id": "m3fuziw",
+   "icon": "🏸",
+   "group": "gwj02zt",
+   "title": "羽球排點網站",
+   "url": "BadmintonSchedule.html"
+  },
+  {
    "id": "mr4rcnl",
    "icon": "⛅",
    "group": "g28zubn",
    "title": "天氣預報",
    "desc": "冰島氣象局（vedur.is）",
    "url": "https://en.vedur.is/"
-  },
-  {
-   "id": "m3fuziw",
-   "icon": "🏸",
-   "group": "gwj02zt",
-   "title": "羽球排點網站",
-   "url": "BadmintonSchedule.html"
   },
   {
    "id": "md1dqb7",
@@ -113,6 +114,6 @@
    "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
  ],
- "updated": "2026-12-09T06:37:20.434Z",
+ "updated": "2026-12-09T06:58:38.955Z",
  "by": "大名"
 }
