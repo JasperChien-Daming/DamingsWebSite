@@ -40,6 +40,13 @@
    "group": "g28zubn",
    "title": "冰島行程地圖",
    "desc": "排點及地圖顯示行程",
+   "url": "IcelandNov2026.html"
+  },
+  {
+   "id": "mrhqgjt",
+   "icon": "🇮🇸",
+   "group": "g28zubn",
+   "title": "冰島行程安排",
    "url": "IcelandTourEditor.html"
   },
   {
@@ -75,19 +82,19 @@
    "url": "https://en.vedur.is/weather/forecasts/aurora/"
   },
   {
+   "id": "m3fuziw",
+   "icon": "🏸",
+   "group": "gwj02zt",
+   "title": "羽球排點網站",
+   "url": "BadmintonSchedule.html"
+  },
+  {
    "id": "mgznrb9",
    "icon": "🆘",
    "group": "g28zubn",
    "title": "安全旅遊",
    "desc": "Safetravel 官方警報與行程登記",
    "url": "https://safetravel.is/"
-  },
-  {
-   "id": "m3fuziw",
-   "icon": "🏸",
-   "group": "gwj02zt",
-   "title": "羽球排點網站",
-   "url": "BadmintonSchedule.html"
   }
  ],
  "posts": [
@@ -99,6 +106,6 @@
    "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
  ],
- "updated": "2026-12-09T05:21:56.081Z",
+ "updated": "2026-12-09T05:47:56.518Z",
  "by": "大名"
 }
