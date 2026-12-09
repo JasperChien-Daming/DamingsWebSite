@@ -1,0 +1,1843 @@
+{
+ "version": 1,
+ "spots": {
+  "101": {
+   "name": "台北101",
+   "lat": 25.034216645172336,
+   "lng": 121.56464566690299
+  },
+  "111": {
+   "name": "111",
+   "lat": 66,
+   "lng": -21
+  },
+  "kef": {
+   "name": "KEF 機場（取車／還車）",
+   "lat": 63.982742,
+   "lng": -22.628024
+  },
+  "hallgrimskirkja": {
+   "name": "哈爾格林姆教堂 Hallgrímskirkja",
+   "lat": 64.1417,
+   "lng": -21.9266
+  },
+  "reykjavik": {
+   "name": "雷克雅維克 Reykjavík（市區）",
+   "lat": 64.1466,
+   "lng": -21.9426
+  },
+  "ytri-tunga": {
+   "name": "海豹沙灘 Ytri Tunga",
+   "lat": 64.814086,
+   "lng": -23.079462
+  },
+  "bjarnarfoss": {
+   "name": "Bjarnarfoss 瀑布",
+   "lat": 64.855308,
+   "lng": -23.402968
+  },
+  "budakirkja": {
+   "name": "黑教堂 Búðakirkja",
+   "lat": 64.827039,
+   "lng": -23.386853
+  },
+  "arnarstapi": {
+   "name": "阿爾納斯塔皮 Arnarstapi",
+   "lat": 64.769821,
+   "lng": -23.624866
+  },
+  "londrangar": {
+   "name": "怪物海岸 Lóndrangar",
+   "lat": 64.735626,
+   "lng": -23.775167
+  },
+  "djupalonssandur": {
+   "name": "黑沙灘 Djúpalónssandur",
+   "lat": 64.754825,
+   "lng": -23.89789
+  },
+  "ingjaldsholskirkja": {
+   "name": "紅教堂 Ingjaldshólskirkja",
+   "lat": 64.919354,
+   "lng": -23.858007
+  },
+  "kirkjufell": {
+   "name": "教會山 Kirkjufell",
+   "lat": 64.942282,
+   "lng": -23.306944
+  },
+  "grundarfjordur": {
+   "name": "格倫達菲厄澤 Grundarfjörður",
+   "lat": 64.925175,
+   "lng": -23.261357
+  },
+  "hvammstangi": {
+   "name": "華姆斯唐吉 Hvammstangi",
+   "lat": 65.400837,
+   "lng": -20.945991
+  },
+  "hvitserkur": {
+   "name": "犀牛石 Hvítserkur",
+   "lat": 65.607957,
+   "lng": -20.636304
+  },
+  "kolugljufur": {
+   "name": "巨人峽谷 Kolugljúfur",
+   "lat": 65.3547,
+   "lng": -20.545
+  },
+  "blonduos": {
+   "name": "布倫迪歐斯 Blönduós",
+   "lat": 65.659451,
+   "lng": -20.285544
+  },
+  "akureyri": {
+   "name": "阿克雷里 Akureyri",
+   "lat": 65.683045,
+   "lng": -18.08998
+  },
+  "godafoss": {
+   "name": "眾神瀑布 Goðafoss",
+   "lat": 65.68351,
+   "lng": -17.550695
+  },
+  "skutustadagigar": {
+   "name": "偽火山口 Skútustaðagígar",
+   "lat": 65.569143,
+   "lng": -17.034898
+  },
+  "dimmuborgir": {
+   "name": "黑色城堡 Dimmuborgir",
+   "lat": 65.592533,
+   "lng": -16.91311
+  },
+  "grjotagja": {
+   "name": "洞穴溫泉 Grjótagjá",
+   "lat": 65.628084,
+   "lng": -16.882397
+  },
+  "hverir": {
+   "name": "地熱谷 Hverir",
+   "lat": 65.647072,
+   "lng": -16.808357
+  },
+  "myvatn-nature-baths": {
+   "name": "米湖溫泉 Mývatn Nature Baths",
+   "lat": 65.631335,
+   "lng": -16.847447
+  },
+  "dettifoss-862": {
+   "name": "黛提瀑布 Dettifoss（西岸 862）",
+   "lat": 65.8146,
+   "lng": -16.3846
+  },
+  "modrudalur": {
+   "name": "莫茲魯達勒 Möðrudalur",
+   "lat": 65.439346,
+   "lng": -15.90667
+  },
+  "egilsstadir": {
+   "name": "埃伊爾斯塔濟 Egilsstaðir",
+   "lat": 65.261374,
+   "lng": -14.407569
+  },
+  "vok-baths": {
+   "name": "沃克溫泉 Vök Baths",
+   "lat": 65.304414,
+   "lng": -14.446993
+  },
+  "bulandstindur": {
+   "name": "金字塔山 Búlandstindur",
+   "lat": 64.700026,
+   "lng": -14.416773
+  },
+  "djupivogur": {
+   "name": "都皮沃古爾 Djúpivogur",
+   "lat": 64.656918,
+   "lng": -14.285369
+  },
+  "vestrahorn": {
+   "name": "蝙蝠山 Vestrahorn",
+   "lat": 64.247058,
+   "lng": -14.970171
+  },
+  "hofn": {
+   "name": "赫本 Höfn",
+   "lat": 64.255387,
+   "lng": -15.208864
+  },
+  "jokulsarlon": {
+   "name": "冰河湖 Jökulsárlón",
+   "lat": 64.076907,
+   "lng": -16.221039
+  },
+  "diamond-beach": {
+   "name": "鑽石沙灘 Diamond Beach",
+   "lat": 64.046601,
+   "lng": -16.176579
+  },
+  "fjallsarlon": {
+   "name": "小冰河湖 Fjallsárlón",
+   "lat": 64.0137,
+   "lng": -16.3725
+  },
+  "mulagljufur": {
+   "name": "侏儸紀峽谷 Múlagljúfur",
+   "lat": 63.989,
+   "lng": -16.399
+  },
+  "hofskirkja": {
+   "name": "霍夫斯草皮教堂 Hofskirkja",
+   "lat": 63.912415,
+   "lng": -16.703691
+  },
+  "freysnes": {
+   "name": "斯卡夫塔山 / Freysnes",
+   "lat": 63.990334,
+   "lng": -16.894571
+  },
+  "spot": {
+   "name": "斯卡夫塔山 冰川健行集合",
+   "lat": 64.0160975,
+   "lng": -16.9682083
+  },
+  "fjadrargljufur": {
+   "name": "羽毛峽谷 Fjaðrárgljúfur",
+   "lat": 63.771888,
+   "lng": -18.171823
+  },
+  "vik": {
+   "name": "維克 Vík",
+   "lat": 63.417796,
+   "lng": -18.997782
+  },
+  "reynisfjara": {
+   "name": "黑沙灘 Reynisfjara",
+   "lat": 63.405965,
+   "lng": -19.071746
+  },
+  "dyrholaey": {
+   "name": "海蝕洞燈塔 Dyrhólaey",
+   "lat": 63.405964,
+   "lng": -19.118185
+  },
+  "kvernufoss": {
+   "name": "迷你羽毛瀑布 Kvernufoss",
+   "lat": 63.529919,
+   "lng": -19.481407
+  },
+  "skogafoss": {
+   "name": "彩虹瀑布 Skógafoss",
+   "lat": 63.53215,
+   "lng": -19.511354
+  },
+  "seljalandsfoss": {
+   "name": "水濂洞瀑布 Seljalandsfoss",
+   "lat": 63.615703,
+   "lng": -19.988534
+  },
+  "gljufrabui": {
+   "name": "秘密瀑布 Gljúfrabúi",
+   "lat": 63.620963,
+   "lng": -19.98648
+  },
+  "selfoss": {
+   "name": "塞爾福斯 Selfoss",
+   "lat": 63.934741,
+   "lng": -21.004484
+  },
+  "kerid": {
+   "name": "火口湖 Kerið",
+   "lat": 64.041377,
+   "lng": -20.885157
+  },
+  "gullfoss": {
+   "name": "古佛斯瀑布 Gullfoss",
+   "lat": 64.327186,
+   "lng": -20.119812
+  },
+  "geysir": {
+   "name": "間歇泉 Geysir",
+   "lat": 64.310463,
+   "lng": -20.302298
+  },
+  "bruarfoss": {
+   "name": "藍色秘境 Brúarfoss",
+   "lat": 64.264451,
+   "lng": -20.515746
+  },
+  "thingvellir": {
+   "name": "辛格韋德利 Þingvellir",
+   "lat": 64.283199,
+   "lng": -21.07614
+  },
+  "blue-lagoon": {
+   "name": "藍湖溫泉 Blue Lagoon",
+   "lat": 63.880783,
+   "lng": -22.447296
+  },
+  "gunnuhver": {
+   "name": "Gunnuhver 地熱區",
+   "lat": 63.8197,
+   "lng": -22.6831
+  },
+  "reykjanes": {
+   "name": "雷恰內斯 Reykjanes",
+   "lat": 63.809669,
+   "lng": -22.694272
+  },
+  "keflavik": {
+   "name": "凱夫拉維克 Keflavík",
+   "lat": 64.000317,
+   "lng": -22.559835
+  },
+  "keflavik-airport-kef": {
+   "name": "Keflavík Airport (KEF)",
+   "lat": 63.99686638928299,
+   "lng": -22.623958652519086
+  },
+  "blue-car-rental-iceland-kef": {
+   "name": "Blue Car Rental Iceland (KEF)",
+   "lat": 63.998106097873254,
+   "lng": -22.630269626483766,
+   "intro": "Blue Car Rental Iceland\n營業時間 05:00-02:00\n+3547737070"
+  },
+  "sun-voyager-solfar": {
+   "name": "太陽航海者Sun Voyager/Sólfar",
+   "intro": "由冰島雕塑家 Jón Gunnar Árnason 創作的藝術作品，是雷克雅維克最具象徵性的地標之一。並非真正的維京船，而是一艘「夢想之舟」，象徵人類對未知的探索與對自由的嚮往。它面朝北大西洋，彷彿正航向太陽，帶領人們去尋找永恆的希望與新生。",
+   "lat": 64.14762589894465,
+   "lng": -21.922273873076044
+  },
+  "harpa": {
+   "name": "哈帕音樂廳 Harpa"
+  },
+  "harpa-2": {
+   "name": "哈帕音樂廳Harpa",
+   "lat": 64.15029312695964,
+   "lng": -21.932268678345245,
+   "intro": "哈帕音樂廳（Harpa Concert Hall and Conference Centre）是位於冰島雷克雅維克海濱的標誌性音樂廳與會議中心，於 2011 年 5 月 4 日正式開幕。"
+  },
+  "svarta-kaffid": {
+   "name": "Svarta Kaffið",
+   "intro": "Svarta Kaffid餐廳號稱擁有Reykjavík最好吃的麵包湯，把吸收了食材精華的濃湯放入外酥內軟的麵包裡，一道菜可以擁有雙重享受！餐廳位於雷克雅維克最繁榮的街道上，外觀看似酒吧，卻是冰島麵包湯的創始店！內部燈光昏暗溫馨，每張桌子都會點上一盞蠟燭，十分有情調！Svarta Kaffid的濃湯並不向其他餐廳一樣一年四季都提供同一種湯，而是依照每日廚師所採買到的新鮮食材再來看當天是要做哪種濃湯，每天會有兩種湯品可供客人選擇。麵包湯的份量極大，麵包碗裡挖下來的麵包也會提供給客人享用，湯品也可以續碗，建議可以非常餓的時候造訪，保證可以吃得飽飽的回家！",
+   "lat": 64.14446258377836,
+   "lng": -21.923466871808944
+  },
+  "braud-co": {
+   "name": "Brauð & Co",
+   "lat": 64.14400998862256,
+   "lng": -21.92615729172927,
+   "intro": "Braud & Co 是冰島雷克雅維克的一家麵包店，在 Tripadvisor 上評選是冰島第一名甜點店，必吃招牌肉桂捲（英文：Cinnamon Roll/冰島語:Kanilsnúður）。"
+  },
+  "sun-voyager-solfar-2": {
+   "name": "Sun Voyager/Sólfar",
+   "lat": 64.14762589894465,
+   "lng": -21.922273873076044,
+   "intro": "由冰島雕塑家 Jón Gunnar Árnason 創作的藝術作品，是雷克雅維克最具象徵性的地標之一。並非真正的維京船，而是一艘「夢想之舟」，象徵人類對未知的探索與對自由的嚮往。它面朝北大西洋，彷彿正航向太陽，帶領人們去尋找永恆的希望與新生。"
+  },
+  "harpa-3": {
+   "name": "Harpa",
+   "lat": 64.15031654584482,
+   "lng": -21.93230185958332,
+   "intro": "Harpa哈帕音樂廳是雷克雅維克最大的音樂廳，同時它也會被用作會議廳使用，於2011年5月4日開幕，Harpa是由丹麥公司Henning Larsen Architects與丹麥冰島藝術家Olafur Eliasson合作設計。Harpa 的基本結構是由包含不同顏色的幾何形狀玻璃面板的鋼框架組成，玻璃柱的形狀的設計靈感是來自於冰島的玄武岩。原本是被Harpa 是世界貿易中心雷克雅未克的Austurhöfn地區重建的一部分，但是由於冰島當時正在經歷金融危機擱置，因此該這個計畫也放棄，後來才改成了現在這個音樂會議廳的用途。在外面看Harpa 是深藍色的，但是當你走進去就會發現其實玻璃的外牆讓很多光線可以透進去，這些玄武岩的玻璃柱互相拼接起來營造成了一個明亮的空間，在採光方面非常好，如果有陽光灑進Harpa配合不同顏色的玻璃，會營造出一個奇妙的氛圍。"
+  },
+  "skolavordustigur": {
+   "name": "Skólavörðustígur",
+   "lat": 64.1460244750948,
+   "lng": -21.93259548856954,
+   "intro": "位於冰島首都雷克雅未克市中心（郵遞區號 101），是一條連接主幹道 Laugavegur 與地標 哈爾格林姆教堂 的彩色步行街道，路面彩繪最初是為支持多元性別社群與慶祝骄傲节而設置，後永久保留，成為象徵自由、多元與包容的城市地標。"
+  },
+  "hallgrimskirkja-2": {
+   "name": "Hallgrímskirkja",
+   "lat": 64.14149879132088,
+   "lng": -21.926463471225787,
+   "intro": "哈爾格林姆教堂 (Hallgrimskirkja)宏偉的塔樓是雷克雅維克最知名的地標之一，主宰了這座城市的天際線，還兼具指示方位的羅盤作用。哈爾格林姆教堂 是由已故建築師桑摩森 (Guðjón Samúelsson) 在 1939 年操刀設計，內部可容納 1000 人，耗時逾 40 年才完工。桑摩森的靈感來自於冰島農村的造型，設計出像是火山爆發後的冷卻熔岩結構。教堂前方設置了維京人萊夫．艾瑞克森 (Leifur Eiríksson) 的雕像，他在哥倫布抵達美洲的幾百年前便已造訪當地。這尊雕像是亞歷山大．史特靈．考爾德 (Alexander Stirling Calder) 1930 年的作品，作為美國祝賀冰島國會成立 1000 年的贈禮。這座教堂以備受喜愛的冰島詩人哈斯葛林姆旭．皮耶特爾頌 (Hallgrímur Pétursson，1614 – 1674) 為名，他是鼓吹冰島改信路德教派的重要牧師。\n教堂每日開放免費參觀。搭電梯上塔樓則須支付額外費用。在夏季時，晚上 5 點過後的門票收入會捐贈給當地慈善機構。到了二月，教堂會參與「冬季燈光節」(Winter Lights Festival) 活動，點亮輝煌的燈光。"
+  },
+  "bonus-hraunbaer": {
+   "name": "Bónus-Hraunbær",
+   "lat": 64.11852566382719,
+   "lng": -21.796043444851545,
+   "intro": "小豬超市"
+  },
+  "orkan-hraunbaer": {
+   "name": "Orkan-Hraunbær",
+   "lat": 64.11774953813148,
+   "lng": -21.797559558362927,
+   "intro": "Orkan 加油站"
+  },
+  "moar-guesthouse": {
+   "name": "Moar Guesthouse",
+   "lat": 64.3111109902323,
+   "lng": -21.986388523554062
+  },
+  "ytri-tunga-beach-parking": {
+   "name": "Ytri Tunga Beach Parking",
+   "lat": 64.80379397771176,
+   "lng": -23.08132597303189,
+   "intro": "Ytri Tunga海豹沙灘停車場，步行約5-10分鐘，石頭路不是非常好走"
+  },
+  "ytri-tunga-2": {
+   "name": "Ytri Tunga",
+   "lat": 64.80274398065116,
+   "lng": -23.080320019630776,
+   "intro": "這裡常年有海豹棲息，最常見的是港海豹（Harbor Seals）和灰海豹（Grey Seals）。"
+  },
+  "bjarnarfoss-2": {
+   "name": "Bjarnarfoss",
+   "lat": 64.8480274594686,
+   "lng": -23.40359399003262,
+   "intro": "這座瀑布名為比雅納瀑布（Bjarnarfoss），位於冰島西部的斯奈山半島。它從約80公尺高的懸崖上分兩級傾瀉而下。從54號公路可以直接看到這座瀑布，它位於布迪爾（Búðir）附近。"
+  },
+  "bjarnarfoss-view-point-parking": {
+   "name": "Bjarnarfoss View Point Parking",
+   "lat": 64.84266611683317,
+   "lng": -23.402944015986428,
+   "intro": "免費停車場，也是拍攝瀑布及山巒的 View Point"
+  },
+  "budakirkja-2": {
+   "name": "Búðakirkja",
+   "lat": 64.82173327406626,
+   "lng": -23.38399237667394,
+   "intro": "是冰島最古老的木教堂之一，不同於冰島多數所見的教堂，以紅色屋頂為主，如它的外觀，其屋頂為黑色，因而命名為「黑教堂」，最早歷史記載可追溯到1703年，不過由於是純木質結構，因此300多年來被毀與重建來來回回好幾遭，如今教堂的建築體在1980年代時重新修整過，也是。"
+  },
+  "laugarbrekka-snaefellsnes": {
+   "name": "Laugarbrekka (Snæfellsnes)",
+   "lat": 64.75574635987581,
+   "lng": -23.688074728146464,
+   "intro": "斯奈山半島（Snæfellsnes）上著名的維京女人雕像是位於南岸 Laugarbrekka 的「遠行者」古德里德（Guðríður Þorbjarnardóttir）青銅雕像，描繪她帶著幼子站在維京船頭向遠方眺望的姿態。"
+  },
+  "arnarstapi-2": {
+   "name": "Arnarstapi",
+   "lat": 64.7695566434472,
+   "lng": -23.623562407475873,
+   "intro": "阿爾納斯塔皮(Arnarstapi) 是位於冰島西岸斯奈山半島南側的漁村與旅遊小鎮。以玄武岩海岸懸崖、海蝕拱門、海岸步道及半巨人守護神傳說聞名。"
+  },
+  "hellnar": {
+   "name": "Hellnar",
+   "lat": 64.75077608509959,
+   "lng": -23.646546945703648,
+   "intro": "海德納爾(Hellnar) 是冰島斯奈山半島最西端的一座古老小漁村，也是前往斯奈菲爾冰川國家公園的必經之地。曾經是斯奈山半島最繁忙的漁業站"
+  },
+  "londrangar-parking": {
+   "name": "Lóndrangar Parking",
+   "lat": 64.73753394737125,
+   "lng": -23.7757860573802
+  },
+  "londrangar-2": {
+   "name": "Lóndrangar",
+   "lat": 64.73270102215186,
+   "lng": -23.78471613838308,
+   "intro": "Lóndrangar  有兩座聳立在海邊的兩座巨大玄武岩柱（高度分別為 75 公尺與 61 公尺），屬於火山喉（Volcanic plug）——即火山口冷卻凝固的堅硬玄武岩核心，外圍是比較軟的火山碎屑，常年被海水侵蝕淘空，現在只剩這兩根石柱依然屹立。這裡的臨海峭壁（Þúfubjarg）是海鸚（Puffin）、三趾鷗（Kittiwake）等大批北極水鳥絕佳的築巢溫床。  每五月到八月都能看到大群水鳥，海風夾雜著鳥兒的味道，難得的體驗。"
+  },
+  "djupalonssandur-parking": {
+   "name": "Djúpalónssandur Parking",
+   "lat": 64.75351756036832,
+   "lng": -23.895078507318203
+  },
+  "djupalonssandur-2": {
+   "name": "Djúpalónssandur",
+   "lat": 64.75068533266297,
+   "lng": -23.915576127047817,
+   "intro": "沉船灣 Djúpalónssandur 位置，位於冰島西邊斯奈山半島最西邊靠海沿岸，曾經是斯奈山半島上，最熱閙的漁港，比旁邊的阿爾納斯塔皮 Arnarstapi 還更熱鬧。1948年英國拖網漁船Epine GY7在此失事，殘骸碎片遺留至今以提醒人們冰島海岸有多麼危險。"
+  },
+  "ingjaldsholskirkja-2": {
+   "name": "Ingjaldshólskirkja",
+   "lat": 64.91155813732611,
+   "lng": -23.857838749620463,
+   "intro": "Ingjaldshólskirkja（又稱英嘉德教堂）是一座位於冰島西部斯奈山半島（Snæfellsnes Peninsula）的歷史悠久教堂，因外型神似眼科驗光機裡的「視力檢查紅色小屋」而聞名全球。"
+  },
+  "kirkjufell-parking": {
+   "name": "Kirkjufell Parking",
+   "lat": 64.92770908431804,
+   "lng": -23.313291862504943
+  },
+  "kirkjufell-2": {
+   "name": "Kirkjufell",
+   "lat": 64.9426895686264,
+   "lng": -23.307152329611714,
+   "intro": "Kirkjufell（教會山／教堂山，又稱草帽山）是冰島西部斯奈山半島最具代表性的地標山峰，因獨特的圓錐外型與壯麗自然景致，被譽為冰島最上鏡的山峰。"
+  },
+  "kirkjufellsfoss-view-point": {
+   "name": "Kirkjufellsfoss View Point",
+   "lat": 64.92628769747873,
+   "lng": -23.311365229349875,
+   "intro": "拍攝教會山的推薦View Point"
+  },
+  "kirkjufell-waterfall": {
+   "name": "Kirkjufell Waterfall",
+   "lat": 64.9245235167792,
+   "lng": -23.30767450982468,
+   "intro": "可以同時拍攝到嶠暉山與瀑布"
+  },
+  "n1-self-service": {
+   "name": "N1 Self-service",
+   "lat": 64.91523454396433,
+   "lng": -23.884125470600512
+  },
+  "kirkjufell-guesthouse": {
+   "name": "Kirkjufell Guesthouse",
+   "lat": 64.92535369513891,
+   "lng": -23.20673542353767
+  },
+  "kolugljufur-car-park": {
+   "name": "Kolugljúfur Car Park",
+   "lat": 65.33269660427372,
+   "lng": -20.56954700182134,
+   "intro": "從冰島 1 號環島公路轉入 715 號公路（部分為碎石路，但普通二輪傳動轎車即可輕鬆應付），開車約 5 至 6 公里即可抵達，免費停車"
+  },
+  "kolugljufur-2": {
+   "name": "Kolugljúfur",
+   "lat": 65.33339958815037,
+   "lng": -20.571327988568942,
+   "intro": "巨人峽谷是「維達達爾河」（Víðidalsáriver）上的一座峽谷。這座長一公里的峽谷是在維達達爾河的長期沖刷下所形成。峽谷中擁有好幾座大大小小的瀑布，其中以Kolufoss最為著名、也是巨人峽谷的代表景色。巨人峽谷（Kolugljúfur）的名字來自冰島的民間傳說:據說有一位名叫「科拉」（Kola）的女巨人生活在這座峽谷的岩壁上。科拉以捕食維達達爾河的鮭魚維生，有時候會生食鮭魚、有時候則會把鮭魚丟進附近一處名為Koluketill、充滿沸水的地下洞穴中煮食。"
+  },
+  "vioimyrarkirkja-turf-church": {
+   "name": "Vioimyrarkirkja Turf Church",
+   "lat": 65.53893441722948,
+   "lng": -19.47027686303263,
+   "intro": "Víðimýrarkirkja（又稱 Víðimýri Turf Church）是位於冰島北部瓦爾馬赫利茲（Varmahlíð）附近、環島一號公路旁的一座傳統草皮教堂，現存建築建於 1834 年。它是冰島僅存的幾座草皮教堂之一，並納入冰島國家博物館歷史建築收藏。：依 Skagafjörður Heritage Museum 資訊，夏季通常於 6 月 1 日至 8 月 31 日開放（週二至週日，週一休館），其餘月份一般不對外常態開放。"
+  },
+  "blonduos-2": {
+   "name": "Blönduós",
+   "lat": 65.6591236326694,
+   "lng": -20.284688362759862,
+   "intro": "布倫迪歐斯（Blönduós）是位於冰島西北區胡納灣（Húnaflói）畔的一座城鎮，坐落於冰川河布蘭達河（Blanda）的出海口。它正好位於冰島一號環島公路上（介於首都雷克雅維克與北部大城阿庫雷里之間），是自駕旅客沿途重要的補給、加油與休息站。"
+  },
+  "blonduoskirkja": {
+   "name": "Blönduóskirkja",
+   "lat": 65.65974322206367,
+   "lng": -20.2805584308759,
+   "intro": "Blönduóskirkja（布倫迪歐斯教堂） 是位於冰島西北部小鎮布倫迪歐斯（Blönduós）的一座現代路德宗教堂，由冰島建築師 Dr. Maggi Jónsson 設計，於 1982 年動工、1993 年完工。建築原本的設計概念是模擬「噴發中的火山口」與周圍山脈的線條，但因黝黑不對稱的流線造型，從特定角度看極像一隻巨大的鯨魚。因外觀神似一隻躍出或俯臥於地面的鯨魚，而被華人旅人暱稱為「鯨魚教堂」。"
+  },
+  "vatnsdalsholar": {
+   "name": "Vatnsdalshólar",
+   "lat": 65.48891862936584,
+   "lng": -20.358296882646638,
+   "intro": "Vatnsdalshólar是位於冰島西北部瓦特恩斯達勒峽谷（Vatnsdalur）北端入口處的一片草皮丘陵群，面積約 4 至 5.5 平方公里，最高點海拔約 83 至 84 公尺。它與布雷扎峽灣（Breiðafjörður）的群島及阿爾納瓦特恩斯黑濟（Arnarvatnsheiði）湖群並列為冰島三大「數不清（uncountable）」的自然奇觀之一。雖然組成岩石多為火山岩，但它並非火山口，主流觀點認為是距今約 7,000 至 10,000 年前巨大山體滑坡或土石流堆積形成的特殊地貌。"
+  },
+  "hvitserkur-parking-lot": {
+   "name": "Hvítserkur parking lot",
+   "lat": 65.6037456795434,
+   "lng": -20.640035057626083
+  },
+  "hvitserkur-2": {
+   "name": "Hvítserkur",
+   "lat": 65.60638050918818,
+   "lng": -20.635244101824032,
+   "intro": "Hvítserkur（中文常稱犀牛石、象鼻石或巨怪石）是一座位於冰島西北部瓦斯半島（Vatnsnes Peninsula）東岸胡納灣（Húnaflói）中的著名海蝕玄武岩柱，高達 15 公尺，因底部有兩個天然孔洞，遠看宛如一隻正低頭在海中飲水的巨獸。"
+  },
+  "oxnadalur": {
+   "name": "Öxnadalur",
+   "lat": 65.58462017975474,
+   "lng": -18.53498797025052,
+   "intro": "厄赫斯納谷地（Öxnadalur）是位於冰島北部埃亞峽灣（Eyjafjörður）西側的一座壯麗冰川山谷，沿著冰島一號環島公路（Route 1）往返阿克雷里（Akureyri）與斯卡加峽灣（Skagafjörður）時必經此地。這裡有豐沛的牧草，山坡上都是放養的牛羊，一派山谷田園風光。"
+  },
+  "akureyri-2": {
+   "name": "Akureyri",
+   "lat": 65.68274480725916,
+   "lng": -18.09168139578667,
+   "intro": "阿克雷里（Akureyri）是冰島第二大都會區及北部最大城鎮，面積為135平方公里，2021年時人口數量為19,219人。為冰島第四大市鎮，第二大都會區及北部最大城鎮，也是冰島人口稠密的西南角之外人口最多的城鎮，被譽為冰島的「北方首都」。"
+  },
+  "akureyrarkirkja": {
+   "name": "Akureyrarkirkja",
+   "lat": 65.67991207819546,
+   "lng": -18.090759644147052,
+   "intro": "阿克雷里大教堂（Akureyrarkirkja）是冰島北部最大城市阿克雷里最具代表性的地標，坐落於市中心的小山丘上，俯瞰著埃亞峽灣（Eyjafjörður）。 教堂後方設有一座極為壯觀的大型管風琴，由超過 3,200 支音管組成，音色渾厚，夏季常舉辦音樂會。中殿天花板懸掛著一艘精緻的帆船模型，這是北歐沿海教堂的傳統，象徵祈求上帝保佑海上漁民與船員平安歸來。• 祭壇後方的彩繪玻璃原本是英國考文垂大教堂（Coventry Cathedral）的舊窗，二戰期間為躲避轟炸而被拆下保存，戰後輾轉來到冰島並鑲嵌於此；中央窗戶則描绘了耶穌基督的生平故事。"
+  },
+  "lystigardurinn": {
+   "name": "Lystigarðurinn",
+   "lat": 65.67516149750134,
+   "lng": -18.093841530654917,
+   "intro": "阿庫雷里植物園，坐落於冰島北部第一大城阿庫雷里的高地上，園內成功培育了數千種植物。這裡不僅涵蓋了冰島本土的絕大多數原生植物，還引進了來自全球各個高山與高緯度地區的耐寒花卉，在盛夏時節百花齊放，色彩繽紛。公園規劃得極為精緻，擁有平整的草坪、蜿蜒的碎石步道、小巧的噴泉與古典的水池。"
+  },
+  "menningarhusid-hof": {
+   "name": "Menningarhúsið Hof",
+   "lat": 65.68346357819789,
+   "lng": -18.087354030654595,
+   "intro": "Menningarhúsið Hof（霍夫文化與會議中心）是位於冰島北部重鎮阿克雷里（Akureyri）海濱的現代化藝文地標，於 2010 年啟用，也是冰島北部最重要的文化與活動中心。外牆採用冰島當地特有的玄武岩裝飾，圓柱形結構搭配大片玻璃帷幕，使其與周圍的海灣景致自然融合。館內設有多功能主音樂廳（Hamrar，可容納約 500 人）以及多個中小型會議廳，經常舉辦音樂會、戲劇演出、藝術展覽及國際會議。"
+  },
+  "k16-apartment": {
+   "name": "K16 apartment",
+   "lat": 65.68008827819584,
+   "lng": -18.0927650306548
+  },
+  "pylsuvagninn-a-akureyri": {
+   "name": "Pylsuvagninn á Akureyri",
+   "lat": 65.68183737129353,
+   "lng": -18.091166847858627,
+   "intro": "阿克雷里（Akureyri）最知名且必吃的熱狗攤是位於市中心的 Pylsuvagninn á Akureyri，主打豐富配料組合與相對平實的價格。"
+  },
+  "viti-parking": {
+   "name": "Viti parking",
+   "lat": 65.71770137867689,
+   "lng": -16.757621994156697
+  },
+  "viti-in-krafla": {
+   "name": "Víti in Krafla",
+   "lat": 65.71755297520961,
+   "lng": -16.754581634201752,
+   "intro": "維提火山湖（Víti）是冰島兩座著名地熱火口湖的共同名稱，「Víti」在冰島語中意為「地獄」，源於古代冰島人認為這些冒著蒸氣與硫磺味的火山口是通往地獄的入口。\n克拉夫拉維提火山湖（Víti in Krafla）這是最容易抵達、一般環島旅客最常造訪的一座。位於冰島北部米湖（Lake Mývatn）東北方的克拉夫拉（Krafla）火山系統內，形成於 1724 年「米湖之火（Mývatn Fires）」火山爆發初期。 火山口直徑約 300 公尺，湖水因富含礦物質而呈現鮮豔的藍綠色或乳藍色，與周圍紅褐、黑灰色的火山岩壁形成強烈對比。"
+  },
+  "godafoss-2": {
+   "name": "Goðafoss",
+   "lat": 65.68273776210489,
+   "lng": -17.55017930806886,
+   "intro": "位於冰島北部，是冰島最具歷史意義且風景壯麗的馬蹄形瀑布之一。瀑布高約 12 公尺、寬約 30 公尺，坐落於冰川河 Skjálfandafljót 之上，緊鄰一號環島公路，地理位置介於北部大城阿克雷里（Akureyri）與米湖（Mývatn）之間。 西元 1000 年，當時的冰島議會法律演說家 Þorgeir Ljósvetningagoði 為了避免內戰，決定讓冰島正式改信基督教；他返回位於瀑布附近的家鄉後，便將原本供奉的北歐神明雕像全數投入這座瀑布中，瀑布因此得名。"
+  },
+  "godafoss-west-bank-parking": {
+   "name": "Goðafoss West Bank Parking",
+   "lat": 65.68553457819914,
+   "lng": -17.545757701818403,
+   "intro": "西側（West Bank）設有平緩的觀景平台，能正面拍攝到瀑布最對稱、最寬廣的全景"
+  },
+  "godafoss-east-bank-parking": {
+   "name": "Goðafoss East Bank Parking",
+   "lat": 65.68396284258618,
+   "lng": -17.54047107298268,
+   "intro": "東側（East Bank）則建有一條沿著峽谷下切的蜿蜒小徑，可以一路步行走到最底部的河灘石堆上，以極近距離的仰視視角，感受水霧撲面而來的震撼力。"
+  },
+  "hverir-parking": {
+   "name": "Hverir Parking",
+   "lat": 65.64252947817016,
+   "lng": -16.80313100182141
+  },
+  "hverir-2": {
+   "name": "Hverir",
+   "lat": 65.64090552786502,
+   "lng": -16.80930027298562,
+   "intro": "Hverir（又稱 Námafjall Hverir 或 Hverarönd）是位於冰島北部米湖（Lake Mývatn）東側的一座活火山地熱區，為 Namafjall 地熱區的一部分，以如火星表面般的荒涼赭紅地貌、沸騰泥漿池與冒煙噴氣孔聞名，富含硫磺的土壤，散發出濃郁的硫磺氣味。"
+  },
+  "grjotagja-2": {
+   "name": "Grjótagjá",
+   "lat": 65.62640963156092,
+   "lng": -16.88292186992607,
+   "intro": "Grjótagjá（地洞溫泉）是一座位於冰島北部米湖（Mývatn）附近的天然熔岩洞穴，以洞內清澈湛藍的地熱溫泉與美劇《冰與火之歌：權力遊戲》取景地聞名。 洞穴由火山活動與地殼板塊推擠形成，光線從岩石縫隙灑入時，水池會折射出夢幻的藍綠色光澤，水面上常伴隨氤氳蒸氣。遊客亦可沿步道走到洞穴上方，觀賞地表巨大的板塊裂谷景觀。"
+  },
+  "hverfell": {
+   "name": "Hverfell",
+   "lat": 65.60489204825649,
+   "lng": -16.873512335467552,
+   "intro": "Hverfell（更常稱為 Hverfjall，中文譯為「惠爾山」或「惠爾火山」）是一座位於冰島北部米湖（Lake Mývatn）東側的巨大火山碎屑錐（Tuff ring）。它大約形成於 2,500 年前，因岩漿與地下水接觸發生劇烈蒸氣爆發而產生，造就了直徑約 1 公里、幾乎呈正圓形的壯觀黑色火山口。Hverfell（更常稱為 Hverfjall，中文譯為「惠爾山」或「惠爾火山」）是一座位於冰島北部米湖（Lake Mývatn）東側的巨大火山碎屑錐（Tuff ring）。它大約形成於 2,500 年前，因岩漿與地下水接觸發生劇烈蒸氣爆發而產生，造就了直徑約 1 公里、幾乎呈正圓形的壯觀黑色火山口。"
+  },
+  "hverfell-parking": {
+   "name": "Hverfell Parking",
+   "lat": 65.61304813819767,
+   "lng": -16.876707132420655
+  },
+  "dimmuborgir-parking": {
+   "name": "Dimmuborgir Parking",
+   "lat": 65.59169281310376,
+   "lng": -16.91262796483993
+  },
+  "dimmuborgir-2": {
+   "name": "Dimmuborgir",
+   "lat": 65.59129361670061,
+   "lng": -16.912263184868632,
+   "intro": "該地景在冰島語中意為「黑暗之城」或「黑暗堡壘」，位於冰島北部米湖（Lake Mývatn）東岸的一片奇特火山熔岩地貌區，因其嶙峋的黑色熔岩柱、天然拱門與洞穴，遠看彷彿一座荒廢的中世紀城堡而得名。 冰島民間傳說認為這裡是「隱秘居民」（精靈）與巨魔的居所，更是冰島傳統中 13 位淘氣「聖誕小伙子」（Yule Lads）的家園。此外，早期北歐基督教傳說也曾將此地視為地獄與人間的交界處。"
+  },
+  "jardbodin-vid-myvatn": {
+   "name": "Jarðböðin við Mývatn",
+   "lat": 65.6308901513016,
+   "lng": -16.847622430657964,
+   "intro": "米湖溫泉（Jarðböðin við Mývatn），已於 2026 年 7 月完成大規模擴建並正式更名為 Earth Lagoon Mývatn，是冰島北部米湖（Lake Mývatn）地區最著名的天然地熱溫泉，常被稱為「北部藍湖」。泉水取自地下深達 2,500 公尺的地熱水，富含硫磺與多種礦物質，呈夢幻的乳藍色且呈弱鹼性（無需添加氯即可天然抑菌），水溫維持在舒適的 36°C 至 40°C 之間。"
+  },
+  "skutustadagigar-2": {
+   "name": "Skútustaðagígar",
+   "lat": 65.57086788976191,
+   "lng": -17.034673674941683,
+   "intro": "位於冰島北部米湖（Lake Mývatn）南岸的一處著名「偽火山口（Pseudocraters）」自然保護區。些起伏如月球表面的坑洞大約在 2,300 年前形成。當時周邊火山噴發出的高溫熔岩流經米湖一帶的沼澤與濕地，使地下水瞬間沸騰並引發劇烈的蒸氣爆炸，將熔岩炸開堆積成火山口狀的土丘（又稱無根火山錐，底下並無岩漿通道）。"
+  },
+  "skutustadir-farmers-guesthouse": {
+   "name": "Skútustaðir farmers guesthouse",
+   "lat": 65.56711276681517,
+   "lng": -17.039695944154865,
+   "intro": "是一間位於冰島北部米湖（Lake Mývatn）南岸的家庭經營農場民宿，以道地的農場體驗、自製早餐與絕佳的自然景觀聞名。"
+  },
+  "dettifoss": {
+   "name": "Dettifoss",
+   "lat": 65.81469926676732,
+   "lng": -16.384632097611565,
+   "intro": "黛提瀑布（Dettifoss）是位於冰島東北部瓦特納冰川國家公園內的知名瀑布，也是全歐洲水量最豐沛的瀑布之一，常被稱為「魔鬼瀑布」。前往黛提瀑布主要有兩條路線，分別通往峽谷的兩側，景觀與路況截然不同。\n西岸多為鋪裝柏油路，路況通常較佳，自駕較便利。近距離感受瀑布水霧與震撼水勢，從停車場步行約 800 公尺至 1 公里可達觀景點。遊客較多。\n東岸多為碎石路，路面較顛簸，需留意車況與天候。視野開闊，部分角度能更完整看到瀑布與峽谷的壯闊面貌，也可貼近岸邊感受氣勢。遊客較少。"
+  },
+  "dettifoss-parking-east": {
+   "name": "Dettifoss Parking (East)",
+   "lat": 65.81902867303603,
+   "lng": -16.37930014413769
+  },
+  "modrudalur-2": {
+   "name": "Möðrudalur",
+   "lat": 65.3744419327986,
+   "lng": -15.882858321797766,
+   "intro": "莫茲魯達勒（冰島語：Möðrudalur，或稱 Möðrudalur á Fjöllum）是位於冰島東北部高原邊緣的聚落與農場，海拔約 469 公尺，是冰島海拔最高且有人居住的農場聚落。由當地農民兼藝術家 Jón A. Stefánsson 於 1949 年建造，用以紀念 1944 年逝世的妻子，教堂內的祭壇畫亦由他親手繪製。"
+  },
+  "asbyrgi": {
+   "name": "Ásbyrgi",
+   "lat": 65.99954874818222,
+   "lng": -16.513662291181692,
+   "intro": "馬蹄峽谷（冰島語：Ásbyrgi）是位於冰島東北部「鑽石圈（Diamond Circle）」路線上的馬蹄形峽谷，屬於瓦特納冰川國家公園的一部分。峽谷長約 3.5 公里、寬約 1.1 公里，兩側崖壁高達約 100 公尺。"
+  },
+  "studlagil-canyon": {
+   "name": "Stuðlagil Canyon",
+   "lat": 65.16332104811408,
+   "lng": -15.306977756367226,
+   "intro": "Stuðlagil Canyon（斯圖德拉吉爾峽谷） 是位於冰島東部約庫爾山谷（Jökuldalur）的一座壯觀玄武岩柱峽谷，以高聳的六角形玄武岩石柱群與穿越其中的冰川河（Jökulsá á Dal）聞名。它原本深藏在水下，直到 2009 年上游水力發電廠（Kárahnjúkar）建成、水位大幅下降後才重見天日，並於 2016 年起迅速成為冰島最受歡迎的秘境景點之一。"
+  },
+  "studlagil-east-side-parking": {
+   "name": "Stuðlagil - East Side Parking",
+   "lat": 65.17535612878554,
+   "lng": -15.269020970499549
+  },
+  "ormurinn-guesthouse": {
+   "name": "Ormurinn Guesthouse",
+   "lat": 65.28062646710832,
+   "lng": -14.43155215023062
+  },
+  "seydisfjordur": {
+   "name": "Seyðisfjörður",
+   "lat": 65.25997436609741,
+   "lng": -14.009841908954327,
+   "intro": "賽濟斯菲厄澤（Seyðisfjörður）是位於冰島東部峽灣（Eastfjords）盡頭的一座港口小鎮，以繽紛的北歐木造建築、濃厚的藝術氣息，以及電影《白日夢冒險王》滑板下坡的經典取景地（93 號公路）而聞名。"
+  },
+  "seydisfjardarkirkja": {
+   "name": "Seyðisfjarðarkirkja",
+   "lat": 65.26123617791734,
+   "lng": -14.010437586503922,
+   "intro": "Seyðisfjarðarkirkja（塞濟斯菲厄澤教堂，俗稱「藍色教堂」Bláa kirkjan）是冰島東部峽灣小鎮塞濟斯菲厄澤（Seyðisfjörður）最具代表性的地標，因教堂前方延伸著一條色彩繽紛的彩虹步道（Norðurgata），成為攝影師與旅客必訪的經典景點。\n彩虹街（Norðurgata）。 教堂正前方的磚砌步道於 2014 至 2016 年間由當地居民發起彩繪，起初是為了響應同志驕傲遊行與展現社群包容，如今每年初夏居民都會齊聚重新粉刷，象徵小鎮的藝術氣息與友善精神。"
+  },
+  "how-s-it-going-phone-booth": {
+   "name": "How's It Going? Phone Booth",
+   "lat": 65.26752251394696,
+   "lng": -13.98862388593197,
+   "intro": "「How's It Going?」電話亭（冰島語：Hvernig gengur?，原名 How Are Things...?）是位於冰島東部塞濟斯菲厄澤（Seyðisfjörður）的一座戶外公共藝術雕塑，由冰島藝術家 Guðjón Ketilsson 創作於 2006 年。為紀念 1906 年連接蘇格蘭與冰島的第一條國際海底電報電纜啟用一百週年而設。"
+  },
+  "gufufoss": {
+   "name": "Gufufoss",
+   "lat": 65.23990184203147,
+   "lng": -14.057572801463134,
+   "intro": "Gufufoss（蒸汽瀑布） 是位於冰島東部峽灣（East Fjords）的一座著名瀑布，同時也是電影《白日夢冒險王》（The Secret Life of Walter Mitty）男主角溜滑板的經典取景地之一。"
+  },
+  "bulandstindur-2": {
+   "name": "Búlandstindur",
+   "lat": 64.69549743121549,
+   "lng": -14.415385031762751,
+   "intro": "Búlandstindur（布蘭斯峰，又稱「金字塔神山」）是位於冰島東部峽灣區（Eastfjords）的一座著名玄武岩山峰，海拔 1,069 公尺，以其獨特且對稱的金字塔外型聞名。"
+  },
+  "eggin-i-gledivik": {
+   "name": "Eggin í Gleðivík",
+   "lat": 64.6618095266415,
+   "lng": -14.294726786545006,
+   "intro": "Eggin í Gleðivík（中文常譯為「快樂灣的鳥蛋」或「梅里灣巨型鳥蛋」）是位於冰島東部小鎮都皮沃古爾（Djúpivogur）海岸邊的知名戶外公共藝術裝置。 沿著 Gleðivík（Merry Bay）港灣堤道整齊排列了 34 顆大型花崗岩雕塑，每一顆都等比例放大雕刻自當地築巢的 34 種原生鳥類之鳥蛋，並保留了不同的色澤與斑紋特徵。 堤道上體積最大的一顆蛋代表紅喉潛鳥（Red-throated diver，冰島語為 Lómur），它是都皮沃古爾小鎮的象徵代表鳥類。"
+  },
+  "vestrahorn-2": {
+   "name": "Vestrahorn",
+   "lat": 64.27311180226665,
+   "lng": -15.00814792986389,
+   "intro": "Vestrahorn（西角山，又稱為「蝙蝠山」）是位於冰島東南部 Stokksnes 半島的著名鋸齒狀山脈，以黑沙灘淺水區映照出的「天空之鏡」倒影聞名。"
+  },
+  "viking-cafe-guesthouse": {
+   "name": "Viking Cafe & Guesthouse",
+   "lat": 64.25501540000002,
+   "lng": -14.993540535582063
+  },
+  "stokksnes": {
+   "name": "Stokksnes",
+   "lat": 64.24597468706278,
+   "lng": -14.970224811917168
+  },
+  "hofn-2": {
+   "name": "Höfn",
+   "lat": 64.25492340621454,
+   "lng": -15.208809441518126,
+   "intro": "赫本（冰島語：Höfn，又稱霍芬鎮）是位於冰島東南部 Hornafjörður 峽灣附近的一座漁港小鎮，也是環島公路（1號公路）的重要補給與住宿中繼站。小鎮以盛產挪威小龍蝦（Langoustine）與鄰近的瓦特納冰原（Vatnajökull）景觀聞名。"
+  },
+  "pakkhus-restaurant": {
+   "name": "Pakkhús Restaurant",
+   "lat": 64.25009998958105,
+   "lng": -15.203915998213965,
+   "intro": "Pakkhús Restaurant 是位於冰島東南部赫本 Höfn 港口的餐廳，除了坐擁船隻和碼頭美景，更主打當地新鮮食材 (包含肉類和海鮮)，其中以龍蝦最為知名，到 Pakkhús 用餐的遊客幾乎每桌都會點上一份龍蝦主餐；餐廳旁則是瓦特納冰川國家公園遊客中心和小型展覽館。\n赫本 Höfn 以龍蝦(螯蝦)聞名，常被稱為冰島的龍蝦(螯蝦)之都。Pakkhús Restaurant 的螯蝦來自停靠在碼頭的Sigurður Ólafssin SF 44、Skinneyjar-Þinganess、Skinney、órir號等漁船。"
+  },
+  "hofn-hi-hostel": {
+   "name": "Höfn HI Hostel",
+   "lat": 64.26213356684308,
+   "lng": -15.212323903027603
+  },
+  "blue-ice-lake-diamond-beach-parking-nort": {
+   "name": "Blue Ice Lake / Diamond Beach Parking North",
+   "lat": 64.04807707700267,
+   "lng": -16.180433136467283
+  },
+  "jokulsarlon-2": {
+   "name": "Jökulsárlón",
+   "lat": 64.04955243187426,
+   "lng": -16.188951886717962,
+   "intro": "位於冰島東南部、瓦特納冰川國家公園南端，是冰島面積最大的冰河湖，也是冰島最深或第二深的湖泊之一（深度約 200 公尺以上，面積約 18 平方公里並持續擴大）。它於 1930 年代隨著冰川退縮形成，湖面漂浮著從冰舌崩落的巨大藍冰，並常有海豹出沒。"
+  },
+  "diamond-beach-ice-on-beach": {
+   "name": "Diamond Beach-ice on beach",
+   "lat": 64.04443421961057,
+   "lng": -16.1776908754687,
+   "intro": "位於冰島東南部，緊鄰著名的傑古沙龍冰河湖（Jökulsárlón）與一號環島公路。冰川融化崩落的冰塊順著河道漂入大西洋，再被海浪沖回漆黑的火山沙灘上。在陽光折射下，晶瑩剔透的碎冰宛如散落黑絨布上的巨型鑽石。"
+  },
+  "diamond-beach-ice-in-lake": {
+   "name": "Diamond Beach-ice in lake",
+   "lat": 64.04943572741742,
+   "lng": -16.180647981226826,
+   "intro": "源自瓦特納冰川（Vatnajökull）的布雷達默克冰舌（Breiðamerkurjökull）融化崩解後，先落入傑古沙龍冰河湖中漂流在冰河上呈現冰河浮冰壯麗的景觀。"
+  },
+  "crystal-blue-ice-cave-super-jeep-tour-me": {
+   "name": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point(Jökulsárlón)",
+   "lat": 64.0473431,
+   "lng": -16.1784974,
+   "intro": "水晶藍冰洞超級吉普車之旅（Crystal Blue Ice Cave Super Jeep Tour）是冬季造訪冰島傑古沙龍冰河湖（Jökulsárlón）最受歡迎的行程，全程約 2.5 至 3.5 小時，帶領旅客深入瓦特納冰川國家公園（Vatnajökull National Park）探訪天然形成的絕美藍冰洞。"
+  },
+  "fjallsarlon-2": {
+   "name": "Fjallsárlón",
+   "lat": 64.0179012212489,
+   "lng": -16.393108042046254,
+   "intro": "位於冰島東南部瓦特納冰川南端，距離知名景點傑古沙龍冰河湖以西約 10 公里（車程約 10 至 15 分鐘）。這裡規模較小、遊客相對少，能更近距離欣賞冰川冰舌與漂浮冰山，氣氛清幽。"
+  },
+  "mulagljufur-2": {
+   "name": "Múlagljúfur",
+   "lat": 63.98996149108816,
+   "lng": -16.462944608238537,
+   "intro": "位於冰島東南部、瓦特納冰川國家公園（Vatnajökull National Park）邊緣，因其披滿翠綠苔蘚的陡峭岩壁與深谷中奔騰的雙瀑布，展現出如電影《侏羅紀公園》般的原始史前地貌，被台灣與華語旅客暱稱為「侏儸紀峽谷」。"
+  },
+  "hofskirkja-2": {
+   "name": "Hofskirkja",
+   "lat": 63.906943720451174,
+   "lng": -16.70683117310383,
+   "intro": "位於冰島東南部的霍夫村（Hof），是冰島最後一座以傳統草皮工法建造的教堂，也是現存僅有的六座歷史草皮教堂之一。它如童話小屋般隱身在瓦特納冰川國家公園南緣，是環島 1 號公路上極具代表性的文化地標。"
+  },
+  "litla-hof": {
+   "name": "Litla Hof",
+   "lat": 63.90457394030202,
+   "lng": -16.70290211977776
+  },
+  "vatnajokull-blue-ice-glacier-hike-meetin": {
+   "name": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)",
+   "lat": 64.016098,
+   "lng": -16.968208,
+   "intro": "瓦特納冰川（Vatnajökull）是歐洲體積最大的冰川，也是冰島最受歡迎的冰川健行聖地。 由於冰川地形多變且暗藏深不見底的冰裂縫，所有健行活動都必須報名當地專業旅行團（Local Tour），由合格嚮導帶領並提供安全裝備才能進行。"
+  },
+  "fjadrargljufur-parking": {
+   "name": "Fjaðrárgljúfur parking",
+   "lat": 63.77971704451901,
+   "lng": -18.16865029396283
+  },
+  "fjadrargljufur-2": {
+   "name": "Fjaðrárgljúfur",
+   "lat": 63.779527433827525,
+   "lng": -18.17693295525996,
+   "intro": "位於冰島南部教堂鎮（Kirkjubæjarklaustur）附近，是一座深約 100 公尺、長約 2 公里的冰河時期峽谷。 峽谷形成於約 9,000 年前的冰河時期末期，由冰川融水切割鬆軟的火山凝灰岩而成。蜿蜒的翠綠色菲亞德拉河（Fjaðrá）流經谷底，兩側陡峭岩壁覆蓋著厚實的綠色苔蘚，與深色岩石形成強烈對比。它因俯瞰形狀宛如一根羽毛而得名，並曾因歌手小賈斯汀（Justin Bieber）的 MV《I'll Show You》與影集《權力遊戲》在此取景而聲名大噪。"
+  },
+  "skaftarhreppur-waterfall": {
+   "name": "Skaftárhreppur Waterfall",
+   "lat": 63.80139986240375,
+   "lng": -18.19709102565884,
+   "intro": "位於冰島南部的 Skaftárhreppur 市鎮（靠近 Kirkjubæjarklaustur 與羽毛河峽谷 Fjaðrárgljúfur 附近），是一處較為小眾且風景清幽的自然瀑布景點。"
+  },
+  "reynir-guesthouse": {
+   "name": "Reynir Guesthouse",
+   "lat": 63.423810000026315,
+   "lng": -19.05071093539783
+  },
+  "vik-i-myrdal-church": {
+   "name": "Vík i Myrdal Church",
+   "lat": 63.42048969669737,
+   "lng": -19.002871207463684,
+   "intro": "維克教堂或「紅教堂」）是位於冰島南部維克鎮（Vík í Mýrdal）山坡上的路德宗教堂，以紅頂白牆的外觀與俯瞰黑沙灘、大西洋及鎮區的景觀聞名。建於 1932–1934 年，由設計雷克雅維克哈爾格林姆教堂（Hallgrímskirkja）的冰島知名建築師 Guðjón Samúelsson 設計。"
+  },
+  "vik-parking-black-sand-beach": {
+   "name": "Vik-Parking Black Sand Beach",
+   "lat": 63.41421460245351,
+   "lng": -19.01847852465808
+  },
+  "vikurfjara-black-sand-beach": {
+   "name": "Víkurfjara Black Sand Beach",
+   "lat": 63.414260282750824,
+   "lng": -19.010363922795033,
+   "intro": "是位於冰島南部維克鎮（Vík í Mýrdal）旁、相對低調寧靜的黑色火山沙灘，與著名的雷尼斯黑沙灘隔著雷尼斯山相望。"
+  },
+  "parkplatz-fur-strand": {
+   "name": "Parkplatz für Strand",
+   "lat": 63.404187621417606,
+   "lng": -19.044744978747765
+  },
+  "reynisfjara-2": {
+   "name": "Reynisfjara",
+   "lat": 63.40606483297336,
+   "lng": -19.07160918970022,
+   "intro": "位於冰島南岸維克鎮（Vík）附近，是以火山黑沙、柱狀玄武岩與海中雷尼斯岩柱群（Reynisdrangar）聞名的海岸景點。整齊的六角形玄武岩柱、海上巨石與兇猛的「瘋狗浪」也是它的特色之一。"
+  },
+  "dyrholaey-2": {
+   "name": "Dyrhólaey",
+   "lat": 63.40223568171061,
+   "lng": -19.130609035757928,
+   "intro": "位於冰島南岸維克鎮（Vík）附近的 迪霍拉里半島（Dyrhólaey）高約 120 公尺的火山海岬上，可俯瞰巨型海蝕拱門、北大西洋與黑沙灘海岸線。"
+  },
+  "skogafoss-parking": {
+   "name": "Skógafoss Parking",
+   "lat": 63.52776325834569,
+   "lng": -19.51273920201152
+  },
+  "skogafoss-2": {
+   "name": "Skógafoss",
+   "lat": 63.53225848236935,
+   "lng": -19.51128008033223,
+   "intro": "位於冰島南岸一號環島公路旁，高 60 公尺、寬 25 公尺，是冰島最具代表性且晴天極高機率出現單、雙彩虹的壯觀瀑布。瀑布水潭前方為平坦碎石灘，可直接走近感受水幕傾瀉的震撼聲浪與水霧；只要有陽光照射（上午至下午時段最佳），水霧中極容易出現清晰的單道甚至雙道彩虹，也是電影《白日夢冒險王》的取景地。"
+  },
+  "hestavadsfoss": {
+   "name": "Hestavaðsfoss",
+   "lat": 63.53332958018989,
+   "lng": -19.50746061475998,
+   "intro": "位於冰島南岸 Skógá 河上游的第一座瀑布，距離知名的史可加瀑布（Skógafoss）頂端觀景台僅約 100 至 200 公尺，是「瀑布之路（Waterfall Way）」健行步道的起點亮點。Hestavaðsfoss 在冰島語中意為「馬匹涉水處的瀑布」，雖然落差不高（約 6 公尺），但河面比下方的 Skógafoss 更寬闊，水流分作兩層傾瀉過黑色火山玄武岩平台，姿態優雅且層次豐富。"
+  },
+  "steinbogafoss": {
+   "name": "Steinbogafoss",
+   "lat": 63.53801481783261,
+   "lng": -19.502072245552824,
+   "intro": "位於冰島南岸 Skógá 河上游，是從史可加瀑布（Skógafoss）頂部觀景台沿著「瀑布之路（Waterfall Way）」往上步行約 1 公里（約 20 至 30 分鐘）遇到的第三座主要瀑布。Steinbogafoss 在冰島語中意為「石拱門瀑布」，瀑布高約 7.6 公尺（25 英尺）、寬約 20 公尺（65 英尺），水流如均勻的白練般傾瀉入深邃的玄武岩峽谷中，搭配周邊青苔覆蓋的陡峭岩壁，景色十分原始靜謐。"
+  },
+  "seljalandsfoss-parking": {
+   "name": "Seljalandsfoss Parking",
+   "lat": 63.6157194948805,
+   "lng": -19.993791087174998
+  },
+  "seljalandsfoss-2": {
+   "name": "Seljalandsfoss",
+   "lat": 63.61565603356214,
+   "lng": -19.988624094515522,
+   "intro": "位於冰島南岸一號公路與 249 號公路交會處，高約 60 公尺，以「可以走到水簾後方」的 360 度環繞體驗而聞名，是從雷克雅維克出發進入南岸的第一個指標性瀑布。• 瀑布後方設有天然岩壁步道，遊客可繞行至傾瀉而下的水幕內側，透過水霧向外眺望冰島南岸平原；在夏末或傍晚夕陽西下時，陽光斜射水幕常形成金色光影與彩虹。"
+  },
+  "gljufrabui-2": {
+   "name": "Gljúfrabúi",
+   "lat": 63.620858531482284,
+   "lng": -19.986451370887817,
+   "intro": "位於冰島南岸塞里雅蘭瀑布（Seljalandsfoss）北側步行約 5 至 10 分鐘處，高約 40 公尺，整座瀑布隱身在狹窄的火山岩縫洞穴內，必須踏著溪流石塊擠進峽谷才能一窺全貌。Gljúfrabúi 在冰島語中意為「居住在峽谷裡的人」。水柱從 40 公尺高的青苔岩壁頂端傾瀉而入半封閉的石室，抬頭能看見一線藍天，站在洞穴中央的青苔巨石上仰望水幕，震撼感與私密氛圍完全不同於一旁開闊的 Seljalandsfoss。"
+  },
+  "gesthus-selfoss": {
+   "name": "Gesthús Selfoss",
+   "lat": 63.93305557706634,
+   "lng": -20.988669627071403
+  },
+  "kerid-parking": {
+   "name": "Kerið Parking",
+   "lat": 64.04193594628784,
+   "lng": -20.886637910117543
+  },
+  "kerid-2": {
+   "name": "Kerið",
+   "lat": 64.0412690846048,
+   "lng": -20.885135873094747,
+   "intro": "位於冰島西南部黃金圈（Golden Circle）路線的 35 號公路旁，是一座形成於約 6,500 年前、深約 55 公尺的橢圓形火山口湖，以赤紅色火山岩壁與碧綠湖水的強烈色彩對比聞名。"
+  },
+  "gullfoss-falls-car-park": {
+   "name": "Gullfoss falls Car Park",
+   "lat": 64.32524543325788,
+   "lng": -20.129863252334605
+  },
+  "gullfoss-2": {
+   "name": "Gullfoss",
+   "lat": 64.32707809442984,
+   "lng": -20.1199765363483,
+   "intro": "又稱黃金瀑布或居德瀑布，是位於冰島西南部赫維塔河（Hvítá）峽谷的雙層瀑布，也是「黃金圈」三大景點之一。•上層步道（Upper Viewpoint），位於遊客中心旁，步行約 2 分鐘即達平坦無障礙木棧道，可將上下兩層瀑布與整個峽谷全貌盡收眼底。\n下層步道（Lower Viewpoint），沿石階往下步行約 5 至 10 分鐘可一路走到第一層與第二層瀑布交界處的岩石觀景台，與咆哮的水幕幾乎零距離接觸（水霧極大，務必穿防水外套）。"
+  },
+  "geysir-parking": {
+   "name": "Geysir Parking",
+   "lat": 64.30926189303217,
+   "lng": -20.303367086155106
+  },
+  "geysir-2": {
+   "name": "Geysir",
+   "lat": 64.31037009214852,
+   "lng": -20.302338879931163
+  },
+  "bruarfoss-parking": {
+   "name": "Brúarfoss Parking",
+   "lat": 64.2622128687614,
+   "lng": -20.52116140412769
+  },
+  "bruarfoss-2": {
+   "name": "Brúarfoss",
+   "lat": 64.26429791859387,
+   "lng": -20.515735973079572,
+   "intro": "位於冰島西南部黃金圈（Golden Circle）37 號公路北側，雖然落差僅約 2 至 3 公尺，卻以源於朗格冰川的夢幻「蒂芬妮藍（Tiffany Blue）」河水匯入黑色玄武岩裂隙而聞名，被譽為「冰島最藍的瀑布」。Brúará 河水源自朗格冰川（Langjökull）融水，水中富含細微冰川礦物質微粒，在陽光折射下會呈現近乎發光的寶石藍與蒂芬妮藍，無需濾鏡就與周圍黝黑的火山熔岩、青苔形成極致對比。"
+  },
+  "thingvellir-parking": {
+   "name": "Þingvellir Parking",
+   "lat": 64.2556331298133,
+   "lng": -21.136404467876268
+  },
+  "thingvellir-2": {
+   "name": "Þingvellir",
+   "lat": 64.26057190975477,
+   "lng": -21.12162505174684,
+   "intro": "位於雷克雅維克東北方約 45 分鐘車程處，是冰島黃金圈（Golden Circle）的第一站與唯一的世界文化遺產，兼具「地表可見的歐亞與北美板塊大裂谷」與「西元 930 年世界最古老民主議會（Alþingi）誕生地」雙重地位。重要景點有 阿爾曼納大裂谷（Almannagjá Gorge）、法律岩（Lögberg）與古議會遺址、史費拉大裂縫（Silfra Fissure）、辛格韋德利教堂（Þingvallakirkja）與沉水池（Drekkingarhylur）。"
+  },
+  "grindavik-guesthouse": {
+   "name": "Grindavik Guesthouse",
+   "lat": 63.84170750073679,
+   "lng": -22.437352090132414
+  },
+  "blue-lagoon-parking": {
+   "name": "Blue Lagoon Parking",
+   "lat": 63.88303083125974,
+   "lng": -22.448827144269455
+  },
+  "blue-lagoon-blaa-lonid": {
+   "name": "Blue Lagoon(Bláa lónið)",
+   "lat": 63.880442046836656,
+   "lng": -22.44891098849243,
+   "intro": "位於冰島西南部雷克雅內斯半島（Reykjanes Peninsula）的黑色火山熔岩原中，距離凱夫拉維克國際機場（KEF）僅約 20 分鐘車程，以富含二氧化矽、海藻與礦物質的夢幻「乳白色粉藍泉水」聞名全球。：泉水源自鄰近 Svartsengi 地熱發電廠深達地下 2,000 公尺的熱海水與淡水混合泉（70% 海水、30% 淡水），水溫終年維持在舒適的 37–39°C，因水中高濃度二氧化矽折射陽光而呈現獨特的乳白粉藍色（夏季日照強且海藻增生時偶帶微綠）。：遊客可直接游到池邊免費敷上經典的「白色二氧化矽泥膜（Silica Mud Mask）」清潔毛孔，購買 Premium 以上方案還可體驗海藻泥膜（Algae Mask）與火山熔岩泥膜；另一側水中酒吧則可使用感應手環兌換包含在門票內的飲品（果汁、冰沙、啤酒或氣泡酒）。"
+  },
+  "gunnuhver-east-parking": {
+   "name": "Gunnuhver East Parking",
+   "lat": 63.81909224463913,
+   "lng": -22.682211719693637
+  },
+  "gunnuhver-2": {
+   "name": "Gunnuhver",
+   "lat": 63.81927685582962,
+   "lng": -22.684539877078972,
+   "intro": "位於冰島西南部雷克雅內斯半島（Reykjanes Peninsula）西南端，擁有全冰島規模最大的沸騰泥漿池（寬約 20 公尺），以終年噴發巨量白色地熱蒸氣與流傳百年的女鬼封印傳說而聞名。與多數地熱區清澈的熱水不同，Gunnuhver 的泉水完全由沸騰的海水與深層地熱水混合而成，表面翻滾著超過 300°C 的灰褐色濃稠泥漿，釋放出震撼的轟鳴聲與濃烈硫磺蒸氣柱，煙霧常籠罩整座木棧道，彷彿置身異星球。"
+  },
+  "reykjanes-2": {
+   "name": "Reykjanes",
+   "lat": 63.808877210748506,
+   "lng": -22.69417522995638,
+   "intro": "位於冰島西南部，是凱夫拉維克國際機場（KEF）與藍湖溫泉的所在地，整座半島被納入聯合國教科文組織世界地質公園（Reykjanes UNESCO Global Geopark），以無邊際的黑色火山熔岩原、地熱噴氣孔與歐亞／北美板塊交界地貌聞名。"
+  },
+  "perlan": {
+   "name": "Perlan",
+   "lat": 64.1292106441379,
+   "lng": -21.91878507123748,
+   "intro": "位於冰島首都雷克雅維克市中心東南側的 Öskjuhlíð 山丘制高點，是一座由六座巨大地熱儲水塔與半球形玻璃穹頂改造而成的地標級自然歷史博物館，館內擁有全球首座室內真實冰雪洞穴、8K 極光星象館與 360 度首都全景觀景台。"
+  },
+  "hofdi-house": {
+   "name": "Höfði House",
+   "lat": 64.1465101986614,
+   "lng": -21.90635047308748,
+   "intro": "位於冰島首都雷克雅維克北側海濱大道（Sæbraut）旁，建於 1909 年，是 1986 年美國總統雷根與蘇聯領導人戈巴契夫舉行「雷克雅維克峰會」、推動冷戰走向終結的歷史地標。"
+  },
+  "refurinn": {
+   "name": "Refurinn"
+  },
+  "refurinn-guesthouse": {
+   "name": "Refurinn Guesthouse",
+   "lat": 64.1485589162977,
+   "lng": -21.94791813627479
+  },
+  "baejarins-beztu-pylsur": {
+   "name": "Bæjarins Beztu Pylsur",
+   "lat": 64.14818325930324,
+   "lng": -21.93788568607914
+  },
+  "geysir-strokkur": {
+   "name": "Geysir & Strokkur",
+   "lat": 64.31037009214852,
+   "lng": -20.302338879931163,
+   "intro": "Geysir（蓋錫爾／大間歇泉）與 Strokkur（史托克／斯特羅柯間歇泉）位於冰島西南部 Haukadalur 地熱谷，是冰島黃金圈（Golden Circle）三大核心景點之一；其中英文「geyser（間歇泉）」一詞便源自此處的 Geysir，而目前最活躍的主角則是每 5 至 10 分鐘噴發一次的 Strokkur。"
+  }
+ },
+ "days": [
+  {
+   "id": "dux3umb7",
+   "items": [
+    {
+     "id": "ijki6k0a",
+     "spot": "keflavik-airport-kef",
+     "note": "出/入境大廳",
+     "title": "Keflavík Airport 凱夫拉維克國際機場(KEF)"
+    },
+    {
+     "id": "ii2z80jp",
+     "spot": "blue-car-rental-iceland-kef",
+     "title": "Blue Car Rental Iceland (KEF) 機場租車公司",
+     "note": "租車公司取車，可線上先辦理好直接過去取車。\n可先下載Parka或EasyPark App，綁定信用卡和登入車牌，後續景點或市區停車可以直接用。\n一、首都 雷克雅維克(Reykjavík) 收費時段：\n        P1、P2、P3 周一~周六 09:00~21:00、周日 10:00~21:00\n        P4 周一~周五 08:00~16:00\n二、北部大城 阿克雷里(Akureyri) 收費時段：\n        P1、P2 周一~周五 10:00~16:00\n三、景點停車場：\n        通常採計次或計日收費，會依不同車型不同費率，同一區代號僅需付費一次。",
+     "remind": "1.市區點停車要看路段需不需要收費，要的話記得繳費。(罰款 ISK 4,500起)\n  2.景點停車先確定需不需要停車費，若是入口有設車牌辨識相機的，須於24小時內繳費。\n     (罰款 ISK 4,500 ~ 10,000)\n  3.收費路段/隧道過路費記得繳費。(罰款 原過路費 + 罰金 ISK 1,000起)\n     [目前(2026)僅有兩處需收過路費] \n      A.Vaðlaheiðargöng 隧道（冰島北部阿克雷里附近）\n      B.霍恩阿菲厄澤跨海大橋／新路段（冰島東南部赫本 Höfn 附近）\n  4.禁止逆向停車，無論收費或免費路段，一律必須「順著車流方向」停車。\n     (罰款 ISK 10,000)\n  5.禁止路邊隨意臨停。 (罰款 ISK 10,000 ~ 20,000)\n  6.禁止越野駕駛[路邊苔原、非道路規劃路段、未標示路段、未規劃的河道...] \n     (罰款 ISK 100,000 ~ 350,000)\n  7.全天候需開啟近光燈。(罰款 ISK 20,000起)\n  8.每位乘客皆需繫上安全帶。(罰款 ISK 20,000/人)\n  9.開車請勿使用手機。(罰款 ISK 40,000)\n10.禁止超速-無寬容值，若駕駛露營車或總重3.5噸以上的車子，罰款加收20%。\n       1 ~ 15 km/h 罰款 ISK   10,000  ~   30,000\n     16 ~ 30 km/h 罰款 ISK   50,000  ~   90,000\n     31 ~ 45 km/h 罰款 ISK 100,000  ~ 150,000\n     46 km/h 以上 罰款 ISK 240,000 起"
+    },
+    {
+     "id": "i1iri3bl",
+     "spot": "sun-voyager-solfar-2",
+     "title": "Sun Voyager/Sólfar 太陽航海者"
+    },
+    {
+     "id": "iixqnd6j",
+     "spot": "harpa-3",
+     "title": "Harpa 哈帕音樂廳"
+    },
+    {
+     "id": "iqfrg69g",
+     "spot": "svarta-kaffid",
+     "note": "Reykjavík最好喝的麵包湯",
+     "title": "Svarta Kaffið 麵包湯"
+    },
+    {
+     "id": "ixwh6dj7",
+     "spot": "braud-co",
+     "title": "Braud & Co 烘焙麵包店(肉桂捲)",
+     "note": "Brauð & Co \n營業時間：06:30-17:00\n地址：Frakkastígur 16, 101 Reykjavík, Iceland"
+    },
+    {
+     "id": "i1nsbnr6",
+     "spot": "skolavordustigur",
+     "title": "Skólavörðustígur 雷克雅未克彩虹街",
+     "note": "沿著彩虹路面往高處走，可拍出彩虹街道延伸至 哈爾格林姆教堂 的經典畫面。"
+    },
+    {
+     "id": "i9afj3kw",
+     "spot": "hallgrimskirkja-2",
+     "title": "Hallgrímskirkja 哈爾格林姆教堂"
+    },
+    {
+     "id": "il1zd82e",
+     "spot": "moar-guesthouse",
+     "title": "Moar Guesthouse-第一天住宿"
+    }
+   ]
+  },
+  {
+   "id": "d34hmpu9",
+   "items": [
+    {
+     "id": "iodupgun",
+     "spot": "moar-guesthouse",
+     "title": "Moar Guesthouse-第一天住宿"
+    },
+    {
+     "id": "iwpy45ag",
+     "spot": "ytri-tunga-beach-parking",
+     "title": "Ytri Tunga 海豹沙灘-停車場",
+     "note": "要停車費，有簡易廁所"
+    },
+    {
+     "id": "i5j3158s",
+     "spot": "ytri-tunga-2",
+     "title": "Ytri Tunga 海豹沙灘",
+     "note": "建議退潮的時候來，海豹有可能會爬到玄武岩礁石上曬太陽。",
+     "remind": "務必保持 50 公尺以上的安全與禮貌距離。"
+    },
+    {
+     "id": "i338v78r",
+     "spot": "budakirkja-2",
+     "title": "Búðakirkja 布迪爾黑教堂",
+     "note": "教堂前方空地就可以停車"
+    },
+    {
+     "id": "ipwc3hcp",
+     "spot": "bjarnarfoss-view-point-parking",
+     "title": "Bjarnarfoss 瀑布-停車場",
+     "note": "可以在停車場遠眺山巒及瀑布"
+    },
+    {
+     "id": "ic4jlkiz",
+     "spot": "bjarnarfoss-2",
+     "title": "Bjarnarfoss 瀑布",
+     "note": "時間充足再考慮走進去，時間有限可以在停車場拍拍遠景就很美了。"
+    },
+    {
+     "id": "inryo2nz",
+     "spot": "arnarstapi-2",
+     "title": "Arnarstapi 阿爾納斯塔皮",
+     "note": "主要景點：加特克萊圖爾海蝕拱門(Gatklettur)、巴爾德爾石像(Barodar)、玄武岩懸崖與石橋(Stone Bridge)"
+    },
+    {
+     "id": "ic6j96ti",
+     "spot": "hellnar",
+     "title": "Hellnar 海德納爾",
+     "note": "主要景點：小鎮外圍的海崖與步道是"
+    },
+    {
+     "id": "izq7nbtu",
+     "spot": "laugarbrekka-snaefellsnes",
+     "title": "Laugarbrekka (Snæfellsnes) 遠行者-古德里德青銅雕像<維京女人雕像>",
+     "note": "一個雕塑品，有時間有路過可以去看看，不需要特別繞過去"
+    },
+    {
+     "id": "iiwpyw6o",
+     "spot": "londrangar-parking",
+     "title": "Lóndrangar Parking 怪物海灘停車場"
+    },
+    {
+     "id": "ij2ecjgt",
+     "spot": "londrangar-2",
+     "title": "Lóndrangar 怪物海灘",
+     "note": "水鳥只有在5~8月才看得到，冬天只能看奇石美景"
+    },
+    {
+     "id": "idxzqtff",
+     "spot": "djupalonssandur-parking",
+     "title": "Djúpalónssandur Parking 沈船灣停車場"
+    },
+    {
+     "id": "i1mdozs2",
+     "spot": "djupalonssandur-2",
+     "title": "Djúpalónssandur 沈船灣黑沙灘"
+    },
+    {
+     "id": "izj0659a",
+     "spot": "n1-self-service",
+     "title": "N1 Self-service 加油站-斯奈山半島"
+    },
+    {
+     "id": "i1qhcqve",
+     "spot": "ingjaldsholskirkja-2",
+     "title": "Ingjaldshólskirkja 英嘉德紅教堂"
+    },
+    {
+     "id": "i9fy8hnf",
+     "spot": "kirkjufell-parking",
+     "note": "教會山、教會山瀑布同一個停車場",
+     "title": "Kirkjufell Parking 教會山停車場"
+    },
+    {
+     "id": "iffpotf7",
+     "spot": "kirkjufell-2",
+     "title": "Kirkjufell 教會山"
+    },
+    {
+     "id": "iobnbacd",
+     "spot": "kirkjufellsfoss-view-point",
+     "title": "Kirkjufellsfoss 教會山 View Point"
+    },
+    {
+     "id": "iradmo3j",
+     "spot": "kirkjufell-waterfall",
+     "title": "Kirkjufell Waterfall 教會山瀑布"
+    },
+    {
+     "id": "iazf7ksd",
+     "spot": "kirkjufell-guesthouse",
+     "title": "Kirkjufell Guesthouse-第二天住宿"
+    }
+   ]
+  },
+  {
+   "id": "dewkrz05",
+   "items": [
+    {
+     "id": "iwmnk4u2",
+     "spot": "kirkjufell-guesthouse",
+     "title": "Kirkjufell Guesthouse-第二天住宿"
+    },
+    {
+     "id": "ictzu4vc",
+     "spot": "kolugljufur-car-park",
+     "title": "Kolugljúfur Car Park 巨人峽谷停車場"
+    },
+    {
+     "id": "i4u8tofa",
+     "spot": "kolugljufur-2",
+     "title": "Kolugljúfur 巨人峽谷",
+     "note": "停車場走過來約5分鐘"
+    },
+    {
+     "id": "ifsxf916",
+     "spot": "vatnsdalsholar",
+     "title": "※Vatnsdalshólar 瓦斯達爾丘陵-蟻丘火山"
+    },
+    {
+     "id": "ikcohtfb",
+     "spot": "hvitserkur-parking-lot",
+     "title": "※Hvítserkur parking lot 犀牛石停車場"
+    },
+    {
+     "id": "iz2gmgi5",
+     "spot": "hvitserkur-2",
+     "title": "※Hvítserkur 犀牛石"
+    },
+    {
+     "id": "imicu36w",
+     "spot": "blonduos-2",
+     "note": "加油加滿、休息",
+     "title": "※Blönduós 布倫迪歐斯小鎮"
+    },
+    {
+     "id": "ino5vasy",
+     "spot": "blonduoskirkja",
+     "title": "※Blönduóskirkja 布倫迪歐斯教堂-鯨魚教堂"
+    },
+    {
+     "id": "iw6i7d0s",
+     "spot": "vioimyrarkirkja-turf-church",
+     "title": "Vioimyrarkirkja Turf Church 維德麥里草皮教堂"
+    },
+    {
+     "id": "i7zdne4i",
+     "spot": "oxnadalur",
+     "title": "Öxnadalur 厄赫斯纳谷"
+    },
+    {
+     "id": "ieg5j8tp",
+     "spot": "akureyri-2",
+     "title": "Akureyri 阿克雷里(亞庫來利)",
+     "note": "市區的紅燈是愛心形狀的"
+    },
+    {
+     "id": "i7m19pj0",
+     "spot": "menningarhusid-hof",
+     "title": "※Menningarhúsið Hof 霍夫文化與會議中心"
+    },
+    {
+     "id": "iee1ch2w",
+     "spot": "pylsuvagninn-a-akureyri",
+     "note": "營業時間：周一到六11:00~18:00，周日12:00~17:00",
+     "title": "Pylsuvagninn á Akureyri 熱狗堡"
+    },
+    {
+     "id": "irxn901x",
+     "spot": "akureyrarkirkja",
+     "title": "Akureyrarkirkja 阿克雷里大教堂"
+    },
+    {
+     "id": "ivvgrb3s",
+     "spot": "lystigardurinn",
+     "title": "※Lystigarðurinn 阿克萊里植物園",
+     "note": "免費入園"
+    },
+    {
+     "id": "i74wl9vn",
+     "spot": "k16-apartment",
+     "title": "K16 apartment-第三天住宿"
+    }
+   ]
+  },
+  {
+   "id": "d0y36hzc",
+   "items": [
+    {
+     "id": "iy578cjx",
+     "spot": "k16-apartment",
+     "title": "K16 apartment-第三天住宿"
+    },
+    {
+     "id": "ipfftr21",
+     "spot": "godafoss-west-bank-parking",
+     "title": "Goðafoss West Bank Parking 眾神瀑布西側停車場"
+    },
+    {
+     "id": "i5o6a67v",
+     "spot": "godafoss-2",
+     "title": "Goðafoss 眾神瀑布",
+     "note": "距離停車場步行時間不長，步道也算好走，停車場免費，瀑布的東、西兩側都規劃了非常完善的觀景步道。西側（West Bank）設有平緩的觀景平台，能正面拍攝到瀑布最對稱、最寬廣的全景；東側（East Bank）則建有一條沿著峽谷下切的蜿蜒小徑，可以一路步行走到最底部的河灘石堆上，以極近距離的仰視視角，感受水霧撲面而來的震撼力。"
+    },
+    {
+     "id": "imknb03j",
+     "spot": "godafoss-east-bank-parking",
+     "title": "Goðafoss East Bank Parking 眾神瀑布東側停車場",
+     "note": "東側有一家大型商店和加油站"
+    },
+    {
+     "id": "ifrxctio",
+     "spot": "viti-parking",
+     "title": "Viti parking 維提火山口湖停車場",
+     "remind": "同一區停車代號相同只需付款一次"
+    },
+    {
+     "id": "itdl0qwu",
+     "spot": "viti-in-krafla",
+     "title": "Víti in Krafla 克拉夫拉維提火山湖"
+    },
+    {
+     "id": "irmerita",
+     "spot": "hverir-parking",
+     "title": "Hverir Parking 地熱區停車場"
+    },
+    {
+     "id": "iqxdk4fz",
+     "spot": "hverir-2",
+     "title": "Hverir 地熱區"
+    },
+    {
+     "id": "iyt8z2l2",
+     "spot": "jardbodin-vid-myvatn",
+     "note": "• Earth Essential（基礎方案）：成人約 7,900 ISK 起（依時段與季節浮動），包含主溫泉池、熱水按摩池、蒸氣浴及標準更衣室與私人淋浴間。\n• Earth Signature（升級方案）：成人約 9,900 ISK 起，額外包含毛巾、飲品兌換券與餐廳折扣（使用特色熔岩更衣區，無獨立隔間淋浴）。",
+     "title": "※Jarðböðin við Mývatn 米湖溫泉"
+    },
+    {
+     "id": "ilag9azs",
+     "spot": "grjotagja-2",
+     "title": "Grjótagjá 洞穴溫泉",
+     "remind": "禁止下水泡湯或觸摸溫泉水"
+    },
+    {
+     "id": "iy9qvbq5",
+     "spot": "hverfell-parking",
+     "title": "Hverfell Parking 惠爾火山停車場",
+     "note": "收費停車場，旁邊有乾淨的洗手間。"
+    },
+    {
+     "id": "igzp6ajb",
+     "spot": "hverfell",
+     "note": "直接爬坡道上山，單程約20分鐘。",
+     "title": "Hverfell 惠爾火山"
+    },
+    {
+     "id": "i81fikx0",
+     "spot": "dimmuborgir-parking",
+     "title": "Dimmuborgir Parking 黑色城堡停車場"
+    },
+    {
+     "id": "ivyuj0er",
+     "spot": "dimmuborgir-2",
+     "title": "Dimmuborgir 黑色城堡"
+    },
+    {
+     "id": "io20qavw",
+     "spot": "skutustadir-farmers-guesthouse",
+     "title": "Skútustaðir farmers guesthouse-第四天住宿",
+     "note": "斯庫圖斯塔德農家樂，有提供早餐"
+    }
+   ]
+  },
+  {
+   "id": "ddv58v0l",
+   "items": [
+    {
+     "id": "idufa2vn",
+     "spot": "skutustadir-farmers-guesthouse",
+     "title": "Skútustaðir farmers guesthouse-第四天住宿"
+    },
+    {
+     "id": "ipb3c41v",
+     "spot": "skutustadagigar-2",
+     "title": "Skútustaðagígar 偽火山口"
+    },
+    {
+     "id": "iuzbekgt",
+     "spot": "dettifoss-parking-east",
+     "title": "Dettifoss Parking (East) 黛提瀑布東側停車場",
+     "note": "走864號公路，路況較顛波難走，但風景比較壯麗，停車場廁所冬季常關閉。",
+     "remind": "前往前先查詢是否封路。"
+    },
+    {
+     "id": "ilby95cm",
+     "spot": "dettifoss",
+     "note": "西岸走862 號公路，路況較好，但遊客多。\n東岸走864 號公路，路況較差，冬季容易封路。",
+     "title": "Dettifoss 黛提瀑布"
+    },
+    {
+     "id": "is1qsvyi",
+     "spot": "asbyrgi",
+     "title": "Ásbyrgi 馬蹄峽谷"
+    },
+    {
+     "id": "ieqhjebz",
+     "spot": "studlagil-east-side-parking",
+     "title": "Stuðlagil - East Side Parking 斯圖拉吉爾峽谷東側停車場",
+     "note": "東岸（Klaustursel 方向），觀景視角\t可走到峽谷底部與河岸旁，近距離接觸玄武岩柱，需走一段碎石與自然小徑，單程約 30 分鐘至 1.5 小時不等"
+    },
+    {
+     "id": "i54g6trk",
+     "spot": "studlagil-canyon",
+     "note": "峽谷兩岸之間沒有橋樑相通，出發前需決定要從哪一側前往。\n東岸（Klaustursel 方向），可走到峽谷底部與河岸旁，近距離接觸玄武岩柱（經典近景角度），需走一段碎石與自然小徑，單程約 30 分鐘至 1.5 小時不等，碎石路與農路較顛簸，沿途設施較少。\n西岸（Grund 方向），主要在上方觀景台俯瞰峽谷與河流全景，步行時間較短，需走一段階梯前往觀景平台，設有觀景平台、洗手間與季節性餐車/露營區等設施。",
+     "title": "Stuðlagil Canyon 斯圖德拉吉爾玄武岩峽谷"
+    },
+    {
+     "id": "ip0frx2b",
+     "spot": "ormurinn-guesthouse",
+     "title": "Ormurinn Guesthouse-第五天住宿"
+    }
+   ]
+  },
+  {
+   "id": "dqy9hgjz",
+   "items": [
+    {
+     "id": "i0b8cv3l",
+     "spot": "ormurinn-guesthouse",
+     "title": "Ormurinn Guesthouse-第五天住宿"
+    },
+    {
+     "id": "ipageqwt",
+     "spot": "seydisfjordur",
+     "title": "Seyðisfjörður 塞濟斯菲厄澤-白日夢冒險王小鎮"
+    },
+    {
+     "id": "ix5ng4dy",
+     "spot": "seydisfjardarkirkja",
+     "title": "Seyðisfjarðarkirkja 塞濟斯菲厄澤教堂(藍色教堂與彩虹街)"
+    },
+    {
+     "id": "iidof1j7",
+     "spot": "how-s-it-going-phone-booth",
+     "title": "How's It Going? Phone Booth 電話亭裝置藝術"
+    },
+    {
+     "id": "iqjsius6",
+     "spot": "gufufoss",
+     "title": "Gufufoss 蒸汽瀑布"
+    },
+    {
+     "id": "i5drcahl",
+     "spot": "bulandstindur-2",
+     "title": "Búlandstindur 金字塔山"
+    },
+    {
+     "id": "ivy5jmur",
+     "spot": "eggin-i-gledivik",
+     "title": "Eggin í Gleðivík 巨型蛋雕塑"
+    },
+    {
+     "id": "igcjshht",
+     "spot": "viking-cafe-guesthouse",
+     "title": "Viking Cafe & Guesthouse 維京咖啡-西角山/蝙蝠山入園購票區",
+     "note": "要進去拍 西角山/蝙蝠山 需要先在這邊買票"
+    },
+    {
+     "id": "i54nsens",
+     "spot": "vestrahorn-2",
+     "note": "需要入場費，天氣不好可以考慮不要進去，漲潮時才可以拍到倒影",
+     "title": "Vestrahorn 蝙蝠山/西角山"
+    },
+    {
+     "id": "ixadklse",
+     "spot": "stokksnes",
+     "title": "Stokksnes 黑沙灘-拍攝西角山/蝙蝠山倒影最佳點",
+     "note": "Stokksnes 為可以欣賞「西角山Vestrahorn 和蝙蝠山Brunnhorn」最佳角度的私人黑沙灘。"
+    },
+    {
+     "id": "ie2shjs6",
+     "spot": "hofn-2",
+     "title": "Höfn 赫本/霍芬"
+    },
+    {
+     "id": "ifl8fnc5",
+     "spot": "pakkhus-restaurant",
+     "title": "Pakkhús Restaurant 龍蝦餐廳"
+    },
+    {
+     "id": "iz8t2ew4",
+     "spot": "hofn-hi-hostel",
+     "title": "Höfn HI Hostel-第六天住宿"
+    }
+   ]
+  },
+  {
+   "id": "dmsgpk55",
+   "items": [
+    {
+     "id": "im1ktfgp",
+     "spot": "hofn-hi-hostel",
+     "title": "Höfn HI Hostel-第六天住宿"
+    },
+    {
+     "id": "iitugn80",
+     "spot": "blue-ice-lake-diamond-beach-parking-nort",
+     "title": "Blue Ice Lake / Diamond Beach Parking North 冰河湖/鑽石沙灘停車場",
+     "note": "也是藍冰洞tour集合地點"
+    },
+    {
+     "id": "iii20e4n",
+     "spot": "jokulsarlon-2",
+     "title": "Jökulsárlón 冰河湖"
+    },
+    {
+     "id": "irdmz5pq",
+     "spot": "diamond-beach-ice-on-beach",
+     "title": "Diamond Beach 鑽石沙灘-沙灘冰塊"
+    },
+    {
+     "id": "izv0dh36",
+     "spot": "diamond-beach-ice-in-lake",
+     "title": "Diamond Beach 鑽石沙灘-冰河湖浮冰"
+    },
+    {
+     "id": "ifr24clb",
+     "spot": "crystal-blue-ice-cave-super-jeep-tour-me",
+     "title": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point(Jökulsárlón)-藍冰洞Tour集合點",
+     "note": "水晶藍冰洞超級吉普車之旅集合地點",
+     "remind": "13:00-16:00\n12:40前須報到完畢"
+    },
+    {
+     "id": "i8w9tx66",
+     "spot": "fjallsarlon-2",
+     "title": "※Fjallsárlón 小冰河湖"
+    },
+    {
+     "id": "idbcspds",
+     "spot": "mulagljufur-2",
+     "note": "來回健行約 1.5 小時，抓緊日照",
+     "title": "※Múlagljúfur 侏儸紀峽谷"
+    },
+    {
+     "id": "iiueq8po",
+     "spot": "hofskirkja-2",
+     "note": "草皮屋頂教堂",
+     "title": "※Hofskirkja 霍夫斯草皮教堂"
+    },
+    {
+     "id": "izjsrgms",
+     "spot": "litla-hof",
+     "title": "Litla Hof-第七天住宿",
+     "note": "離冰川健行Tour 20min車程"
+    }
+   ]
+  },
+  {
+   "id": "dvm9926g",
+   "items": [
+    {
+     "id": "ihjc06f5",
+     "spot": "litla-hof",
+     "title": "Litla Hof-第七天住宿"
+    },
+    {
+     "id": "is2npmu8",
+     "spot": "vatnajokull-blue-ice-glacier-hike-meetin",
+     "note": "瓦特那冰川藍冰健行 09:30–13:30\n9:10前需報到完畢",
+     "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)-冰川健行集合點",
+     "remind": "全年皆可參加。夏季（6–8 月）日照長、氣溫較宜人；冬季（10–3 月）則有機會參加「冰川健行＋藍冰洞探險」的季節限定組合團。"
+    },
+    {
+     "id": "iypalqsb",
+     "spot": "fjadrargljufur-parking",
+     "title": "Fjaðrárgljúfur parking 羽毛峽谷停車場"
+    },
+    {
+     "id": "i84p6off",
+     "spot": "fjadrargljufur-2",
+     "title": "Fjaðrárgljúfur 羽毛峽谷"
+    },
+    {
+     "id": "ik5mlcn3",
+     "spot": "skaftarhreppur-waterfall",
+     "title": "Skaftárhreppur Waterfall 瀑布"
+    },
+    {
+     "id": "ihha0ic6",
+     "spot": "reynir-guesthouse",
+     "title": "Reynir Guesthouse-第八天住宿",
+     "note": "黑沙灘附近"
+    }
+   ]
+  },
+  {
+   "id": "do7edugh",
+   "items": [
+    {
+     "id": "in9dq3bw",
+     "spot": "reynir-guesthouse",
+     "title": "Reynir Guesthouse-第八天住宿"
+    },
+    {
+     "id": "i2n0orul",
+     "spot": "vik-i-myrdal-church",
+     "title": "Vík i Myrdal Church  維克教堂",
+     "note": "停車費自由捐贈"
+    },
+    {
+     "id": "ixdq160p",
+     "spot": "vik-parking-black-sand-beach",
+     "note": "免費",
+     "title": "Vik-Parking Black Sand Beach 維克黑沙灘停車場"
+    },
+    {
+     "id": "i3q5utxk",
+     "spot": "vikurfjara-black-sand-beach",
+     "title": "Víkurfjara Black Sand Beach 維克黑沙灘"
+    },
+    {
+     "id": "i8rv2ao3",
+     "spot": "parkplatz-fur-strand",
+     "title": "Parkplatz für Strand 雷尼斯黑沙灘停車場"
+    },
+    {
+     "id": "iqy3b5ja",
+     "spot": "reynisfjara-2",
+     "title": "Reynisfjara 雷尼斯黑沙灘",
+     "remind": "注意潮汐，小心海浪"
+    },
+    {
+     "id": "imhcubyt",
+     "spot": "dyrholaey-2",
+     "title": "※Dyrhólaey 海蝕洞燈塔"
+    },
+    {
+     "id": "ib82ei4t",
+     "spot": "skogafoss-parking",
+     "title": "Skógafoss Parking 史可加瀑布停車場"
+    },
+    {
+     "id": "ijv01gqo",
+     "spot": "skogafoss-2",
+     "title": "Skógafoss 史可加爾瀑布(彩虹瀑布)"
+    },
+    {
+     "id": "i3p6adrp",
+     "spot": "hestavadsfoss",
+     "title": "Hestavaðsfoss 瀑布"
+    },
+    {
+     "id": "iorrk4yd",
+     "spot": "steinbogafoss",
+     "title": "Steinbogafoss 瀑布"
+    },
+    {
+     "id": "ipf70thd",
+     "spot": "seljalandsfoss-parking",
+     "title": "Seljalandsfoss Parking 塞里雅蘭瀑布停車場"
+    },
+    {
+     "id": "ihfcqosq",
+     "spot": "seljalandsfoss-2",
+     "title": "Seljalandsfoss 塞里雅蘭瀑布(水濂洞瀑布)"
+    },
+    {
+     "id": "i1o70mt2",
+     "spot": "gljufrabui-2",
+     "title": "Gljúfrabúi 秘密瀑布",
+     "note": "可能需要涉水"
+    },
+    {
+     "id": "i3x6qr7n",
+     "spot": "gesthus-selfoss",
+     "title": "Gesthús Selfoss-第九天住宿",
+     "note": "小木屋"
+    }
+   ]
+  },
+  {
+   "id": "dzafo2ts",
+   "items": [
+    {
+     "id": "irvsga32",
+     "spot": "gesthus-selfoss",
+     "title": "Gesthús Selfoss-第九天住宿"
+    },
+    {
+     "id": "iu7ap16v",
+     "spot": "kerid-parking",
+     "title": "Kerið Parking 火口湖停車軮"
+    },
+    {
+     "id": "ipavge27",
+     "spot": "kerid-2",
+     "title": "Kerið 火口湖",
+     "note": "需入場費，依人為單位"
+    },
+    {
+     "id": "isk731ye",
+     "spot": "geysir-parking",
+     "title": "Geysir Parking 蓋錫爾與斯特羅柯間歇泉停車場"
+    },
+    {
+     "id": "ia9rwcdh",
+     "spot": "geysir-strokkur",
+     "title": "Geysir (蓋錫爾／大間歇泉）與 Strokkur（史托克／斯特羅柯間歇泉）",
+     "note": "Geysir長期休眠中，目前活耀的是Strokkur"
+    },
+    {
+     "id": "i4rvfacz",
+     "spot": "gullfoss-falls-car-park",
+     "title": "Gullfoss falls Car Park 古佛斯瀑布停車場"
+    },
+    {
+     "id": "ikecfz1x",
+     "spot": "gullfoss-2",
+     "title": "Gullfoss 古佛斯瀑布"
+    },
+    {
+     "id": "ixwf1y0w",
+     "spot": "bruarfoss-parking",
+     "title": "Brúarfoss Parking 藍色秘境瀑布停車場"
+    },
+    {
+     "id": "ih8ud5bx",
+     "spot": "bruarfoss-2",
+     "title": "Brúarfoss 藍色秘境瀑布"
+    },
+    {
+     "id": "illjgxec",
+     "spot": "thingvellir-parking",
+     "title": "Þingvellir Parking 辛格韋德利國家公園停車場"
+    },
+    {
+     "id": "i24fowz4",
+     "spot": "thingvellir-2",
+     "title": "Þingvellir 辛格韋德利國家公園"
+    },
+    {
+     "id": "is63qv0c",
+     "spot": "grindavik-guesthouse",
+     "title": "Grindavik Guesthouse-第十天住宿"
+    }
+   ]
+  },
+  {
+   "id": "dsksliyp",
+   "items": [
+    {
+     "id": "i1xfjszi",
+     "spot": "grindavik-guesthouse",
+     "title": "Grindavik Guesthouse-第十天住宿"
+    },
+    {
+     "id": "it98j06i",
+     "spot": "blue-lagoon-parking",
+     "title": "Blue Lagoon Parking 藍湖溫泉停車場"
+    },
+    {
+     "id": "iq94fe3b",
+     "spot": "blue-lagoon-blaa-lonid",
+     "title": "Blue Lagoon(Bláa lónið) 藍湖溫泉",
+     "note": "需預訂。第一時段8:00AM入場\n沒限時間"
+    },
+    {
+     "id": "it7cjobl",
+     "spot": "gunnuhver-east-parking",
+     "title": "Gunnuhver East Parking 地熱區停車場"
+    },
+    {
+     "id": "i8dbxjeh",
+     "spot": "gunnuhver-2",
+     "title": "Gunnuhver 地熱區"
+    },
+    {
+     "id": "ibuuci9e",
+     "spot": "reykjanes-2",
+     "title": "※Reykjanes 雷恰內斯"
+    },
+    {
+     "id": "in08pu6m",
+     "spot": "perlan",
+     "title": "※Perlan 珍珠樓博物館",
+     "note": "需購票入場"
+    },
+    {
+     "id": "itfb5xxw",
+     "spot": "hofdi-house",
+     "title": "※Höfði House 霍夫迪樓"
+    },
+    {
+     "id": "iqe1jj4v",
+     "spot": "baejarins-beztu-pylsur",
+     "title": "Bæjarins Beztu Pylsur BBP熱狗堡",
+     "note": "號稱歐洲最好吃的肉狗堡，美國前總統柯林頓有吃過"
+    },
+    {
+     "id": "i128x9nn",
+     "spot": "refurinn-guesthouse",
+     "note": "整理行李",
+     "title": "Refurinn Guesthouse-第十一天住宿"
+    }
+   ]
+  },
+  {
+   "id": "d1smq5zt",
+   "items": [
+    {
+     "id": "iqnnexkb",
+     "spot": "refurinn-guesthouse",
+     "title": "Refurinn Guesthouse-第十一天住宿"
+    },
+    {
+     "id": "ifc3aypc",
+     "spot": "keflavik-airport-kef"
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-05T04:19:25.783Z",
+ "by": "大名"
+}
