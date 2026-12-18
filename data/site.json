@@ -31,6 +31,13 @@
    "start": "2026-11-01",
    "end": "2026-11-12",
    "route": "IcelandTourEditor.html"
+  },
+  {
+   "id": "gkyushu",
+   "parent": "g1",
+   "name": "九州",
+   "desc": "日期未定 · 交通方式可自選",
+   "route": "data/kyushu-self.json"
   }
  ],
  "menu": [
@@ -103,6 +110,14 @@
    "title": "安全旅遊",
    "desc": "Safetravel 官方警報與行程登記",
    "url": "https://safetravel.is/"
+  },
+  {
+   "id": "mkyushu1",
+   "icon": "🇯🇵🗺️",
+   "group": "gkyushu",
+   "title": "九州行程（自用）",
+   "desc": "每日路線、交通方式與移動時間",
+   "url": "KyushuSelf.html"
   }
  ],
  "posts": [
@@ -115,5 +130,12 @@
   }
  ],
  "updated": "2026-12-16T00:57:21.494Z",
- "by": "大名"
+ "by": "大名",
+ "linkPages": [
+  {
+   "name": "九州（自用）",
+   "url": "KyushuSelf.html",
+   "file": "kyushu-self"
+  }
+ ]
 }

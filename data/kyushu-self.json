@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "defMode": "rail",
+ "entry": "fuk",
+ "exit": "fuk",
+ "exitMode": "rail",
+ "spots": {
+  "fuk": {
+   "name": "福岡機場 FUK",
+   "lat": 33.5859,
+   "lng": 130.4507,
+   "cat": "airport"
+  }
+ },
+ "days": [
+  {
+   "id": "d1",
+   "items": []
+  },
+  {
+   "id": "d2",
+   "items": []
+  },
+  {
+   "id": "d3",
+   "items": []
+  },
+  {
+   "id": "d4",
+   "items": []
+  },
+  {
+   "id": "d5",
+   "items": []
+  }
+ ]
+}
