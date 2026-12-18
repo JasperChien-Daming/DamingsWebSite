@@ -321,6 +321,11 @@ function infoBar(){
  $('#ttl').textContent='🇯🇵 '+(TRIP.title||'九州')+(a?' '+a.getFullYear()+'/'+(a.getMonth()+1):'');
  document.title=(TRIP.title||'九州')+' 旅遊行程'}
 let HAD=false;
+// 初始視角：行程地點的範圍；地點太少或太集中（例如只有同一個機場進出）時，改看整個九州
+const KYUSHU=[[31.0,129.6],[34.0,132.0]];
+function homeBounds(all){if(all.length<2)return L.latLngBounds(KYUSHU);
+ const b=L.latLngBounds(all.map(s=>[s.lat,s.lng]));
+ return b.getNorth()-b.getSouth()<.3&&b.getEast()-b.getWest()<.3?L.latLngBounds(KYUSHU).extend(b):b.pad(.08)}
 async function loadAll(g){
  let km=0,mn=0,mx=0,mxd=0;const by={};
  for(const d of Object.keys(DAYS)){
@@ -335,8 +340,8 @@ async function init(first){
  const g=++GEN,stops=await loadSheet();if(g!==GEN)return;
  group(stops);RT={};
  buildList();bar();infoBar();$('#msg').innerHTML=srcNote?`<p>${srcNote}</p>`:'';
- const all=Object.values(DAYS).flat();HOME=all.length?L.latLngBounds(all.map(s=>[s.lat,s.lng])).pad(.08):null;
- if(first||!HAD){all.length>1?map.fitBounds(HOME):all.length?map.setView([all[0].lat,all[0].lng],10):map.setView(CENTER,ZOOM)}HAD=all.length>1;
+ const all=Object.values(DAYS).flat();HOME=homeBounds(all);
+ if(first||!HAD)map.fitBounds(HOME);HAD=all.length>1;
  const h=parseInt((location.hash||'').slice(2)),want=first?h:sel;
  RTP=loadAll(g);select(ALLD[want]?want:null,!first);
  await RTP}
