@@ -1,10 +1,12 @@
 name: Update road data
 on:
-  schedule:
-    - cron: '*/30 * * * *'
+  # 不再定時自動跑；只在網頁按「🔄 更新路況」（經 Worker）或在 GitHub Actions 頁面按 Run workflow 時執行
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: road
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
