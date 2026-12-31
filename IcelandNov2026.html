@@ -192,7 +192,7 @@ let ROADBUSY=false;
 async function triggerRoad(){ // 手動更新路況：請 Worker 觸發 GitHub Actions，再等新的 road.json 出現
  if(ROADBUSY)return;
  if(!AUTH()){toast('更新路況需要先登入編輯（✏️ 編輯）',5000);return}
- let r;try{r=await wFetch('/road-update',{method:'POST'})}catch(e){toast('連不到編輯服務（Worker），請確認網路',5000);return}
+ let r;try{r=await wFetch('/road-update?file='+FILE,{method:'POST'})}catch(e){toast('連不到編輯服務（Worker），請確認網路',5000);return}
  if(r.status===401||r.status===403){toast('密碼或授權連結沒有更新路況的權限',5000);return}
  if(!r.ok){
   if(r.status===404&&ROAD_ACT){toast('Worker 還沒加上更新路況功能，改開 GitHub 頁面，請按「Run workflow」',7000);window.open(ROAD_ACT,'_blank','noopener')}
